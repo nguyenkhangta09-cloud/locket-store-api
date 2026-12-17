@@ -174,6 +174,27 @@
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+    .dns-ready-card {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 13px;
+      margin-top: 10px;
+    }
+    .dns-ready-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #e0f2fe;
+      margin-bottom: 4px;
+    }
+    .dns-ready-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      word-break: break-all;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
     .qr-box {
       text-align: center;
       background: rgba(15, 23, 42, 0.65);
@@ -265,12 +286,6 @@
     .mini-toggle { border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .mini-toggle.off { background: rgba(251, 113, 133, 0.18); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); }
     .mini-toggle.on { background: rgba(52, 211, 153, 0.18); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.4); }
-
-    .output-box {
-      background: #060b16; border: 1px solid rgba(148, 163, 184, 0.18);
-      color: #cbd5e1; border-radius: 14px; padding: 12px; font-size: 12px;
-      white-space: pre-wrap; word-break: break-word; overflow-x: auto; margin-top: 10px;
-    }
 
     .support-fab {
       position: fixed; right: 14px; bottom: 16px;
@@ -375,13 +390,19 @@
     <div id="viewCustom" class="hidden">
       <div class="panel">
         <div class="panel-title" style="margin-bottom:6px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
-        <div class="panel-sub">Nhập username/link Locket và mã PIN để kiểm tra và tùy chỉnh.</div>
+        <div class="panel-sub">Nhập username/link Locket và mã PIN để kiểm tra và tải hồ sơ DNS.</div>
         <input type="text" id="targetUser" placeholder="Nhập @username hoặc link https://locket.cam/..." />
         <input type="password" id="userPin" placeholder="Nhập mã PIN (4 số)" />
         <button class="btn-primary" onclick="doLookup()">Kiểm tra & Mở tùy chỉnh</button>
         <div class="grid-2" style="margin-top:8px;">
           <button class="btn-ghost" onclick="doGetDns()">Lấy hồ sơ DNS</button>
           <button class="btn-ghost" onclick="doRotateDns()">Xoay mới DNS</button>
+        </div>
+
+        <div id="dnsDownloadBox" class="dns-ready-card hidden">
+          <div class="dns-ready-title" id="dnsReadyTitle">Hồ sơ DNS đã sẵn sàng</div>
+          <div class="dns-ready-sub" id="dnsReadySub"></div>
+          <button class="btn-gold" onclick="triggerDnsDownload()">📲 Tải / Cài DNS Profile</button>
         </div>
       </div>
 
@@ -427,11 +448,6 @@
           <div id="appsList"></div>
         </div>
       </div>
-
-      <div class="panel hidden" id="outputPanel">
-        <div class="panel-title">📡 Phản hồi & Hồ sơ DNS</div>
-        <div class="output-box" id="outputBox"></div>
-      </div>
     </div>
 
     <!-- TAB 3: ADMIN -->
@@ -454,7 +470,7 @@
             <div class="panel-title">💰 Ví API & Số Dư</div>
             <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="adminLoadMe()">Kiểm tra</button>
           </div>
-          <div class="output-box hidden" id="adminMeOut"></div>
+          <div class="panel-sub hidden" id="adminMeText" style="color:#e2e8f0;margin-top:6px;"></div>
         </div>
 
         <div class="panel">
@@ -489,11 +505,6 @@
             <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="adminLoadPins()">Làm mới</button>
           </div>
           <div id="pinsList"></div>
-        </div>
-
-        <div class="panel hidden" id="adminOutPanel">
-          <div class="panel-title">📡 Kết quả thao tác Admin</div>
-          <div class="output-box" id="adminOutBox"></div>
         </div>
       </div>
     </div>
@@ -535,7 +546,7 @@
     </div>
   </div>
 
-  <!-- Modal xác nhận kích hoạt (xuất hiện ngay sau khi mua gói hoặc dùng thử) -->
+  <!-- Modal xác nhận kích hoạt -->
   <div class="backdrop" id="activatedModal">
     <div class="modal-card" style="padding:12px;">
       <div class="gold-confirm-card" style="margin-bottom:8px;">
@@ -553,7 +564,7 @@
         </div>
 
         <div class="grid-2">
-          <button class="btn-gold" onclick="installDnsProfile()">Cài DNS Profile</button>
+          <button class="btn-gold" onclick="triggerDnsDownload()">Cài DNS Profile</button>
           <button class="btn-ghost" style="padding:12px 10px;" onclick="openGuideDrive()">Video Drive</button>
         </div>
       </div>
@@ -567,6 +578,8 @@
     let selectedPlanId = '';
     let currentSessionId = '';
     let currentDnsUrl = '';
+    let currentDnsBlobUrl = '';
+    let currentDnsFilename = 'locket-dns.mobileconfig';
     let currentGuideUrl = '';
     let verifiedUser = '';
     let verifiedPin = '';
@@ -616,24 +629,10 @@
     }
 
     function closeQrModal() { document.getElementById('qrModal').classList.remove('show'); }
-
-    function closeActivatedModal() {
-      document.getElementById('activatedModal').classList.remove('show');
-    }
-
+    function closeActivatedModal() { document.getElementById('activatedModal').classList.remove('show'); }
     function goToCustomFromModal() {
       closeActivatedModal();
       setTab('custom');
-    }
-
-    function showOut(data) {
-      document.getElementById('outputPanel').classList.remove('hidden');
-      document.getElementById('outputBox').textContent = JSON.stringify(data, null, 2);
-    }
-
-    function showAdminOut(data) {
-      document.getElementById('adminOutPanel').classList.remove('hidden');
-      document.getElementById('adminOutBox').textContent = JSON.stringify(data, null, 2);
     }
 
     async function callApi(url, options = {}) {
@@ -647,6 +646,85 @@
       const res = await fetch(url, { ...options, headers });
       const data = await res.json().catch(() => ({}));
       return { ok: res.ok, status: res.status, data };
+    }
+
+    function extractDnsTarget(dnsObj, username) {
+      if (currentDnsBlobUrl) {
+        URL.revokeObjectURL(currentDnsBlobUrl);
+        currentDnsBlobUrl = '';
+      }
+      currentDnsUrl = '';
+      currentDnsFilename = `${username || 'locket'}-dns.mobileconfig`;
+
+      if (!dnsObj || typeof dnsObj !== 'object') return false;
+
+      const candidateUrl =
+        dnsObj.mobileconfig_url ||
+        dnsObj.dns_url ||
+        dnsObj.profile_url ||
+        dnsObj.download_url ||
+        dnsObj.url ||
+        dnsObj.link ||
+        '';
+
+      if (typeof candidateUrl === 'string' && /^https?:\/\//i.test(candidateUrl.trim())) {
+        currentDnsUrl = candidateUrl.trim();
+        document.getElementById('dnsReadyTitle').textContent = 'Hồ sơ DNS đã sẵn sàng tải';
+        document.getElementById('dnsReadySub').textContent = currentDnsUrl;
+        document.getElementById('dnsDownloadBox').classList.remove('hidden');
+        return true;
+      }
+
+      const rawConfig =
+        dnsObj.mobileconfig ||
+        dnsObj.profile ||
+        dnsObj.content ||
+        dnsObj.xml ||
+        '';
+
+      if (typeof rawConfig === 'string' && rawConfig.trim().length > 10) {
+        const isXml = rawConfig.includes('<?xml') || rawConfig.includes('<plist');
+        currentDnsFilename = `${username || 'locket'}-dns.${isXml ? 'mobileconfig' : 'txt'}`;
+        const blob = new Blob([rawConfig], {
+          type: isXml ? 'application/x-apple-aspen-config' : 'text/plain;charset=utf-8'
+        });
+        currentDnsBlobUrl = URL.createObjectURL(blob);
+        document.getElementById('dnsReadyTitle').textContent = 'File cấu hình DNS đã sẵn sàng';
+        document.getElementById('dnsReadySub').textContent = currentDnsFilename;
+        document.getElementById('dnsDownloadBox').classList.remove('hidden');
+        return true;
+      }
+
+      return false;
+    }
+
+    function triggerDnsDownload() {
+      const u = (document.getElementById('targetUser')?.value || verifiedUser || 'locket').trim();
+      if (currentDnsUrl) {
+        const a = document.createElement('a');
+        a.href = currentDnsUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.download = currentDnsFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+      if (currentDnsBlobUrl) {
+        const a = document.createElement('a');
+        a.href = currentDnsBlobUrl;
+        a.download = currentDnsFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+      if (u) {
+        doGetDns(true);
+      } else {
+        toast('Chưa có hồ sơ DNS để tải');
+      }
     }
 
     async function generateQr() {
@@ -674,9 +752,8 @@
     }
 
     function renderCompletedCard(data) {
-      const dnsObj = data.dns || {};
-      currentDnsUrl = dnsObj.dns_url || dnsObj.url || dnsObj.profile_url || dnsObj.mobileconfig_url || '';
       if (data.guide_video_url) currentGuideUrl = data.guide_video_url;
+      extractDnsTarget(data.dns, data.username);
 
       closeQrModal();
       closeTrialModal();
@@ -688,13 +765,6 @@
       document.getElementById('modalOrderCode').textContent = `Mã đơn: ${data.order_code}`;
       document.getElementById('modalPinBadge').textContent = `Mã PIN: ${data.pin || '-'}`;
       document.getElementById('activatedModal').classList.add('show');
-
-      showOut({
-        order_code: data.order_code,
-        username: data.username,
-        pin: data.pin,
-        dns: data.dns
-      });
     }
 
     async function activateTrial() {
@@ -731,15 +801,6 @@
       renderCompletedCard(r.data);
     }
 
-    function installDnsProfile() {
-      if (currentDnsUrl) {
-        window.open(currentDnsUrl, '_blank', 'noopener');
-      } else {
-        doGetDns();
-        toast('Đang tải link DNS Profile...');
-      }
-    }
-
     function openGuideDrive() {
       if (currentGuideUrl) {
         window.open(currentGuideUrl, '_blank', 'noopener');
@@ -768,8 +829,14 @@
     function resetLookup() {
       verifiedUser = '';
       verifiedPin = '';
+      currentDnsUrl = '';
+      if (currentDnsBlobUrl) {
+        URL.revokeObjectURL(currentDnsBlobUrl);
+        currentDnsBlobUrl = '';
+      }
       document.getElementById('targetUser').value = '';
       document.getElementById('userPin').value = '';
+      document.getElementById('dnsDownloadBox').classList.add('hidden');
       document.getElementById('customFeaturesArea').classList.add('hidden');
     }
 
@@ -777,7 +844,6 @@
       const c = getCredsOrWarn();
       if (!c) return;
       const r = await callApi(`/api/lookup?input=${encodeURIComponent(c.u)}`);
-      showOut(r.data);
       if (r.ok) {
         toast('Đã mở khóa công cụ tùy chỉnh!');
         unlockCustomArea(c.u, c.p);
@@ -786,23 +852,34 @@
       }
     }
 
-    async function doGetDns() {
+    async function doGetDns(autoDownload = false) {
       const c = getCredsOrWarn();
       if (!c) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(c.u)}/dns`);
-      if (r.ok) {
-        currentDnsUrl = r.data?.dns_url || r.data?.url || r.data?.profile_url || currentDnsUrl;
+      if (!r.ok) return toast(r.data?.error || `Lỗi (${r.status})`);
+
+      const found = extractDnsTarget(r.data, c.u);
+      if (found) {
+        toast('Đã lấy hồ sơ DNS — bấm tải về ngay!');
+        if (autoDownload) triggerDnsDownload();
+      } else {
+        toast('Đã tải hồ sơ DNS');
       }
-      toast(r.ok ? 'Đã tải hồ sơ DNS' : (r.data?.error || `Lỗi (${r.status})`));
-      showOut(r.data);
     }
 
     async function doRotateDns() {
       const c = getCredsOrWarn();
       if (!c) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(c.u)}/dns/rotate`, { method: 'POST' });
-      toast(r.ok ? 'Đã xoay mới link DNS' : (r.data?.error || `Lỗi (${r.status})`));
-      showOut(r.data);
+      if (!r.ok) return toast(r.data?.error || `Lỗi (${r.status})`);
+
+      const found = extractDnsTarget(r.data, c.u);
+      if (found) {
+        toast('Đã xoay mới & sẵn sàng tải DNS!');
+      } else {
+        await doGetDns(false);
+        toast('Đã xoay mới link DNS');
+      }
     }
 
     async function doSavePinnedNote() {
@@ -815,7 +892,6 @@
         method: 'POST', body: JSON.stringify({ text, theme, snow })
       });
       toast(r.ok ? 'Đã lưu ghi chú ghim!' : (r.data?.error || `Lỗi (${r.status})`));
-      showOut(r.data);
     }
 
     async function doAddNote() {
@@ -826,7 +902,6 @@
         method: 'POST', body: JSON.stringify({ text, theme: 'random', snow: false })
       });
       toast(r.ok ? 'Đã thêm ghi chú riêng!' : (r.data?.error || `Lỗi (${r.status})`));
-      showOut(r.data);
     }
 
     async function doLoadApps() {
@@ -864,7 +939,6 @@
         method: 'PUT', body: JSON.stringify({ enabled })
       });
       toast(r.ok ? `Đã ${enabled ? 'bật' : 'tắt'} ${app}` : (r.data?.error || `Lỗi (${r.status})`));
-      showOut(r.data);
       doLoadApps();
     }
 
@@ -901,10 +975,16 @@
 
     async function adminLoadMe() {
       const r = await callApi('/api/admin/me');
-      const box = document.getElementById('adminMeOut');
-      box.classList.remove('hidden');
-      box.textContent = JSON.stringify(r.data, null, 2);
-      toast(r.ok ? 'Đã tải thông tin ví API' : (r.data?.error || `Lỗi (${r.status})`));
+      const el = document.getElementById('adminMeText');
+      el.classList.remove('hidden');
+      if (r.ok) {
+        const bal = r.data?.balance ?? r.data?.credits ?? r.data?.wallet ?? JSON.stringify(r.data);
+        el.textContent = `Số dư / Thông tin ví: ${bal}`;
+        toast('Đã cập nhật thông tin ví API');
+      } else {
+        el.textContent = r.data?.error || `Lỗi (${r.status})`;
+        toast(el.textContent);
+      }
     }
 
     async function adminLoadPending() {
@@ -933,7 +1013,6 @@
 
     async function adminApprovePending(sessionId) {
       const r = await callApi(`/api/admin/pending/${encodeURIComponent(sessionId)}/approve`, { method: 'POST' });
-      showAdminOut(r.data);
       if (r.ok) {
         toast(`Đã cấp mã đơn ${r.data.order_code} & PIN ${r.data.pin}`);
         adminLoadPending();
@@ -949,8 +1028,7 @@
       const endpoint = type === 'trial' ? '/api/trials' : '/api/orders';
       const body = type === 'trial' ? { username } : { username, plan_id: type };
       const r = await callApi(endpoint, { method: 'POST', body: JSON.stringify(body) });
-      showAdminOut(r.data);
-      toast(r.ok ? 'Đã kích hoạt thành công!' : (r.data?.error || `Lỗi (${r.status})`));
+      toast(r.ok ? `Đã kích hoạt thành công${r.data?.pin ? ` (PIN: ${r.data.pin})` : ''}!` : (r.data?.error || `Lỗi (${r.status})`));
       if (r.ok) adminLoadPins();
     }
 
@@ -965,7 +1043,6 @@
       const r = await callApi('/api/admin/pins', {
         method: 'POST', body: JSON.stringify({ username, pin })
       });
-      showAdminOut(r.data);
       if (r.ok) {
         toast(`Đã cấp PIN ${pin} cho ${username}`);
         document.getElementById('pinUsername').value = '';
