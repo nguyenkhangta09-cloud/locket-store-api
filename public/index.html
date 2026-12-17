@@ -266,10 +266,12 @@
           <div class="plan-name">Locket Gold 12 Tháng</div>
           <div class="plan-price">39.000đ</div>
           <ul class="perk-list">
-            <li>Kích hoạt nhanh qua API</li>
-            <li>Hồ sơ DNS riêng cho nick</li>
-            <li>Tặng kèm 5 app hỗ trợ</li>
-            <li>Tùy chỉnh ghi chú miễn phí</li>
+            <li>Có mic khi quay video</li>
+            <li>Quay video lên đến 60 giây</li>
+            <li>Nhiều filter đa dạng</li>
+            <li>AI thông minh hỗ trợ ảnh & sticker</li>
+            <li>Photobook</li>
+            <li>Tặng kèm bộ 5 app VIP</li>
           </ul>
           <button class="btn-buy" onclick="openAction('1y', 'Gói 1 Năm – 39.000đ', 'Nhập @username hoặc link Locket để mua gói 1 năm.')">Chọn gói 39.000đ</button>
         </div>
@@ -279,30 +281,20 @@
           <div class="plan-name">Locket Gold Vĩnh Viễn</div>
           <div class="plan-price">79.000đ</div>
           <ul class="perk-list">
-            <li>Dùng lâu dài một lần mua</li>
-            <li>Đổi / xoay link DNS chủ động</li>
-            <li>Tặng kèm 5 app hỗ trợ</li>
-            <li>Tùy chỉnh ghi chú & hiệu ứng</li>
+            <li>Có mic khi quay video</li>
+            <li>Quay video lên đến 60 giây</li>
+            <li>Nhiều filter đa dạng</li>
+            <li>AI thông minh hỗ trợ ảnh & sticker</li>
+            <li>Photobook</li>
+            <li>Tặng kèm bộ 5 app VIP</li>
           </ul>
           <button class="btn-buy" onclick="openAction('vv', 'Gói Vĩnh Viễn – 79.000đ', 'Nhập @username hoặc link Locket để mua gói vĩnh viễn.')">Chọn gói 79.000đ</button>
         </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">✍️ Ghi Chú / Caption Miễn Phí</div>
-          <span class="free-badge">TẶNG KÈM FREE</span>
-        </div>
-        <div class="panel-sub">
-          Tính năng ghi chú được tặng miễn phí cho khách—hãy sang tab <b>Tùy Chỉnh & DNS</b>, tra cứu tài khoản để tự thêm hoặc chỉnh ghi chú trực tiếp.
-        </div>
-        <button class="btn-ghost" onclick="setTab('custom')">Đi tới Tùy Chỉnh & DNS →</button>
       </div>
     </div>
 
     <!-- TAB 2: TÙY CHỈNH & DNS -->
     <div id="viewCustom" class="hidden">
-      <!-- Khung tra cứu & hồ sơ DNS hiển thị ban đầu -->
       <div class="panel">
         <div class="panel-title" style="margin-bottom:10px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
         <input type="text" id="targetUser" placeholder="Nhập @username hoặc link https://locket.cam/..." />
@@ -313,7 +305,7 @@
         </div>
       </div>
 
-      <!-- Toàn bộ tính năng bên dưới chỉ hiện sau khi tra cứu thành công -->
+      <!-- Chỉ hiện sau khi tra cứu thành công -->
       <div id="customFeaturesArea" class="hidden">
         <div class="acc-banner">
           <span>Đang tùy chỉnh cho: <b id="activeUserLabel">-</b></span>
@@ -354,16 +346,6 @@
             YouTube • Spotify • SoundCloud • Wink • Duolingo
           </div>
           <div id="appsList"></div>
-        </div>
-
-        <!-- Cá nhân hóa nhanh & Chẩn đoán -->
-        <div class="panel">
-          <div class="panel-title" style="margin-bottom:10px;">✨ Cá Nhân Hóa & Kiểm Tra</div>
-          <input type="text" id="goldSinceInput" placeholder="Ngày Gold (vd: 19/05/2005)" />
-          <div class="grid-2">
-            <button class="btn-ghost" onclick="doUpdateGoldSince()">Đổi ngày Gold</button>
-            <button class="btn-ghost" onclick="doDiagnose()">Tự kiểm tra lỗi</button>
-          </div>
         </div>
       </div>
 
@@ -570,27 +552,6 @@
       toast(r.ok ? `Đã ${enabled ? 'bật' : 'tắt'} ${app}` : `Lỗi (${r.status})`);
       showOut(r.data);
       doLoadApps();
-    }
-
-    async function doUpdateGoldSince() {
-      const u = verifiedUser || getUserOrWarn();
-      if (!u) return;
-      const gold_since = document.getElementById('goldSinceInput').value.trim();
-      if (!gold_since) return toast('Nhập ngày Gold trước nhé!');
-      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/preferences`, {
-        method: 'PUT',
-        body: JSON.stringify({ gold_since })
-      });
-      toast(r.ok ? 'Đã cập nhật ngày Gold!' : `Lỗi (${r.status})`);
-      showOut(r.data);
-    }
-
-    async function doDiagnose() {
-      const u = verifiedUser || getUserOrWarn();
-      if (!u) return;
-      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/diagnose`);
-      toast(r.ok ? 'Đã kiểm tra xong!' : `Lỗi (${r.status})`);
-      showOut(r.data);
     }
   </script>
 </body>
