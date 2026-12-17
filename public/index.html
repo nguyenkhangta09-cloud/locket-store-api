@@ -212,7 +212,6 @@
       margin-top: 10px;
     }
 
-    /* Thẻ xác nhận giống ảnh gửi lên + Mã PIN */
     .gold-confirm-card {
       background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.92));
       border: 1px solid rgba(251, 191, 36, 0.45);
@@ -221,53 +220,28 @@
       margin-bottom: 14px;
     }
     .gold-top-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px; flex-wrap: wrap;
     }
     .gold-badge {
-      background: #fbbf24;
-      color: #111827;
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 5px 11px;
-      border-radius: 999px;
+      background: #fbbf24; color: #111827;
+      font-size: 11.5px; font-weight: 900;
+      padding: 5px 11px; border-radius: 999px;
     }
-    .bonus-pill {
-      color: #34d399;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
+    .bonus-pill { color: #34d399; font-size: 12.5px; font-weight: 700; }
     .order-inner-box {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: 18px; padding: 14px; margin-bottom: 14px;
     }
-    .order-code-h {
-      font-size: 17px;
-      font-weight: 800;
-      color: #f8fafc;
-      margin-bottom: 6px;
-    }
-    .order-desc-p {
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.5;
-      margin: 0 0 8px;
-    }
+    .order-code-h { font-size: 17px; font-weight: 800; color: #f8fafc; margin-bottom: 6px; }
+    .order-desc-p { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin: 0 0 8px; }
     .pin-highlight {
       display: inline-block;
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #e0f2fe;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 10px;
+      color: #e0f2fe; font-size: 13px; font-weight: 800;
+      padding: 5px 10px; border-radius: 10px;
     }
 
     .acc-banner {
@@ -358,9 +332,9 @@
         <div>
           <span class="trial-tag">Dùng thử miễn phí</span>
           <div class="trial-h">Trải nghiệm 24 giờ – 0đ</div>
-          <div class="trial-p">Liên hệ hỗ trợ để kích hoạt dùng thử và nhận mã PIN tự chỉnh.</div>
+          <div class="trial-p">Nhập username để kích hoạt dùng thử, nhận DNS, PIN và mở khóa tùy chỉnh.</div>
         </div>
-        <button class="btn-trial" onclick="openTrialInfo()">Dùng thử</button>
+        <button class="btn-trial" onclick="openTrialModal()">Dùng thử</button>
       </div>
 
       <div class="plans-grid">
@@ -398,7 +372,6 @@
 
     <!-- TAB 2: TÙY CHỈNH & DNS -->
     <div id="viewCustom" class="hidden">
-      <!-- Trang xác nhận xuất hiện sau khi có biến động số dư -->
       <div id="goldConfirmedCard" class="gold-confirm-card hidden">
         <div class="gold-top-row">
           <span class="gold-badge">👑 GOLD ACTIVE</span>
@@ -567,14 +540,13 @@
     </div>
   </div>
 
-  <!-- Modal dùng thử -->
+  <!-- Modal dùng thử (chỉ nhập username, không mã QR) -->
   <div class="backdrop" id="trialModal">
     <div class="modal-card">
       <h3 class="modal-title">Dùng thử 24 giờ (0đ)</h3>
-      <p class="modal-desc">Nhắn Zalo cho shop để được bật dùng thử và cấp mã PIN riêng cho tài khoản của bạn.</p>
-      <a href="https://zalo.me" target="_blank" rel="noopener" style="text-decoration:none;">
-        <button class="btn-primary" type="button">Nhắn Zalo nhận dùng thử</button>
-      </a>
+      <p class="modal-desc">Nhập @username hoặc link Locket để kích hoạt dùng thử và nhận DNS, PIN ngay.</p>
+      <input type="text" id="trialUsername" placeholder="Nhập @username hoặc link https://locket.cam/..." />
+      <button class="btn-success" onclick="activateTrial()">Kích hoạt dùng thử</button>
       <button class="btn-ghost" style="margin-top:8px;" onclick="closeTrialModal()">Đóng</button>
     </div>
   </div>
@@ -607,7 +579,10 @@
       if (tab === 'admin' && adminPass) showAdminArea(true);
     }
 
-    function openTrialInfo() { document.getElementById('trialModal').classList.add('show'); }
+    function openTrialModal() {
+      document.getElementById('trialUsername').value = verifiedUser || '';
+      document.getElementById('trialModal').classList.add('show');
+    }
     function closeTrialModal() { document.getElementById('trialModal').classList.remove('show'); }
 
     function openQrModal(planId, planName, priceText) {
@@ -677,6 +652,7 @@
       currentGuideUrl = data.guide_video_url || '';
 
       closeQrModal();
+      closeTrialModal();
       setTab('custom');
 
       document.getElementById('targetUser').value = data.username;
@@ -693,6 +669,18 @@
         pin: data.pin,
         dns: data.dns
       });
+    }
+
+    async function activateTrial() {
+      const username = document.getElementById('trialUsername').value.trim();
+      if (!username) return toast('Nhập @username hoặc link Locket trước nhé!');
+      const r = await callApi('/api/trial/activate', {
+        method: 'POST',
+        body: JSON.stringify({ username })
+      });
+      if (!r.ok) return toast(r.data?.error || `Lỗi kích hoạt dùng thử (${r.status})`);
+      toast('Đã kích hoạt dùng thử & cấp mã PIN!');
+      renderCompletedCard(r.data);
     }
 
     async function confirmPaid() {
