@@ -6,18 +6,19 @@
   <title>Locket Gold Studio</title>
   <style>
     :root {
-      --bg-1: #0b1120;
-      --bg-2: #111c36;
-      --card: rgba(255, 255, 255, 0.06);
-      --card-border: rgba(255, 255, 255, 0.12);
+      --bg-1: #071324;
+      --bg-2: #0d2238;
+      --card: rgba(255, 255, 255, 0.065);
+      --card-border: rgba(255, 255, 255, 0.13);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #9fb3c8;
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --gold: #fbbf24;
       --pink: #f472b6;
       --green: #34d399;
       --red: #fb7185;
+      --xmas-red: #ef4444;
       --radius: 22px;
     }
 
@@ -29,20 +30,54 @@
       color: var(--text);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(251, 191, 36, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(129, 140, 248, 0.16), transparent 50%),
+        radial-gradient(circle at 15% 8%, rgba(239, 68, 68, 0.18), transparent 40%),
+        radial-gradient(circle at 86% 14%, rgba(251, 191, 36, 0.17), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.16), transparent 52%),
         linear-gradient(165deg, var(--bg-1), var(--bg-2));
       padding: 18px 14px 96px;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .container { max-width: 540px; margin: 0 auto; }
+    /* Hiệu ứng tuyết rơi Noel */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+      animation-name: snowFall, snowSway;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+    @keyframes snowFall {
+      0% { top: -12px; }
+      100% { top: 105vh; }
+    }
+    @keyframes snowSway {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(16px); }
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+    }
 
     .brand {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 16px; border-radius: var(--radius);
-      background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
-      border: 1px solid var(--card-border); backdrop-filter: blur(14px); margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(239,68,68,0.14), rgba(255,255,255,0.04));
+      border: 1px solid rgba(251, 191, 36, 0.28); backdrop-filter: blur(14px); margin-bottom: 14px;
     }
     .brand-left { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
@@ -50,12 +85,13 @@
       background: linear-gradient(135deg, #fde047, #f59e0b);
       color: #111827; display: flex; align-items: center; justify-content: center;
       font-size: 22px; font-weight: 900; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.25);
     }
     .brand-title { font-size: 18px; font-weight: 800; }
     .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .pill-live {
-      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--green); font-size: 11px; font-weight: 700;
+      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a; font-size: 11px; font-weight: 800;
       padding: 6px 10px; border-radius: 999px; white-space: nowrap;
     }
 
@@ -70,8 +106,8 @@
       font-weight: 700; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
     }
     .nav-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #081120;
+      background: linear-gradient(135deg, #fbbf24, #ef4444);
+      color: #fff;
     }
 
     .panel {
@@ -80,17 +116,20 @@
       backdrop-filter: blur(14px); margin-bottom: 14px;
     }
 
-    .trial-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .trial-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-color: rgba(251, 191, 36, 0.26);
+    }
     .trial-tag {
       display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
-      color: var(--accent); background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28); padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+      color: #fde68a; background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.35); padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
     }
     .trial-h { font-size: 15px; font-weight: 800; }
     .trial-p { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
     .btn-trial {
-      border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.16);
-      color: #e0f2fe; padding: 11px 15px; border-radius: 14px;
+      border: 1px solid rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.16);
+      color: #fef3c7; padding: 11px 15px; border-radius: 14px;
       font-weight: 800; font-size: 13px; white-space: nowrap; cursor: pointer;
     }
 
@@ -102,15 +141,15 @@
     }
     .plan-card.pro { border-color: rgba(244, 114, 182, 0.45); }
     .plan-card.lifetime {
-      border-color: rgba(251, 191, 36, 0.55);
-      background: linear-gradient(180deg, rgba(251, 191, 36, 0.11), rgba(255, 255, 255, 0.03));
+      border-color: rgba(251, 191, 36, 0.6);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.12), rgba(251, 191, 36, 0.08));
     }
     .badge-top {
       align-self: flex-start; font-size: 10.5px; font-weight: 800;
       padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
     }
     .pro .badge-top { background: rgba(244, 114, 182, 0.16); color: #fbcfe8; border: 1px solid rgba(244, 114, 182, 0.35); }
-    .lifetime .badge-top { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .lifetime .badge-top { background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
     .plan-name { font-size: 13.5px; font-weight: 700; color: #cbd5e1; }
     .plan-price { font-size: 22px; font-weight: 900; margin: 4px 0 12px; }
     .pro .plan-price { color: var(--pink); }
@@ -123,12 +162,11 @@
       font-size: 12px; color: #cbd5e1; line-height: 1.4;
       margin-bottom: 8px; padding-left: 18px; position: relative;
     }
-    .perk-list li::before { content: "✦"; position: absolute; left: 0; font-size: 11px; color: var(--accent); }
-    .lifetime .perk-list li::before { color: var(--gold); }
+    .perk-list li::before { content: "❄️"; position: absolute; left: 0; font-size: 11px; }
 
     .btn-buy { width: 100%; border: none; border-radius: 14px; padding: 11px 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .pro .btn-buy { background: linear-gradient(135deg, #f472b6, #ec4899); color: #fff; }
-    .lifetime .btn-buy { background: linear-gradient(135deg, #fbbf24, #f97316); color: #111827; }
+    .lifetime .btn-buy { background: linear-gradient(135deg, #fbbf24, #ef4444); color: #fff; }
 
     .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .panel-title { font-size: 15px; font-weight: 800; }
@@ -140,17 +178,17 @@
     }
 
     input[type="text"], input[type="password"], select {
-      width: 100%; background: rgba(15, 23, 42, 0.72);
+      width: 100%; background: rgba(7, 19, 36, 0.75);
       border: 1px solid rgba(148, 163, 184, 0.25); color: var(--text);
       border-radius: 13px; padding: 11px 13px; font-size: 14px;
       font-family: inherit; outline: none; margin-bottom: 10px;
     }
-    input[type="text"]:focus, input[type="password"]:focus, select:focus { border-color: var(--accent); }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus { border-color: var(--gold); }
 
     .btn-primary {
       width: 100%; border: none; border-radius: 14px; padding: 12px;
       font-size: 14px; font-weight: 800; color: #081120;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); cursor: pointer;
+      background: linear-gradient(135deg, #38bdf8, #34d399); cursor: pointer;
     }
     .btn-success {
       width: 100%; border: none; border-radius: 14px; padding: 12px;
@@ -181,88 +219,57 @@
       padding: 13px;
       margin-top: 10px;
     }
-    .dns-ready-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #e0f2fe;
-      margin-bottom: 4px;
-    }
-    .dns-ready-sub {
-      font-size: 12px;
-      color: #cbd5e1;
-      word-break: break-all;
-      margin-bottom: 10px;
-      line-height: 1.45;
-    }
+    .dns-ready-title { font-size: 13.5px; font-weight: 800; color: #e0f2fe; margin-bottom: 4px; }
+    .dns-ready-sub { font-size: 12px; color: #cbd5e1; word-break: break-all; margin-bottom: 10px; line-height: 1.45; }
 
     .qr-box {
       text-align: center;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(7, 19, 36, 0.65);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
       border-radius: 16px;
       padding: 14px;
       margin: 12px 0;
     }
     .qr-box img {
-      max-width: 225px;
-      width: 100%;
-      border-radius: 14px;
-      background: #fff;
-      padding: 8px;
+      max-width: 225px; width: 100%;
+      border-radius: 14px; background: #fff; padding: 8px;
     }
     .bank-info-box {
       text-align: left;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 11px 13px;
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-      line-height: 1.65;
+      border-radius: 14px; padding: 11px 13px; margin-top: 12px;
+      font-size: 12.5px; color: #e2e8f0; line-height: 1.65;
     }
 
     .warn-box {
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: #fecdd3;
-      border-radius: 14px;
-      padding: 11px 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      margin-top: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fecdd3; border-radius: 14px;
+      padding: 11px 12px; font-size: 12.5px; line-height: 1.45; margin-top: 10px;
     }
 
     .gold-confirm-card {
-      background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 24px;
-      padding: 18px;
-      margin-bottom: 14px;
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.14), rgba(13, 34, 56, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      border-radius: 24px; padding: 18px; margin-bottom: 14px;
     }
-    .gold-top-row {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 14px; flex-wrap: wrap;
-    }
+    .gold-top-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
     .gold-badge {
       background: #fbbf24; color: #111827;
-      font-size: 11.5px; font-weight: 900;
-      padding: 5px 11px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 900; padding: 5px 11px; border-radius: 999px;
     }
     .bonus-pill { color: #34d399; font-size: 12.5px; font-weight: 700; }
     .order-inner-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 18px; padding: 14px; margin-bottom: 14px;
     }
     .order-code-h { font-size: 17px; font-weight: 800; color: #f8fafc; margin-bottom: 6px; }
     .order-desc-p { font-size: 13px; color: #cbd5e1; line-height: 1.5; margin: 0 0 8px; }
     .pin-highlight {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #e0f2fe; font-size: 13px; font-weight: 800;
-      padding: 5px 10px; border-radius: 10px;
+      display: inline-block; background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4); color: #e0f2fe;
+      font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 10px;
     }
 
     .acc-banner {
@@ -274,25 +281,67 @@
     .acc-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .list-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .list-row:last-child { border-bottom: none; }
-    .app-title { font-size: 13.5px; font-weight: 700; text-transform: capitalize; }
+    .app-title { font-size: 14px; font-weight: 700; text-transform: capitalize; }
     .app-status { font-size: 11.5px; margin-top: 2px; }
     .st-on { color: var(--green); }
-    .st-off { color: var(--red); }
+    .st-off { color: var(--muted); }
+
+    /* Công tắc gạt kiểu iPhone */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(148, 163, 184, 0.35);
+      transition: 0.25s ease;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .ios-slider::before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 2px;
+      top: 2px;
+      background-color: #ffffff;
+      transition: 0.25s ease;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .ios-switch input:checked + .ios-slider {
+      background-color: #34d399;
+      border-color: rgba(52, 211, 153, 0.6);
+    }
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(22px);
+    }
 
     .mini-toggle { border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .mini-toggle.off { background: rgba(251, 113, 133, 0.18); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); }
     .mini-toggle.on { background: rgba(52, 211, 153, 0.18); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.4); }
 
     .support-fab {
       position: fixed; right: 14px; bottom: 16px;
-      background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff;
+      background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff;
       text-decoration: none; font-weight: 800; font-size: 13px;
       padding: 11px 16px; border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45); z-index: 60;
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.4); z-index: 60;
+      border: 1px solid rgba(251, 191, 36, 0.4);
     }
 
     .backdrop {
@@ -303,8 +352,8 @@
     }
     .backdrop.show { display: flex; }
     .modal-card {
-      width: 100%; max-width: 440px; background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 20px;
+      width: 100%; max-width: 440px; background: #0d2238;
+      border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 22px; padding: 20px;
       max-height: 92vh; overflow-y: auto;
     }
     .modal-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
@@ -313,8 +362,8 @@
     .toast {
       position: fixed; top: 16px; left: 50%;
       transform: translateX(-50%) translateY(-90px);
-      background: #0f172a; color: #f8fafc;
-      border: 1px solid rgba(56, 189, 248, 0.4); padding: 10px 18px;
+      background: #0d2238; color: #f8fafc;
+      border: 1px solid rgba(251, 191, 36, 0.45); padding: 10px 18px;
       border-radius: 999px; font-size: 12.5px; font-weight: 700;
       z-index: 200; transition: transform 0.25s ease; max-width: 92vw; text-align: center;
     }
@@ -324,20 +373,22 @@
   </style>
 </head>
 <body>
+  <div class="snow-layer" id="snowLayer"></div>
+
   <div class="container">
     <div class="brand">
       <div class="brand-left">
-        <div class="brand-icon">✦</div>
+        <div class="brand-icon">🎄</div>
         <div>
           <div class="brand-title">Locket Gold Studio</div>
           <div class="brand-sub">QR tự động • Kích hoạt tức thì • Cấp DNS & PIN</div>
         </div>
       </div>
-      <div class="pill-live">● API Ready</div>
+      <div class="pill-live">❄️ Noel Edition</div>
     </div>
 
     <div class="nav">
-      <button class="nav-btn active" id="btnTabBuy" onclick="setTab('buy')">💎 Mua Gói</button>
+      <button class="nav-btn active" id="btnTabBuy" onclick="setTab('buy')">🎁 Mua Gói</button>
       <button class="nav-btn" id="btnTabCustom" onclick="setTab('custom')">🎛️ Tùy Chỉnh</button>
       <button class="nav-btn" id="btnTabAdmin" onclick="setTab('admin')">🔐 Admin</button>
     </div>
@@ -346,7 +397,7 @@
     <div id="viewBuy">
       <div class="panel trial-box">
         <div>
-          <span class="trial-tag">Dùng thử miễn phí</span>
+          <span class="trial-tag">Quà Noel • Dùng thử</span>
           <div class="trial-h">Trải nghiệm 24 giờ – 0đ</div>
           <div class="trial-p">Nhập username để kích hoạt dùng thử, nhận DNS, PIN và mở khóa tùy chỉnh.</div>
         </div>
@@ -400,7 +451,7 @@
         </div>
 
         <div id="dnsDownloadBox" class="dns-ready-card hidden">
-          <div class="dns-ready-title" id="dnsReadyTitle">Hồ sơ DNS đã sẵn sàng</div>
+          <div class="dns-ready-title" id="dnsReadyTitle">Hồ sơ DNS đã sẵn sàng tải</div>
           <div class="dns-ready-sub" id="dnsReadySub"></div>
           <button class="btn-gold" onclick="triggerDnsDownload()">📲 Tải / Cài DNS Profile</button>
         </div>
@@ -510,7 +561,7 @@
     </div>
   </div>
 
-  <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
+  <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">🎅 Hỗ trợ Zalo</a>
 
   <!-- Modal QR thanh toán -->
   <div class="backdrop" id="qrModal">
@@ -584,6 +635,26 @@
     let verifiedUser = '';
     let verifiedPin = '';
     let adminPass = sessionStorage.getItem('admin_pass') || '';
+
+    (function createSnow() {
+      const layer = document.getElementById('snowLayer');
+      if (!layer) return;
+      for (let i = 0; i < 24; i++) {
+        const f = document.createElement('span');
+        f.className = 'flake';
+        const size = (Math.random() * 4 + 2.5).toFixed(1);
+        f.style.width = `${size}px`;
+        f.style.height = `${size}px`;
+        f.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+        f.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
+        const fallDur = (Math.random() * 7 + 7).toFixed(1);
+        const swayDur = (Math.random() * 3 + 2.5).toFixed(1);
+        const delay = (Math.random() * 8).toFixed(1);
+        f.style.animationDuration = `${fallDur}s, ${swayDur}s`;
+        f.style.animationDelay = `-${delay}s, -${delay}s`;
+        layer.appendChild(f);
+      }
+    })();
 
     (async function initConfig() {
       try {
@@ -904,6 +975,57 @@
       toast(r.ok ? 'Đã thêm ghi chú riêng!' : (r.data?.error || `Lỗi (${r.status})`));
     }
 
+    function parseAppEnabled(rawData, app) {
+      const entry = rawData?.apps?.[app] ?? rawData?.bonus_apps?.[app] ?? rawData?.[app];
+      if (typeof entry === 'boolean') return entry;
+      if (entry && typeof entry === 'object') {
+        if (typeof entry.enabled === 'boolean') return entry.enabled;
+        if (typeof entry.active === 'boolean') return entry.active;
+      }
+      return true;
+    }
+
+    function renderAppRow(app, enabled) {
+      const row = document.createElement('div');
+      row.className = 'list-row';
+      row.dataset.app = app;
+
+      const info = document.createElement('div');
+      const titleEl = document.createElement('div');
+      titleEl.className = 'app-title';
+      titleEl.textContent = app;
+
+      const statusEl = document.createElement('div');
+      statusEl.className = `app-status ${enabled ? 'st-on' : 'st-off'}`;
+      statusEl.textContent = enabled ? 'Đang bật' : 'Đang tắt';
+
+      info.appendChild(titleEl);
+      info.appendChild(statusEl);
+
+      const label = document.createElement('label');
+      label.className = 'ios-switch';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = Boolean(enabled);
+      checkbox.addEventListener('change', () => {
+        const nextState = checkbox.checked;
+        statusEl.className = `app-status ${nextState ? 'st-on' : 'st-off'}`;
+        statusEl.textContent = nextState ? 'Đang bật' : 'Đang tắt';
+        doToggleApp(app, nextState, checkbox, statusEl);
+      });
+
+      const slider = document.createElement('span');
+      slider.className = 'ios-slider';
+
+      label.appendChild(checkbox);
+      label.appendChild(slider);
+
+      row.appendChild(info);
+      row.appendChild(label);
+      return row;
+    }
+
     async function doLoadApps() {
       const u = verifiedUser;
       if (!u) return;
@@ -916,30 +1038,28 @@
       }
       const list = ['youtube', 'spotify', 'soundcloud', 'wink', 'duolingo'];
       list.forEach(app => {
-        const enabled = r.data?.apps?.[app]?.enabled ?? r.data?.[app] ?? true;
-        const row = document.createElement('div');
-        row.className = 'list-row';
-        row.innerHTML = `
-          <div>
-            <div class="app-title">${app}</div>
-            <div class="app-status ${enabled ? 'st-on' : 'st-off'}">${enabled ? 'Đang bật' : 'Đang tắt'}</div>
-          </div>
-          <button class="mini-toggle ${enabled ? 'off' : 'on'}" onclick="doToggleApp('${app}', ${!enabled})">
-            ${enabled ? 'Tắt' : 'Bật'}
-          </button>
-        `;
-        wrap.appendChild(row);
+        const enabled = parseAppEnabled(r.data, app);
+        wrap.appendChild(renderAppRow(app, enabled));
       });
     }
 
-    async function doToggleApp(app, enabled) {
+    async function doToggleApp(app, enabled, checkboxEl, statusEl) {
       const u = verifiedUser;
       if (!u) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps/${app}`, {
         method: 'PUT', body: JSON.stringify({ enabled })
       });
-      toast(r.ok ? `Đã ${enabled ? 'bật' : 'tắt'} ${app}` : (r.data?.error || `Lỗi (${r.status})`));
-      doLoadApps();
+      if (!r.ok) {
+        const revert = !enabled;
+        if (checkboxEl) checkboxEl.checked = revert;
+        if (statusEl) {
+          statusEl.className = `app-status ${revert ? 'st-on' : 'st-off'}`;
+          statusEl.textContent = revert ? 'Đang bật' : 'Đang tắt';
+        }
+        toast(r.data?.error || `Lỗi (${r.status})`);
+        return;
+      }
+      toast(`${enabled ? 'Đã bật' : 'Đã tắt'} ${app}`);
     }
 
     // ===== ADMIN =====
