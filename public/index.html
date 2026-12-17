@@ -39,18 +39,11 @@
     .container { max-width: 540px; margin: 0 auto; }
 
     .brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-radius: var(--radius);
       background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(14px);
-      margin-bottom: 14px;
+      border: 1px solid var(--card-border); backdrop-filter: blur(14px); margin-bottom: 14px;
     }
-
     .brand-left { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
       width: 48px; height: 48px; border-radius: 16px;
@@ -61,22 +54,20 @@
     .brand-title { font-size: 18px; font-weight: 800; }
     .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .pill-live {
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
       color: var(--green); font-size: 11px; font-weight: 700;
       padding: 6px 10px; border-radius: 999px; white-space: nowrap;
     }
 
     .nav {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr 0.72fr; gap: 6px;
       padding: 6px; border-radius: 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--card-border); margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); margin-bottom: 16px;
     }
     .nav-btn {
       border: none; background: transparent; color: var(--muted);
-      padding: 11px 10px; border-radius: 13px; font-size: 13.5px;
-      font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+      padding: 10px 6px; border-radius: 13px; font-size: 12.5px;
+      font-weight: 700; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
     }
     .nav-btn.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -91,10 +82,9 @@
 
     .trial-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .trial-tag {
-      display: inline-block; font-size: 10.5px; font-weight: 800;
-      text-transform: uppercase; color: var(--accent);
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+      display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      color: var(--accent); background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28); padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
     }
     .trial-h { font-size: 15px; font-weight: 800; }
     .trial-p { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
@@ -149,13 +139,13 @@
       font-weight: 800; padding: 4px 10px; border-radius: 999px;
     }
 
-    input[type="text"], select {
+    input[type="text"], input[type="password"], select {
       width: 100%; background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.25); color: var(--text);
       border-radius: 13px; padding: 11px 13px; font-size: 14px;
       font-family: inherit; outline: none; margin-bottom: 10px;
     }
-    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus { border-color: var(--accent); }
 
     .btn-primary {
       width: 100%; border: none; border-radius: 14px; padding: 12px;
@@ -167,21 +157,25 @@
       padding: 10px; font-size: 13px; font-weight: 700; color: #e2e8f0;
       background: rgba(255, 255, 255, 0.04); cursor: pointer;
     }
+    .btn-danger {
+      border: 1px solid rgba(251, 113, 133, 0.4); border-radius: 10px;
+      padding: 6px 10px; font-size: 12px; font-weight: 700; color: #fecdd3;
+      background: rgba(251, 113, 133, 0.16); cursor: pointer;
+    }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .acc-banner {
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3);
       border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
       font-size: 12.5px; color: #d1fae5;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
-    .app-row {
-      display: flex; align-items: center; justify-content: space-between;
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
-    .app-row:last-child { border-bottom: none; }
+    .list-row:last-child { border-bottom: none; }
     .app-title { font-size: 13.5px; font-weight: 700; text-transform: capitalize; }
     .app-status { font-size: 11.5px; margin-top: 2px; }
     .st-on { color: var(--green); }
@@ -216,7 +210,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 20px;
     }
     .modal-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
-    .modal-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
+    .modal-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
 
     .toast {
       position: fixed; top: 16px; left: 50%;
@@ -238,15 +232,16 @@
         <div class="brand-icon">✦</div>
         <div>
           <div class="brand-title">Locket Gold Studio</div>
-          <div class="brand-sub">Kích hoạt gói • Quản lý DNS • Tùy chỉnh trực tiếp</div>
+          <div class="brand-sub">Kích hoạt gói • Quản lý DNS • Bảo vệ bằng PIN</div>
         </div>
       </div>
       <div class="pill-live">● API Ready</div>
     </div>
 
     <div class="nav">
-      <button class="nav-btn active" id="btnTabBuy" onclick="setTab('buy')">💎 Mua Gói & Dùng Thử</button>
-      <button class="nav-btn" id="btnTabCustom" onclick="setTab('custom')">🎛️ Tùy Chỉnh & DNS</button>
+      <button class="nav-btn active" id="btnTabBuy" onclick="setTab('buy')">💎 Mua Gói</button>
+      <button class="nav-btn" id="btnTabCustom" onclick="setTab('custom')">🎛️ Tùy Chỉnh</button>
+      <button class="nav-btn" id="btnTabAdmin" onclick="setTab('admin')">🔐 Admin</button>
     </div>
 
     <!-- TAB 1: MUA GÓI & DÙNG THỬ -->
@@ -255,9 +250,9 @@
         <div>
           <span class="trial-tag">Dùng thử miễn phí</span>
           <div class="trial-h">Trải nghiệm 24 giờ – 0đ</div>
-          <div class="trial-p">Kiểm tra hoạt động trên tài khoản trước khi nâng cấp gói dài hạn.</div>
+          <div class="trial-p">Nhắn Zalo cho shop để được kích hoạt dùng thử và nhận mã PIN tự chỉnh.</div>
         </div>
-        <button class="btn-trial" onclick="openAction('trial', 'Dùng thử 24h (0đ)', 'Nhập @username hoặc link Locket để kích hoạt dùng thử.')">Dùng thử</button>
+        <button class="btn-trial" onclick="openBuyGuide('Dùng thử 24 giờ (0đ)', 'Để tránh bị lạm dụng, shop kích hoạt dùng thử qua Zalo và cấp kèm mã PIN để bạn tự tùy chỉnh trên web.')">Dùng thử</button>
       </div>
 
       <div class="plans-grid">
@@ -273,7 +268,7 @@
             <li>Photobook</li>
             <li>Tặng kèm bộ 5 app VIP</li>
           </ul>
-          <button class="btn-buy" onclick="openAction('1y', 'Gói 1 Năm – 39.000đ', 'Nhập @username hoặc link Locket để mua gói 1 năm.')">Chọn gói 39.000đ</button>
+          <button class="btn-buy" onclick="openBuyGuide('Gói 1 Năm – 39.000đ', 'Gửi @username hoặc link Locket qua Zalo để thanh toán 39.000đ. Sau khi kích hoạt xong, shop sẽ cấp mã PIN để bạn tự vào tab Tùy Chỉnh chỉnh thoải mái.')">Chọn gói 39.000đ</button>
         </div>
 
         <div class="plan-card lifetime">
@@ -288,31 +283,32 @@
             <li>Photobook</li>
             <li>Tặng kèm bộ 5 app VIP</li>
           </ul>
-          <button class="btn-buy" onclick="openAction('vv', 'Gói Vĩnh Viễn – 79.000đ', 'Nhập @username hoặc link Locket để mua gói vĩnh viễn.')">Chọn gói 79.000đ</button>
+          <button class="btn-buy" onclick="openBuyGuide('Gói Vĩnh Viễn – 79.000đ', 'Gửi @username hoặc link Locket qua Zalo để thanh toán 79.000đ. Sau khi kích hoạt xong, shop sẽ cấp mã PIN để bạn tự vào tab Tùy Chỉnh chỉnh thoải mái.')">Chọn gói 79.000đ</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: TÙY CHỈNH & DNS -->
+    <!-- TAB 2: TÙY CHỈNH & DNS (YÊU CẦU USERNAME + PIN) -->
     <div id="viewCustom" class="hidden">
       <div class="panel">
-        <div class="panel-title" style="margin-bottom:10px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
+        <div class="panel-title" style="margin-bottom:6px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
+        <div class="panel-sub">Nhập username/link Locket và mã PIN shop đã cấp. Khách cũ chưa có PIN vui lòng nhắn Zalo để nhận mã.</div>
         <input type="text" id="targetUser" placeholder="Nhập @username hoặc link https://locket.cam/..." />
-        <button class="btn-primary" onclick="doLookup()">Tra cứu tài khoản</button>
+        <input type="password" id="userPin" placeholder="Nhập mã PIN (4–6 số)" />
+        <button class="btn-primary" onclick="doLookup()">Xác thực & Tra cứu tài khoản</button>
         <div class="grid-2" style="margin-top:8px;">
           <button class="btn-ghost" onclick="doGetDns()">Lấy hồ sơ DNS</button>
           <button class="btn-ghost" onclick="doRotateDns()">Xoay mới DNS</button>
         </div>
       </div>
 
-      <!-- Chỉ hiện sau khi tra cứu thành công -->
+      <!-- Chỉ hiện sau khi xác thực PIN thành công -->
       <div id="customFeaturesArea" class="hidden">
         <div class="acc-banner">
           <span>Đang tùy chỉnh cho: <b id="activeUserLabel">-</b></span>
           <button class="btn-ghost" style="width:auto;padding:5px 10px;margin:0;font-size:11.5px;" onclick="resetLookup()">Đổi nick</button>
         </div>
 
-        <!-- Ghi chú ghim -->
         <div class="panel">
           <div class="panel-head">
             <div class="panel-title">❄️ Ghi Chú Ghim (Pinned Note)</div>
@@ -329,14 +325,12 @@
           <button class="btn-primary" onclick="doSavePinnedNote()">Lưu ghi chú ghim</button>
         </div>
 
-        <!-- Thêm ghi chú riêng -->
         <div class="panel">
           <div class="panel-title" style="margin-bottom:10px;">📝 Thêm Ghi Chú Riêng (Notes)</div>
           <input type="text" id="extraNoteText" placeholder="Nhập thêm 1 câu ghi chú riêng..." />
           <button class="btn-ghost" onclick="doAddNote()">Thêm ghi chú riêng</button>
         </div>
 
-        <!-- 5 App tặng kèm -->
         <div class="panel">
           <div class="panel-head">
             <div class="panel-title">📦 Bộ 5 App Tặng Kèm</div>
@@ -354,39 +348,114 @@
         <div class="output-box" id="outputBox"></div>
       </div>
     </div>
+
+    <!-- TAB 3: ADMIN -->
+    <div id="viewAdmin" class="hidden">
+      <div class="panel" id="adminLoginCard">
+        <div class="panel-title" style="margin-bottom:6px;">🔐 Đăng Nhập Admin</div>
+        <div class="panel-sub">Nhập biến môi trường <b>ADMIN_PASS</b> đã cấu hình trên Render.</div>
+        <input type="password" id="adminPassInput" placeholder="Nhập mật khẩu Admin..." />
+        <button class="btn-primary" onclick="adminLogin()">Mở bảng Admin</button>
+      </div>
+
+      <div id="adminArea" class="hidden">
+        <div class="acc-banner">
+          <span>Đã đăng nhập <b>Admin</b></span>
+          <button class="btn-ghost" style="width:auto;padding:5px 10px;margin:0;font-size:11.5px;" onclick="adminLogout()">Đăng xuất</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">💰 Ví API & Số Dư</div>
+            <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="adminLoadMe()">Kiểm tra</button>
+          </div>
+          <div class="output-box hidden" id="adminMeOut"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:10px;">⚡ Kích Hoạt Gói / Dùng Thử (Trừ Ví API)</div>
+          <input type="text" id="adminOrderUser" placeholder="Nhập @username hoặc link locket.cam" />
+          <div class="grid-2">
+            <button class="btn-ghost" onclick="adminCreateOrder('trial')">Dùng thử 24h</button>
+            <button class="btn-ghost" onclick="adminCreateOrder('1y')">Mua 1 Năm (1y)</button>
+          </div>
+          <button class="btn-primary" style="margin-top:8px;" onclick="adminCreateOrder('vv')">Mua Vĩnh Viễn (vv)</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:6px;">🔑 Cấp / Đặt Lại Mã PIN Cho Khách</div>
+          <div class="panel-sub">Dùng cho cả khách mới và khách cũ chưa có PIN.</div>
+          <input type="text" id="pinUsername" placeholder="Username khách (vd: ten_locket)" />
+          <input type="text" id="pinValue" placeholder="Mã PIN muốn cấp (vd: 2468)" />
+          <div class="grid-2">
+            <button class="btn-ghost" onclick="randomPin()">Tạo PIN ngẫu nhiên</button>
+            <button class="btn-primary" onclick="adminSavePin()">Lưu mã PIN</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">📋 Danh Sách PIN Đã Cấp</div>
+            <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="adminLoadPins()">Làm mới</button>
+          </div>
+          <div id="pinsList"></div>
+        </div>
+
+        <div class="panel hidden" id="adminOutPanel">
+          <div class="panel-title">📡 Kết quả thao tác Admin</div>
+          <div class="output-box" id="adminOutBox"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
 
-  <div class="backdrop" id="actionModal">
+  <!-- Modal hướng dẫn mua -->
+  <div class="backdrop" id="buyModal">
     <div class="modal-card">
-      <h3 class="modal-title" id="mTitle">Xác nhận</h3>
-      <p class="modal-desc" id="mDesc"></p>
-      <input type="text" id="mInput" placeholder="Nhập @username hoặc link locket.cam" />
-      <button class="btn-primary" id="mSubmit" onclick="confirmAction()">Xác nhận ngay</button>
-      <button class="btn-ghost" style="margin-top:8px;" onclick="closeAction()">Đóng</button>
+      <h3 class="modal-title" id="bmTitle">Hướng dẫn đăng ký</h3>
+      <p class="modal-desc" id="bmDesc"></p>
+      <a href="https://zalo.me" target="_blank" rel="noopener" style="text-decoration:none;">
+        <button class="btn-primary" type="button">Nhắn Zalo cho shop ngay</button>
+      </a>
+      <button class="btn-ghost" style="margin-top:8px;" onclick="closeBuyGuide()">Đóng</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    let pendingPlan = null;
     let verifiedUser = '';
+    let verifiedPin = '';
+    let adminPass = sessionStorage.getItem('admin_pass') || '';
 
     function toast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2700);
+      setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function setTab(tab) {
-      const isBuy = tab === 'buy';
-      document.getElementById('viewBuy').classList.toggle('hidden', !isBuy);
-      document.getElementById('viewCustom').classList.toggle('hidden', isBuy);
-      document.getElementById('btnTabBuy').classList.toggle('active', isBuy);
-      document.getElementById('btnTabCustom').classList.toggle('active', !isBuy);
+      document.getElementById('viewBuy').classList.toggle('hidden', tab !== 'buy');
+      document.getElementById('viewCustom').classList.toggle('hidden', tab !== 'custom');
+      document.getElementById('viewAdmin').classList.toggle('hidden', tab !== 'admin');
+      document.getElementById('btnTabBuy').classList.toggle('active', tab === 'buy');
+      document.getElementById('btnTabCustom').classList.toggle('active', tab === 'custom');
+      document.getElementById('btnTabAdmin').classList.toggle('active', tab === 'admin');
+      if (tab === 'admin' && adminPass) {
+        showAdminArea(true);
+      }
+    }
+
+    function openBuyGuide(title, desc) {
+      document.getElementById('bmTitle').textContent = title;
+      document.getElementById('bmDesc').textContent = desc;
+      document.getElementById('buyModal').classList.add('show');
+    }
+    function closeBuyGuide() {
+      document.getElementById('buyModal').classList.remove('show');
     }
 
     function showOut(data) {
@@ -394,53 +463,36 @@
       document.getElementById('outputBox').textContent = JSON.stringify(data, null, 2);
     }
 
+    function showAdminOut(data) {
+      document.getElementById('adminOutPanel').classList.remove('hidden');
+      document.getElementById('adminOutBox').textContent = JSON.stringify(data, null, 2);
+    }
+
     async function callApi(url, options = {}) {
-      const res = await fetch(url, {
-        ...options,
-        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
-      });
+      const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+      if (verifiedPin || document.getElementById('userPin')?.value.trim()) {
+        headers['x-user-pin'] = verifiedPin || document.getElementById('userPin').value.trim();
+      }
+      if (adminPass) {
+        headers['x-admin-pass'] = adminPass;
+      }
+      const res = await fetch(url, { ...options, headers });
       const data = await res.json().catch(() => ({}));
       return { ok: res.ok, status: res.status, data };
     }
 
-    function openAction(type, title, desc) {
-      pendingPlan = type;
-      document.getElementById('mTitle').textContent = title;
-      document.getElementById('mDesc').textContent = desc;
-      document.getElementById('mInput').value = verifiedUser || document.getElementById('targetUser').value.trim();
-      document.getElementById('actionModal').classList.add('show');
+    // ===== KHÁCH HÀNG =====
+    function getCredsOrWarn() {
+      const u = document.getElementById('targetUser').value.trim();
+      const p = document.getElementById('userPin').value.trim();
+      if (!u) { toast('Nhập @username hoặc link Locket!'); return null; }
+      if (!p && !adminPass) { toast('Nhập mã PIN do shop cấp!'); return null; }
+      return { u, p };
     }
 
-    function closeAction() {
-      pendingPlan = null;
-      document.getElementById('actionModal').classList.remove('show');
-    }
-
-    async function confirmAction() {
-      const username = document.getElementById('mInput').value.trim();
-      if (!username) return toast('Bạn chưa nhập username Locket!');
-      document.getElementById('targetUser').value = username;
-      const btn = document.getElementById('mSubmit');
-      btn.disabled = true;
-      btn.textContent = 'Đang xử lý...';
-
-      try {
-        const endpoint = pendingPlan === 'trial' ? '/api/trials' : '/api/orders';
-        const body = pendingPlan === 'trial' ? { username } : { username, plan_id: pendingPlan };
-        const r = await callApi(endpoint, { method: 'POST', body: JSON.stringify(body) });
-        toast(r.ok ? 'Thành công!' : `Lỗi (${r.status})`);
-        setTab('custom');
-        showOut(r.data);
-        if (r.ok) unlockCustomArea(username);
-        closeAction();
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Xác nhận ngay';
-      }
-    }
-
-    function unlockCustomArea(u) {
+    function unlockCustomArea(u, p) {
       verifiedUser = u;
+      verifiedPin = p;
       document.getElementById('activeUserLabel').textContent = u;
       document.getElementById('customFeaturesArea').classList.remove('hidden');
       doLoadApps();
@@ -448,87 +500,80 @@
 
     function resetLookup() {
       verifiedUser = '';
+      verifiedPin = '';
       document.getElementById('targetUser').value = '';
+      document.getElementById('userPin').value = '';
       document.getElementById('customFeaturesArea').classList.add('hidden');
     }
 
-    function getUserOrWarn() {
-      const u = document.getElementById('targetUser').value.trim();
-      if (!u) {
-        toast('Nhập @username hoặc link Locket trước nhé!');
-        return null;
-      }
-      return u;
-    }
-
     async function doLookup() {
-      const u = getUserOrWarn();
-      if (!u) return;
-      const r = await callApi(`/api/lookup?input=${encodeURIComponent(u)}`);
+      const c = getCredsOrWarn();
+      if (!c) return;
+      const r = await callApi(`/api/lookup?input=${encodeURIComponent(c.u)}`);
       showOut(r.data);
       if (r.ok) {
-        toast('Tra cứu thành công — đã mở tùy chỉnh!');
-        unlockCustomArea(u);
+        toast('Xác thực thành công — đã mở tùy chỉnh!');
+        unlockCustomArea(c.u, c.p);
       } else {
-        toast(`Tra cứu thất bại (${r.status})`);
+        toast(r.data?.error || `Lỗi (${r.status})`);
       }
     }
 
     async function doGetDns() {
-      const u = getUserOrWarn();
-      if (!u) return;
-      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/dns`);
-      toast(r.ok ? 'Đã tải hồ sơ DNS' : `Lỗi (${r.status})`);
+      const c = getCredsOrWarn();
+      if (!c) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(c.u)}/dns`);
+      toast(r.ok ? 'Đã tải hồ sơ DNS' : (r.data?.error || `Lỗi (${r.status})`));
       showOut(r.data);
     }
 
     async function doRotateDns() {
-      const u = getUserOrWarn();
-      if (!u) return;
-      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/dns/rotate`, { method: 'POST' });
-      toast(r.ok ? 'Đã xoay mới link DNS' : `Lỗi (${r.status})`);
+      const c = getCredsOrWarn();
+      if (!c) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(c.u)}/dns/rotate`, { method: 'POST' });
+      toast(r.ok ? 'Đã xoay mới link DNS' : (r.data?.error || `Lỗi (${r.status})`));
       showOut(r.data);
     }
 
     async function doSavePinnedNote() {
-      const u = verifiedUser || getUserOrWarn();
-      if (!u) return;
+      const u = verifiedUser;
       const text = document.getElementById('customNoteText').value.trim();
       const theme = document.getElementById('customNoteTheme').value.trim() || 'random';
       const snow = document.getElementById('customNoteSnow').value === 'true';
-      if (!text) return toast('Nhập nội dung ghi chú trước đã!');
+      if (!u || !text) return toast('Nhập nội dung ghi chú trước đã!');
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/pinned-note`, {
-        method: 'POST',
-        body: JSON.stringify({ text, theme, snow })
+        method: 'POST', body: JSON.stringify({ text, theme, snow })
       });
-      toast(r.ok ? 'Đã lưu ghi chú ghim!' : `Lỗi (${r.status})`);
+      toast(r.ok ? 'Đã lưu ghi chú ghim!' : (r.data?.error || `Lỗi (${r.status})`));
       showOut(r.data);
     }
 
     async function doAddNote() {
-      const u = verifiedUser || getUserOrWarn();
-      if (!u) return;
+      const u = verifiedUser;
       const text = document.getElementById('extraNoteText').value.trim();
-      if (!text) return toast('Nhập nội dung ghi chú riêng trước!');
+      if (!u || !text) return toast('Nhập nội dung ghi chú riêng trước!');
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/notes`, {
-        method: 'POST',
-        body: JSON.stringify({ text, theme: 'random', snow: false })
+        method: 'POST', body: JSON.stringify({ text, theme: 'random', snow: false })
       });
-      toast(r.ok ? 'Đã thêm ghi chú riêng!' : `Lỗi (${r.status})`);
+      toast(r.ok ? 'Đã thêm ghi chú riêng!' : (r.data?.error || `Lỗi (${r.status})`));
       showOut(r.data);
     }
 
     async function doLoadApps() {
-      const u = verifiedUser || getUserOrWarn();
+      const u = verifiedUser;
       if (!u) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps`);
       const wrap = document.getElementById('appsList');
       wrap.innerHTML = '';
+      if (!r.ok) {
+        wrap.innerHTML = `<div class="panel-sub">${r.data?.error || 'Không tải được trạng thái app.'}</div>`;
+        return;
+      }
       const list = ['youtube', 'spotify', 'soundcloud', 'wink', 'duolingo'];
       list.forEach(app => {
         const enabled = r.data?.apps?.[app]?.enabled ?? r.data?.[app] ?? true;
         const row = document.createElement('div');
-        row.className = 'app-row';
+        row.className = 'list-row';
         row.innerHTML = `
           <div>
             <div class="app-title">${app}</div>
@@ -543,15 +588,121 @@
     }
 
     async function doToggleApp(app, enabled) {
-      const u = verifiedUser || getUserOrWarn();
+      const u = verifiedUser;
       if (!u) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps/${app}`, {
-        method: 'PUT',
-        body: JSON.stringify({ enabled })
+        method: 'PUT', body: JSON.stringify({ enabled })
       });
-      toast(r.ok ? `Đã ${enabled ? 'bật' : 'tắt'} ${app}` : `Lỗi (${r.status})`);
+      toast(r.ok ? `Đã ${enabled ? 'bật' : 'tắt'} ${app}` : (r.data?.error || `Lỗi (${r.status})`));
       showOut(r.data);
       doLoadApps();
+    }
+
+    // ===== ADMIN =====
+    function showAdminArea(logged) {
+      document.getElementById('adminLoginCard').classList.toggle('hidden', logged);
+      document.getElementById('adminArea').classList.toggle('hidden', !logged);
+      if (logged) {
+        adminLoadPins();
+      }
+    }
+
+    async function adminLogin() {
+      const pass = document.getElementById('adminPassInput').value.trim();
+      if (!pass) return toast('Nhập mật khẩu Admin!');
+      adminPass = pass;
+      const r = await callApi('/api/admin/pins');
+      if (!r.ok) {
+        adminPass = '';
+        return toast('Sai mật khẩu Admin!');
+      }
+      sessionStorage.setItem('admin_pass', pass);
+      toast('Đăng nhập Admin thành công!');
+      showAdminArea(true);
+    }
+
+    function adminLogout() {
+      adminPass = '';
+      sessionStorage.removeItem('admin_pass');
+      document.getElementById('adminPassInput').value = '';
+      showAdminArea(false);
+    }
+
+    async function adminLoadMe() {
+      const r = await callApi('/api/admin/me');
+      const box = document.getElementById('adminMeOut');
+      box.classList.remove('hidden');
+      box.textContent = JSON.stringify(r.data, null, 2);
+      toast(r.ok ? 'Đã tải thông tin ví API' : (r.data?.error || `Lỗi (${r.status})`));
+    }
+
+    async function adminCreateOrder(type) {
+      const username = document.getElementById('adminOrderUser').value.trim();
+      if (!username) return toast('Nhập username khách trước!');
+      const endpoint = type === 'trial' ? '/api/trials' : '/api/orders';
+      const body = type === 'trial' ? { username } : { username, plan_id: type };
+      const r = await callApi(endpoint, { method: 'POST', body: JSON.stringify(body) });
+      showAdminOut(r.data);
+      toast(r.ok ? 'Đã gửi yêu cầu thành công!' : (r.data?.error || `Lỗi (${r.status})`));
+    }
+
+    function randomPin() {
+      document.getElementById('pinValue').value = String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    async function adminSavePin() {
+      const username = document.getElementById('pinUsername').value.trim();
+      const pin = document.getElementById('pinValue').value.trim();
+      if (!username || !pin) return toast('Nhập đủ username và mã PIN!');
+      const r = await callApi('/api/admin/pins', {
+        method: 'POST', body: JSON.stringify({ username, pin })
+      });
+      showAdminOut(r.data);
+      if (r.ok) {
+        toast(`Đã cấp PIN ${pin} cho ${username}`);
+        document.getElementById('pinUsername').value = '';
+        document.getElementById('pinValue').value = '';
+        adminLoadPins();
+      } else {
+        toast(r.data?.error || `Lỗi (${r.status})`);
+      }
+    }
+
+    async function adminLoadPins() {
+      const r = await callApi('/api/admin/pins');
+      const wrap = document.getElementById('pinsList');
+      wrap.innerHTML = '';
+      if (!r.ok) {
+        wrap.innerHTML = `<div class="panel-sub">Không tải được danh sách PIN.</div>`;
+        return;
+      }
+      const entries = Object.entries(r.data || {});
+      if (entries.length === 0) {
+        wrap.innerHTML = `<div class="panel-sub">Chưa cấp mã PIN nào.</div>`;
+        return;
+      }
+      entries.forEach(([u, pin]) => {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.innerHTML = `
+          <div>
+            <div class="app-title" style="text-transform:none;">@${u}</div>
+            <div class="app-status st-on">PIN: <b>${pin}</b></div>
+          </div>
+          <button class="btn-danger" onclick="adminDeletePin('${u}')">Xóa</button>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    async function adminDeletePin(u) {
+      const r = await callApi(`/api/admin/pins/${encodeURIComponent(u)}`, { method: 'DELETE' });
+      if (r.ok) {
+        toast(`Đã xóa PIN của @${u}`);
+        adminLoadPins();
+      } else {
+        toast(r.data?.error || `Lỗi (${r.status})`);
+      }
     }
   </script>
 </body>
