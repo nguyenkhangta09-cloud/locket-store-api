@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Locket Gold Store – Kích Hoạt & Tùy Chỉnh Tự Động</title>
+  <title>Locket Gold Studio</title>
   <style>
     :root {
       --bg-1: #0b1120;
@@ -15,7 +15,6 @@
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --gold: #fbbf24;
-      --gold-2: #f97316;
       --pink: #f472b6;
       --green: #34d399;
       --red: #fb7185;
@@ -37,12 +36,8 @@
       padding: 18px 14px 96px;
     }
 
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-    }
+    .container { max-width: 540px; margin: 0 auto; }
 
-    /* Top Brand */
     .brand {
       display: flex;
       align-items: center;
@@ -53,442 +48,183 @@
       background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
       border: 1px solid var(--card-border);
       backdrop-filter: blur(14px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
       margin-bottom: 14px;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand-left { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
+      width: 48px; height: 48px; border-radius: 16px;
       background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #111827;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 900;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
-      flex-shrink: 0;
+      color: #111827; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; flex-shrink: 0;
     }
-
-    .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
+    .brand-title { font-size: 18px; font-weight: 800; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .pill-live {
       background: rgba(52, 211, 153, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.35);
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      color: var(--green); font-size: 11px; font-weight: 700;
+      padding: 6px 10px; border-radius: 999px; white-space: nowrap;
     }
 
-    /* Segmented Tabs */
     .nav {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 6px;
-      border-radius: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 6px; border-radius: 18px;
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--card-border);
-      margin-bottom: 16px;
+      border: 1px solid var(--card-border); margin-bottom: 16px;
     }
-
     .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 11px 10px;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      border: none; background: transparent; color: var(--muted);
+      padding: 11px 10px; border-radius: 13px; font-size: 13.5px;
+      font-weight: 700; cursor: pointer; transition: all 0.2s ease;
     }
-
     .nav-btn.active {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #081120;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
     }
 
-    /* Glass Card */
     .panel {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-      margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: var(--radius); padding: 16px;
+      backdrop-filter: blur(14px); margin-bottom: 14px;
     }
 
-    /* Trial Box */
-    .trial-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
+    .trial-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .trial-tag {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      display: inline-block; font-size: 10.5px; font-weight: 800;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
     }
-
-    .trial-h {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .trial-p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-
+    .trial-h { font-size: 15px; font-weight: 800; }
+    .trial-p { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
     .btn-trial {
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.16);
-      color: #e0f2fe;
-      padding: 11px 15px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 13px;
-      white-space: nowrap;
-      cursor: pointer;
+      border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe; padding: 11px 15px; border-radius: 14px;
+      font-weight: 800; font-size: 13px; white-space: nowrap; cursor: pointer;
     }
 
-    /* Plans */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
+    .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .plan-card {
-      position: relative;
-      border-radius: var(--radius);
-      padding: 18px 14px 15px;
+      border-radius: var(--radius); padding: 18px 14px 15px;
       background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-      border: 1px solid var(--card-border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      border: 1px solid var(--card-border); display: flex; flex-direction: column;
     }
-
-    .plan-card.pro {
-      border-color: rgba(244, 114, 182, 0.45);
-      box-shadow: 0 12px 28px rgba(244, 114, 182, 0.12);
-    }
-
+    .plan-card.pro { border-color: rgba(244, 114, 182, 0.45); }
     .plan-card.lifetime {
       border-color: rgba(251, 191, 36, 0.55);
       background: linear-gradient(180deg, rgba(251, 191, 36, 0.11), rgba(255, 255, 255, 0.03));
-      box-shadow: 0 14px 32px rgba(251, 191, 36, 0.15);
     }
-
     .badge-top {
-      align-self: flex-start;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      align-self: flex-start; font-size: 10.5px; font-weight: 800;
+      padding: 4px 9px; border-radius: 999px; margin-bottom: 10px;
     }
-
-    .pro .badge-top {
-      background: rgba(244, 114, 182, 0.16);
-      color: #fbcfe8;
-      border: 1px solid rgba(244, 114, 182, 0.35);
-    }
-
-    .lifetime .badge-top {
-      background: rgba(251, 191, 36, 0.18);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-    }
-
-    .plan-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #cbd5e1;
-    }
-
-    .plan-price {
-      font-size: 22px;
-      font-weight: 900;
-      margin: 4px 0 12px;
-      letter-spacing: -0.4px;
-    }
-
+    .pro .badge-top { background: rgba(244, 114, 182, 0.16); color: #fbcfe8; border: 1px solid rgba(244, 114, 182, 0.35); }
+    .lifetime .badge-top { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .plan-name { font-size: 13.5px; font-weight: 700; color: #cbd5e1; }
+    .plan-price { font-size: 22px; font-weight: 900; margin: 4px 0 12px; }
     .pro .plan-price { color: var(--pink); }
     .lifetime .plan-price {
       background: linear-gradient(135deg, #fde047, #fb923c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .perk-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 16px;
-      flex: 1;
-    }
-
+    .perk-list { list-style: none; padding: 0; margin: 0 0 16px; flex: 1; }
     .perk-list li {
-      font-size: 12px;
-      color: #cbd5e1;
-      line-height: 1.4;
-      margin-bottom: 8px;
-      padding-left: 18px;
-      position: relative;
+      font-size: 12px; color: #cbd5e1; line-height: 1.4;
+      margin-bottom: 8px; padding-left: 18px; position: relative;
     }
-
-    .perk-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-size: 11px;
-      color: var(--accent);
-    }
-
+    .perk-list li::before { content: "✦"; position: absolute; left: 0; font-size: 11px; color: var(--accent); }
     .lifetime .perk-list li::before { color: var(--gold); }
 
-    .btn-buy {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 11px 10px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
+    .btn-buy { width: 100%; border: none; border-radius: 14px; padding: 11px 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .pro .btn-buy { background: linear-gradient(135deg, #f472b6, #ec4899); color: #fff; }
+    .lifetime .btn-buy { background: linear-gradient(135deg, #fbbf24, #f97316); color: #111827; }
 
-    .btn-buy:active { transform: scale(0.98); }
-
-    .pro .btn-buy {
-      background: linear-gradient(135deg, #f472b6, #ec4899);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.32);
-    }
-
-    .lifetime .btn-buy {
-      background: linear-gradient(135deg, #fbbf24, #f97316);
-      color: #111827;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
-    }
-
-    /* Free Caption Customizer */
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .panel-title {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .panel-title { font-size: 15px; font-weight: 800; }
+    .panel-sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
     .free-badge {
-      background: rgba(52, 211, 153, 0.16);
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16); color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35); font-size: 11px;
+      font-weight: 800; padding: 4px 10px; border-radius: 999px;
     }
 
-    .panel-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 12px;
+    input[type="text"], select {
+      width: 100%; background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25); color: var(--text);
+      border-radius: 13px; padding: 11px 13px; font-size: 14px;
+      font-family: inherit; outline: none; margin-bottom: 10px;
     }
-
-    input[type="text"], textarea, select {
-      width: 100%;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: var(--text);
-      border-radius: 13px;
-      padding: 11px 13px;
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-      margin-bottom: 10px;
-    }
-
-    input[type="text"]:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-    }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
 
     .btn-primary {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #081120;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      cursor: pointer;
+      width: 100%; border: none; border-radius: 14px; padding: 12px;
+      font-size: 14px; font-weight: 800; color: #081120;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); cursor: pointer;
     }
-
     .btn-ghost {
-      width: 100%;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 13px;
-      padding: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
+      width: 100%; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 13px;
+      padding: 10px; font-size: 13px; font-weight: 700; color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04); cursor: pointer;
     }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .acc-banner {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+      font-size: 12.5px; color: #d1fae5;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     .app-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .app-row:last-child { border-bottom: none; }
-
     .app-title { font-size: 13.5px; font-weight: 700; text-transform: capitalize; }
     .app-status { font-size: 11.5px; margin-top: 2px; }
     .st-on { color: var(--green); }
     .st-off { color: var(--red); }
 
-    .mini-toggle {
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .mini-toggle { border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .mini-toggle.off { background: rgba(251, 113, 133, 0.18); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); }
     .mini-toggle.on { background: rgba(52, 211, 153, 0.18); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.4); }
 
     .output-box {
-      background: #060b16;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      color: #cbd5e1;
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 12px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-x: auto;
-      margin-top: 10px;
+      background: #060b16; border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #cbd5e1; border-radius: 14px; padding: 12px; font-size: 12px;
+      white-space: pre-wrap; word-break: break-word; overflow-x: auto; margin-top: 10px;
     }
 
-    /* Floating Support */
     .support-fab {
-      position: fixed;
-      right: 14px;
-      bottom: 16px;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
-      z-index: 60;
+      position: fixed; right: 14px; bottom: 16px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff;
+      text-decoration: none; font-weight: 800; font-size: 13px;
+      padding: 11px 16px; border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45); z-index: 60;
     }
 
-    /* Modal */
     .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 120;
-      backdrop-filter: blur(5px);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 120; backdrop-filter: blur(5px);
     }
     .backdrop.show { display: flex; }
-
     .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      width: 100%; max-width: 400px; background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 20px;
     }
-
     .modal-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
     .modal-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
+      position: fixed; top: 16px; left: 50%;
       transform: translateX(-50%) translateY(-90px);
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      z-index: 200;
-      transition: transform 0.25s ease;
-      max-width: 92vw;
-      text-align: center;
+      background: #0f172a; color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.4); padding: 10px 18px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      z-index: 200; transition: transform 0.25s ease; max-width: 92vw; text-align: center;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -497,7 +233,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Header -->
     <div class="brand">
       <div class="brand-left">
         <div class="brand-icon">✦</div>
@@ -509,15 +244,13 @@
       <div class="pill-live">● API Ready</div>
     </div>
 
-    <!-- Switch Tab -->
     <div class="nav">
       <button class="nav-btn active" id="btnTabBuy" onclick="setTab('buy')">💎 Mua Gói & Dùng Thử</button>
       <button class="nav-btn" id="btnTabCustom" onclick="setTab('custom')">🎛️ Tùy Chỉnh & DNS</button>
     </div>
 
-    <!-- TAB BUY -->
+    <!-- TAB 1: MUA GÓI & DÙNG THỬ -->
     <div id="viewBuy">
-      <!-- Trial -->
       <div class="panel trial-box">
         <div>
           <span class="trial-tag">Dùng thử miễn phí</span>
@@ -527,7 +260,6 @@
         <button class="btn-trial" onclick="openAction('trial', 'Dùng thử 24h (0đ)', 'Nhập @username hoặc link Locket để kích hoạt dùng thử.')">Dùng thử</button>
       </div>
 
-      <!-- 2 Plans -->
       <div class="plans-grid">
         <div class="plan-card pro">
           <span class="badge-top">GÓI 1 NĂM</span>
@@ -556,23 +288,21 @@
         </div>
       </div>
 
-      <!-- Free Caption Quick Add -->
       <div class="panel">
         <div class="panel-head">
-          <div class="panel-title">✍️ Thêm Ghi Chú / Caption</div>
-          <span class="free-badge">MIỄN PHÍ CHO KHÁCH</span>
+          <div class="panel-title">✍️ Ghi Chú / Caption Miễn Phí</div>
+          <span class="free-badge">TẶNG KÈM FREE</span>
         </div>
         <div class="panel-sub">
-          Phần ghi chú được tặng kèm miễn phí—khách có thể tự thêm ghi chú ghim ngay dưới đây hoặc sang tab <b>Tùy chỉnh & DNS</b> để quản lý sâu hơn.
+          Tính năng ghi chú được tặng miễn phí cho khách—hãy sang tab <b>Tùy Chỉnh & DNS</b>, tra cứu tài khoản để tự thêm hoặc chỉnh ghi chú trực tiếp.
         </div>
-        <input type="text" id="quickUsername" placeholder="Username Locket (vd: ten_cua_ban)" />
-        <input type="text" id="quickNote" placeholder="Nội dung ghi chú (vd: ☕ Hôm nay chill nhé)" />
-        <button class="btn-primary" onclick="sendQuickPinnedNote()">Cập nhật ghi chú ngay</button>
+        <button class="btn-ghost" onclick="setTab('custom')">Đi tới Tùy Chỉnh & DNS →</button>
       </div>
     </div>
 
-    <!-- TAB CUSTOMIZE & DNS -->
+    <!-- TAB 2: TÙY CHỈNH & DNS -->
     <div id="viewCustom" class="hidden">
+      <!-- Khung tra cứu & hồ sơ DNS hiển thị ban đầu -->
       <div class="panel">
         <div class="panel-title" style="margin-bottom:10px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
         <input type="text" id="targetUser" placeholder="Nhập @username hoặc link https://locket.cam/..." />
@@ -583,28 +313,58 @@
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-title" style="margin-bottom:10px;">❄️ Ghi Chú Ghim (Pinned Note)</div>
-        <input type="text" id="customNoteText" placeholder="Nhập nội dung ghi chú ghim..." />
-        <div class="grid-2">
-          <input type="text" id="customNoteTheme" value="random" placeholder="Theme (vd: random)" />
-          <select id="customNoteSnow">
-            <option value="true">Tuyết rơi: Bật</option>
-            <option value="false">Tuyết rơi: Tắt</option>
-          </select>
+      <!-- Toàn bộ tính năng bên dưới chỉ hiện sau khi tra cứu thành công -->
+      <div id="customFeaturesArea" class="hidden">
+        <div class="acc-banner">
+          <span>Đang tùy chỉnh cho: <b id="activeUserLabel">-</b></span>
+          <button class="btn-ghost" style="width:auto;padding:5px 10px;margin:0;font-size:11.5px;" onclick="resetLookup()">Đổi nick</button>
         </div>
-        <button class="btn-primary" onclick="doSavePinnedNote()">Lưu ghi chú ghim</button>
-      </div>
 
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">📦 Bộ 5 App Tặng Kèm</div>
-          <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="doLoadApps()">Làm mới</button>
+        <!-- Ghi chú ghim -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">❄️ Ghi Chú Ghim (Pinned Note)</div>
+            <span class="free-badge">FREE</span>
+          </div>
+          <input type="text" id="customNoteText" placeholder="Nhập nội dung ghi chú ghim..." />
+          <div class="grid-2">
+            <input type="text" id="customNoteTheme" value="random" placeholder="Theme (vd: random)" />
+            <select id="customNoteSnow">
+              <option value="true">Tuyết rơi: Bật</option>
+              <option value="false">Tuyết rơi: Tắt</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="doSavePinnedNote()">Lưu ghi chú ghim</button>
         </div>
-        <div class="panel-sub" style="margin-bottom:6px;">
-          YouTube • Spotify • SoundCloud • Wink • Duolingo
+
+        <!-- Thêm ghi chú riêng -->
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:10px;">📝 Thêm Ghi Chú Riêng (Notes)</div>
+          <input type="text" id="extraNoteText" placeholder="Nhập thêm 1 câu ghi chú riêng..." />
+          <button class="btn-ghost" onclick="doAddNote()">Thêm ghi chú riêng</button>
         </div>
-        <div id="appsList"></div>
+
+        <!-- 5 App tặng kèm -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">📦 Bộ 5 App Tặng Kèm</div>
+            <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="doLoadApps()">Làm mới</button>
+          </div>
+          <div class="panel-sub" style="margin-bottom:6px;">
+            YouTube • Spotify • SoundCloud • Wink • Duolingo
+          </div>
+          <div id="appsList"></div>
+        </div>
+
+        <!-- Cá nhân hóa nhanh & Chẩn đoán -->
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:10px;">✨ Cá Nhân Hóa & Kiểm Tra</div>
+          <input type="text" id="goldSinceInput" placeholder="Ngày Gold (vd: 19/05/2005)" />
+          <div class="grid-2">
+            <button class="btn-ghost" onclick="doUpdateGoldSince()">Đổi ngày Gold</button>
+            <button class="btn-ghost" onclick="doDiagnose()">Tự kiểm tra lỗi</button>
+          </div>
+        </div>
       </div>
 
       <div class="panel hidden" id="outputPanel">
@@ -616,7 +376,6 @@
 
   <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
 
-  <!-- Modal -->
   <div class="backdrop" id="actionModal">
     <div class="modal-card">
       <h3 class="modal-title" id="mTitle">Xác nhận</h3>
@@ -631,6 +390,7 @@
 
   <script>
     let pendingPlan = null;
+    let verifiedUser = '';
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -665,7 +425,7 @@
       pendingPlan = type;
       document.getElementById('mTitle').textContent = title;
       document.getElementById('mDesc').textContent = desc;
-      document.getElementById('mInput').value = document.getElementById('targetUser').value.trim();
+      document.getElementById('mInput').value = verifiedUser || document.getElementById('targetUser').value.trim();
       document.getElementById('actionModal').classList.add('show');
     }
 
@@ -683,17 +443,13 @@
       btn.textContent = 'Đang xử lý...';
 
       try {
-        if (pendingPlan === 'trial') {
-          const r = await callApi('/api/trials', { method: 'POST', body: JSON.stringify({ username }) });
-          toast(r.ok ? 'Đã kích hoạt dùng thử 24h!' : `Lỗi (${r.status})`);
-          setTab('custom');
-          showOut(r.data);
-        } else {
-          const r = await callApi('/api/orders', { method: 'POST', body: JSON.stringify({ username, plan_id: pendingPlan }) });
-          toast(r.ok ? 'Tạo đơn thành công!' : `Lỗi (${r.status})`);
-          setTab('custom');
-          showOut(r.data);
-        }
+        const endpoint = pendingPlan === 'trial' ? '/api/trials' : '/api/orders';
+        const body = pendingPlan === 'trial' ? { username } : { username, plan_id: pendingPlan };
+        const r = await callApi(endpoint, { method: 'POST', body: JSON.stringify(body) });
+        toast(r.ok ? 'Thành công!' : `Lỗi (${r.status})`);
+        setTab('custom');
+        showOut(r.data);
+        if (r.ok) unlockCustomArea(username);
         closeAction();
       } finally {
         btn.disabled = false;
@@ -701,18 +457,17 @@
       }
     }
 
-    async function sendQuickPinnedNote() {
-      const u = document.getElementById('quickUsername').value.trim();
-      const text = document.getElementById('quickNote').value.trim();
-      if (!u || !text) return toast('Nhập đủ username và nội dung ghi chú nhé!');
-      document.getElementById('targetUser').value = u;
-      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/pinned-note`, {
-        method: 'POST',
-        body: JSON.stringify({ text, theme: 'random', snow: true })
-      });
-      toast(r.ok ? 'Đã cập nhật ghi chú miễn phí!' : `Lỗi (${r.status})`);
-      setTab('custom');
-      showOut(r.data);
+    function unlockCustomArea(u) {
+      verifiedUser = u;
+      document.getElementById('activeUserLabel').textContent = u;
+      document.getElementById('customFeaturesArea').classList.remove('hidden');
+      doLoadApps();
+    }
+
+    function resetLookup() {
+      verifiedUser = '';
+      document.getElementById('targetUser').value = '';
+      document.getElementById('customFeaturesArea').classList.add('hidden');
     }
 
     function getUserOrWarn() {
@@ -728,8 +483,13 @@
       const u = getUserOrWarn();
       if (!u) return;
       const r = await callApi(`/api/lookup?input=${encodeURIComponent(u)}`);
-      toast(r.ok ? 'Tra cứu hoàn tất' : `Lỗi (${r.status})`);
       showOut(r.data);
+      if (r.ok) {
+        toast('Tra cứu thành công — đã mở tùy chỉnh!');
+        unlockCustomArea(u);
+      } else {
+        toast(`Tra cứu thất bại (${r.status})`);
+      }
     }
 
     async function doGetDns() {
@@ -749,7 +509,7 @@
     }
 
     async function doSavePinnedNote() {
-      const u = getUserOrWarn();
+      const u = verifiedUser || getUserOrWarn();
       if (!u) return;
       const text = document.getElementById('customNoteText').value.trim();
       const theme = document.getElementById('customNoteTheme').value.trim() || 'random';
@@ -763,11 +523,23 @@
       showOut(r.data);
     }
 
+    async function doAddNote() {
+      const u = verifiedUser || getUserOrWarn();
+      if (!u) return;
+      const text = document.getElementById('extraNoteText').value.trim();
+      if (!text) return toast('Nhập nội dung ghi chú riêng trước!');
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/notes`, {
+        method: 'POST',
+        body: JSON.stringify({ text, theme: 'random', snow: false })
+      });
+      toast(r.ok ? 'Đã thêm ghi chú riêng!' : `Lỗi (${r.status})`);
+      showOut(r.data);
+    }
+
     async function doLoadApps() {
-      const u = getUserOrWarn();
+      const u = verifiedUser || getUserOrWarn();
       if (!u) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps`);
-      showOut(r.data);
       const wrap = document.getElementById('appsList');
       wrap.innerHTML = '';
       const list = ['youtube', 'spotify', 'soundcloud', 'wink', 'duolingo'];
@@ -789,14 +561,36 @@
     }
 
     async function doToggleApp(app, enabled) {
-      const u = getUserOrWarn();
+      const u = verifiedUser || getUserOrWarn();
       if (!u) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps/${app}`, {
         method: 'PUT',
         body: JSON.stringify({ enabled })
       });
       toast(r.ok ? `Đã ${enabled ? 'bật' : 'tắt'} ${app}` : `Lỗi (${r.status})`);
+      showOut(r.data);
       doLoadApps();
+    }
+
+    async function doUpdateGoldSince() {
+      const u = verifiedUser || getUserOrWarn();
+      if (!u) return;
+      const gold_since = document.getElementById('goldSinceInput').value.trim();
+      if (!gold_since) return toast('Nhập ngày Gold trước nhé!');
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/preferences`, {
+        method: 'PUT',
+        body: JSON.stringify({ gold_since })
+      });
+      toast(r.ok ? 'Đã cập nhật ngày Gold!' : `Lỗi (${r.status})`);
+      showOut(r.data);
+    }
+
+    async function doDiagnose() {
+      const u = verifiedUser || getUserOrWarn();
+      if (!u) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/diagnose`);
+      toast(r.ok ? 'Đã kiểm tra xong!' : `Lỗi (${r.status})`);
+      showOut(r.data);
     }
   </script>
 </body>
