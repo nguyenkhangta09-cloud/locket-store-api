@@ -7,7 +7,7 @@ const PORT = process.env.PORT || 3000;
 const API_BASE = 'https://caidat.xyz/api/v1';
 const API_KEY = process.env.LOCKET_API_KEY || '';
 
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 async function callShopApi(endpoint, options = {}) {
@@ -41,31 +41,20 @@ async function callShopApi(endpoint, options = {}) {
   return { status: res.status, data };
 }
 
-// 1. Kiểm tra ví & gói cước
-app.get('/api/me', async (req, res) => {
-  const r = await callShopApi('/me');
-  res.status(r.status).json(r.data);
-});
-
-app.get('/api/plans', async (req, res) => {
-  const r = await callShopApi('/plans');
-  res.status(r.status).json(r.data);
-});
-
-// 2. Tra cứu username hoặc link locket.cam
+// Tra cứu & tài khoản
 app.get('/api/lookup', async (req, res) => {
   const input = encodeURIComponent(req.query.input || '');
   const r = await callShopApi(`/lookup?input=${input}`);
   res.status(r.status).json(r.data);
 });
 
-// 3. Chi tiết tài khoản & DNS
 app.get('/api/accounts/:u', async (req, res) => {
   const u = encodeURIComponent(req.params.u);
   const r = await callShopApi(`/accounts/${u}`);
   res.status(r.status).json(r.data);
 });
 
+// DNS
 app.get('/api/accounts/:u/dns', async (req, res) => {
   const u = encodeURIComponent(req.params.u);
   const r = await callShopApi(`/accounts/${u}/dns?include_mobileconfig=1`);
@@ -78,7 +67,7 @@ app.post('/api/accounts/:u/dns/rotate', async (req, res) => {
   res.status(r.status).json(r.data);
 });
 
-// 4. Dùng thử 24h & Mua gói
+// Dùng thử & Mua gói
 app.post('/api/trials', async (req, res) => {
   const r = await callShopApi('/trials', {
     method: 'POST',
@@ -100,7 +89,7 @@ app.post('/api/orders', async (req, res) => {
   res.status(r.status).json(r.data);
 });
 
-// 5. Ghi chú ghim (pinned-note)
+// Ghi chú ghim & Ghi chú riêng
 app.post('/api/accounts/:u/pinned-note', async (req, res) => {
   const u = encodeURIComponent(req.params.u);
   const r = await callShopApi(`/accounts/${u}/pinned-note`, {
@@ -114,7 +103,22 @@ app.post('/api/accounts/:u/pinned-note', async (req, res) => {
   res.status(r.status).json(r.data);
 });
 
-// 6. 5 App tặng kèm (bonus-apps)
+app.get('/api/accounts/:u/notes', async (req, res) => {
+  const u = encodeURIComponent(req.params.u);
+  const r = await callShopApi(`/accounts/${u}/notes`);
+  res.status(r.status).json(r.data);
+});
+
+app.post('/api/accounts/:u/notes', async (req, res) => {
+  const u = encodeURIComponent(req.params.u);
+  const r = await callShopApi(`/accounts/${u}/notes`, {
+    method: 'POST',
+    body: req.body
+  });
+  res.status(r.status).json(r.data);
+});
+
+// 5 App tặng kèm
 app.get('/api/accounts/:u/bonus-apps', async (req, res) => {
   const u = encodeURIComponent(req.params.u);
   const r = await callShopApi(`/accounts/${u}/bonus-apps`);
@@ -128,6 +132,37 @@ app.put('/api/accounts/:u/bonus-apps/:app', async (req, res) => {
     method: 'PUT',
     body: { enabled: Boolean(req.body.enabled) }
   });
+  res.status(r.status).json(r.data);
+});
+
+// Cá nhân hóa, AI Key & Chẩn đoán lỗi
+app.put('/api/accounts/:u/preferences', async (req, res) => {
+  const u = encodeURIComponent(req.params.u);
+  const r = await callShopApi(`/accounts/${u}/preferences`, {
+    method: 'PUT',
+    body: req.body
+  });
+  res.status(r.status).json(r.data);
+});
+
+app.get('/api/accounts/:u/preferences/preview', async (req, res) => {
+  const u = encodeURIComponent(req.params.u);
+  const r = await callShopApi(`/accounts/${u}/preferences/preview`);
+  res.status(r.status).json(r.data);
+});
+
+app.post('/api/accounts/:u/ai-key', async (req, res) => {
+  const u = encodeURIComponent(req.params.u);
+  const r = await callShopApi(`/accounts/${u}/ai-key`, {
+    method: 'POST',
+    body: req.body
+  });
+  res.status(r.status).json(r.data);
+});
+
+app.get('/api/accounts/:u/diagnose', async (req, res) => {
+  const u = encodeURIComponent(req.params.u);
+  const r = await callShopApi(`/accounts/${u}/diagnose`);
   res.status(r.status).json(r.data);
 });
 
