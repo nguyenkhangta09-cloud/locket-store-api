@@ -113,7 +113,7 @@ async function callShopApi(endpoint, options = {}) {
   return { status: res.status, data };
 }
 
-// Tạo thông tin & link ảnh QR thanh toán cho khách
+// Tạo mã QR thanh toán
 app.post('/api/checkout/qr', (req, res) => {
   const u = normalizeUser(req.body.username);
   const planId = req.body.plan_id;
@@ -141,7 +141,7 @@ app.post('/api/checkout/qr', (req, res) => {
   });
 });
 
-// Khách kích hoạt sau khi thanh toán (cần mã duyệt PAY_APPROVE_CODE hoặc Admin)
+// Kích hoạt gói sau thanh toán + cấp PIN + lấy DNS
 app.post('/api/checkout/activate', async (req, res) => {
   const u = normalizeUser(req.body.username);
   const planId = req.body.plan_id;
@@ -153,7 +153,7 @@ app.post('/api/checkout/activate', async (req, res) => {
 
   if (!isAdmin(req) && approveCode !== PAY_APPROVE_CODE) {
     return res.status(401).json({
-      error: 'Mã xác nhận thanh toán chưa đúng. Sau khi ck xong hãy nhắn Zalo để nhận mã kích hoạt!'
+      error: 'Mã xác nhận thanh toán chưa đúng. Vui lòng kiểm tra lại!'
     });
   }
 
