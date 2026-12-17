@@ -120,6 +120,11 @@ async function callShopApi(endpoint, options = {}) {
   return { status: res.status, data };
 }
 
+// Cấu hình công khai cho client (link video hướng dẫn)
+app.get('/api/config', (req, res) => {
+  res.json({ guide_video_url: GUIDE_VIDEO_URL });
+});
+
 async function finalizePaidCheckout(checkout) {
   const orderCode = genOrderCode();
   const idemKey = `ord-${orderCode}`;
