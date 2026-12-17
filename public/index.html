@@ -157,6 +157,11 @@
       font-size: 14px; font-weight: 800; color: #052e16;
       background: linear-gradient(135deg, #34d399, #10b981); cursor: pointer;
     }
+    .btn-gold {
+      width: 100%; border: none; border-radius: 14px; padding: 12px 10px;
+      font-size: 13.5px; font-weight: 800; color: #111827;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); cursor: pointer;
+    }
     .btn-ghost {
       width: 100%; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 13px;
       padding: 10px; font-size: 13px; font-weight: 700; color: #e2e8f0;
@@ -167,7 +172,7 @@
       padding: 6px 10px; font-size: 12px; font-weight: 700; color: #fecdd3;
       background: rgba(251, 113, 133, 0.16); cursor: pointer;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .qr-box {
       text-align: center;
@@ -178,17 +183,91 @@
       margin: 12px 0;
     }
     .qr-box img {
-      max-width: 240px;
+      max-width: 225px;
       width: 100%;
       border-radius: 14px;
       background: #fff;
       padding: 8px;
     }
-    .qr-meta {
+    .bank-info-box {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-top: 12px;
       font-size: 12.5px;
       color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .warn-box {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: #fecdd3;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
       margin-top: 10px;
+    }
+
+    /* Thẻ xác nhận giống ảnh gửi lên + Mã PIN */
+    .gold-confirm-card {
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .gold-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .gold-badge {
+      background: #fbbf24;
+      color: #111827;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .bonus-pill {
+      color: #34d399;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .order-inner-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .order-code-h {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .order-desc-p {
+      font-size: 13px;
+      color: #cbd5e1;
       line-height: 1.5;
+      margin: 0 0 8px;
+    }
+    .pin-highlight {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
     }
 
     .acc-banner {
@@ -261,7 +340,7 @@
         <div class="brand-icon">✦</div>
         <div>
           <div class="brand-title">Locket Gold Studio</div>
-          <div class="brand-sub">Tạo mã QR tự động • Nhận DNS & PIN ngay</div>
+          <div class="brand-sub">QR tự động • Kích hoạt tức thì • Cấp DNS & PIN</div>
         </div>
       </div>
       <div class="pill-live">● API Ready</div>
@@ -319,12 +398,33 @@
 
     <!-- TAB 2: TÙY CHỈNH & DNS -->
     <div id="viewCustom" class="hidden">
+      <!-- Trang xác nhận xuất hiện sau khi có biến động số dư -->
+      <div id="goldConfirmedCard" class="gold-confirm-card hidden">
+        <div class="gold-top-row">
+          <span class="gold-badge">👑 GOLD ACTIVE</span>
+          <span class="bonus-pill">● 5 App Tặng Kèm</span>
+        </div>
+
+        <div class="order-inner-box">
+          <div class="order-code-h" id="confirmedOrderCode">Mã đơn: -</div>
+          <p class="order-desc-p">
+            Đã cấp link DNS + Video Drive hướng dẫn & mở khóa 7 công cụ tuỳ chỉnh.
+          </p>
+          <span class="pin-highlight" id="confirmedPinBadge">Mã PIN: -</span>
+        </div>
+
+        <div class="grid-2">
+          <button class="btn-gold" onclick="installDnsProfile()">Cài DNS Profile</button>
+          <button class="btn-ghost" style="padding:12px 10px;" onclick="openGuideDrive()">Video Drive</button>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="panel-title" style="margin-bottom:6px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
-        <div class="panel-sub">Nhập username/link Locket và mã PIN đã nhận sau khi kích hoạt.</div>
+        <div class="panel-sub">Nhập username/link Locket và mã PIN để kiểm tra và tùy chỉnh.</div>
         <input type="text" id="targetUser" placeholder="Nhập @username hoặc link https://locket.cam/..." />
         <input type="password" id="userPin" placeholder="Nhập mã PIN (4 số)" />
-        <button class="btn-primary" onclick="doLookup()">Xác thực & Tra cứu tài khoản</button>
+        <button class="btn-primary" onclick="doLookup()">Kiểm tra & Mở tùy chỉnh</button>
         <div class="grid-2" style="margin-top:8px;">
           <button class="btn-ghost" onclick="doGetDns()">Lấy hồ sơ DNS</button>
           <button class="btn-ghost" onclick="doRotateDns()">Xoay mới DNS</button>
@@ -401,7 +501,13 @@
         </div>
 
         <div class="panel">
-          <div class="panel-title" style="margin-bottom:10px;">⚡ Kích Hoạt Gói / Dùng Thử</div>
+          <div class="panel-title" style="margin-bottom:6px;">📥 Khách Đang Chờ Xác Nhận Chuyển Khoản</div>
+          <button class="btn-ghost" style="margin-bottom:8px;" onclick="adminLoadPending()">Tải danh sách chờ</button>
+          <div id="pendingList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:10px;">⚡ Kích Hoạt Gói / Dùng Thử Nhanh</div>
           <input type="text" id="adminOrderUser" placeholder="Nhập @username hoặc link locket.cam" />
           <div class="grid-2">
             <button class="btn-ghost" onclick="adminCreateOrder('trial')">Dùng thử 24h</button>
@@ -412,7 +518,6 @@
 
         <div class="panel">
           <div class="panel-title" style="margin-bottom:6px;">🔑 Cấp / Đặt Lại Mã PIN Cho Khách</div>
-          <div class="panel-sub">Dùng cho cả khách mới và khách cũ chưa có PIN.</div>
           <input type="text" id="pinUsername" placeholder="Username khách (vd: ten_locket)" />
           <input type="text" id="pinValue" placeholder="Mã PIN muốn cấp (vd: 2468)" />
           <div class="grid-2">
@@ -439,23 +544,23 @@
 
   <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
 
-  <!-- Modal QR thanh toán & kích hoạt -->
+  <!-- Modal QR thanh toán -->
   <div class="backdrop" id="qrModal">
     <div class="modal-card">
       <h3 class="modal-title" id="qmTitle">Thanh toán QR</h3>
-      <p class="modal-desc" id="qmDesc">Nhập @username hoặc link Locket để web tạo mã QR thanh toán tự động.</p>
+      <p class="modal-desc" id="qmDesc">Nhập @username hoặc link Locket để tạo mã QR chuyển khoản.</p>
 
       <input type="text" id="qmUsername" placeholder="Nhập @username hoặc link https://locket.cam/..." />
-      <button class="btn-primary" onclick="generateQr()">Tạo mã QR thanh toán</button>
+      <button class="btn-primary" onclick="generateQr()">Tạo mã QR</button>
 
       <div class="qr-box hidden" id="qrResultBox">
         <img id="qrImg" alt="Mã QR thanh toán" />
-        <div class="qr-meta" id="qrMeta"></div>
+        <div class="bank-info-box" id="bankInfoBox"></div>
       </div>
 
-      <div id="activateStep" class="hidden" style="margin-top:10px;">
-        <input type="password" id="approveCodeInput" placeholder="Nhập mã duyệt kích hoạt sau khi ck" />
-        <button class="btn-success" onclick="activateAfterPay()">Đã thanh toán — Kích hoạt & Lấy DNS</button>
+      <div id="paidActionWrap" class="hidden" style="margin-top:10px;">
+        <button class="btn-success" onclick="confirmPaid()">Tôi đã thanh toán</button>
+        <div class="warn-box hidden" id="paidWaitMsg"></div>
       </div>
 
       <button class="btn-ghost" style="margin-top:8px;" onclick="closeQrModal()">Đóng</button>
@@ -478,7 +583,9 @@
 
   <script>
     let selectedPlanId = '';
-    let selectedPlanLabel = '';
+    let currentSessionId = '';
+    let currentDnsUrl = '';
+    let currentGuideUrl = '';
     let verifiedUser = '';
     let verifiedPin = '';
     let adminPass = sessionStorage.getItem('admin_pass') || '';
@@ -487,7 +594,7 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2800);
+      setTimeout(() => el.classList.remove('show'), 3200);
     }
 
     function setTab(tab) {
@@ -500,28 +607,22 @@
       if (tab === 'admin' && adminPass) showAdminArea(true);
     }
 
-    function openTrialInfo() {
-      document.getElementById('trialModal').classList.add('show');
-    }
-    function closeTrialModal() {
-      document.getElementById('trialModal').classList.remove('show');
-    }
+    function openTrialInfo() { document.getElementById('trialModal').classList.add('show'); }
+    function closeTrialModal() { document.getElementById('trialModal').classList.remove('show'); }
 
     function openQrModal(planId, planName, priceText) {
       selectedPlanId = planId;
-      selectedPlanLabel = `${planName} – ${priceText}`;
-      document.getElementById('qmTitle').textContent = selectedPlanLabel;
-      document.getElementById('qmDesc').textContent = 'Nhập @username hoặc link Locket để hệ thống tạo mã QR chuyển khoản đúng số tiền.';
+      currentSessionId = '';
+      document.getElementById('qmTitle').textContent = `${planName} – ${priceText}`;
+      document.getElementById('qmDesc').textContent = 'Nhập @username hoặc link Locket để hệ thống tạo mã QR chuyển khoản.';
       document.getElementById('qmUsername').value = verifiedUser || '';
       document.getElementById('qrResultBox').classList.add('hidden');
-      document.getElementById('activateStep').classList.add('hidden');
-      document.getElementById('approveCodeInput').value = '';
+      document.getElementById('paidActionWrap').classList.add('hidden');
+      document.getElementById('paidWaitMsg').classList.add('hidden');
       document.getElementById('qrModal').classList.add('show');
     }
 
-    function closeQrModal() {
-      document.getElementById('qrModal').classList.remove('show');
-    }
+    function closeQrModal() { document.getElementById('qrModal').classList.remove('show'); }
 
     function showOut(data) {
       document.getElementById('outputPanel').classList.remove('hidden');
@@ -555,42 +656,82 @@
       });
       if (!r.ok) return toast(r.data?.error || 'Không tạo được mã QR');
 
+      currentSessionId = r.data.session_id;
       document.getElementById('qrImg').src = r.data.qr_url;
-      document.getElementById('qrMeta').innerHTML = `
-        Ngân hàng: <b>${r.data.bank_id}</b> • STK: <b>${r.data.bank_account}</b><br/>
-        Chủ TK: <b>${r.data.bank_owner}</b><br/>
-        Số tiền: <b>${Number(r.data.amount).toLocaleString('vi-VN')}đ</b><br/>
-        Nội dung CK: <b>${r.data.memo}</b>
+      document.getElementById('bankInfoBox').innerHTML = `
+        <div><b>Ngân hàng:</b> ${r.data.bank_id}</div>
+        <div><b>Số tài khoản:</b> ${r.data.bank_account}</div>
+        <div><b>Tên chủ tài khoản:</b> ${r.data.bank_owner}</div>
+        <div><b>Số tiền:</b> ${Number(r.data.amount).toLocaleString('vi-VN')}đ</div>
+        <div><b>Nội dung CK:</b> ${r.data.memo}</div>
       `;
+      document.getElementById('paidWaitMsg').classList.add('hidden');
       document.getElementById('qrResultBox').classList.remove('hidden');
-      document.getElementById('activateStep').classList.remove('hidden');
-      toast('Đã tạo mã QR thanh toán!');
+      document.getElementById('paidActionWrap').classList.remove('hidden');
+      toast('Đã tạo mã QR thanh toán');
     }
 
-    async function activateAfterPay() {
-      const username = document.getElementById('qmUsername').value.trim();
-      const approve_code = document.getElementById('approveCodeInput').value.trim();
-      if (!username) return toast('Thiếu username Locket!');
-
-      const r = await callApi('/api/checkout/activate', {
-        method: 'POST',
-        body: JSON.stringify({ username, plan_id: selectedPlanId, approve_code })
-      });
-
-      if (!r.ok) return toast(r.data?.error || `Lỗi kích hoạt (${r.status})`);
+    function renderCompletedCard(data) {
+      const dnsObj = data.dns || {};
+      currentDnsUrl = dnsObj.dns_url || dnsObj.url || dnsObj.profile_url || dnsObj.mobileconfig_url || '';
+      currentGuideUrl = data.guide_video_url || '';
 
       closeQrModal();
       setTab('custom');
-      document.getElementById('targetUser').value = r.data.username;
-      document.getElementById('userPin').value = r.data.pin;
-      unlockCustomArea(r.data.username, r.data.pin);
+
+      document.getElementById('targetUser').value = data.username;
+      document.getElementById('userPin').value = data.pin || '';
+      unlockCustomArea(data.username, data.pin || '');
+
+      document.getElementById('confirmedOrderCode').textContent = `Mã đơn: ${data.order_code}`;
+      document.getElementById('confirmedPinBadge').textContent = `Mã PIN: ${data.pin || '-'}`;
+      document.getElementById('goldConfirmedCard').classList.remove('hidden');
+
       showOut({
-        message: `Kích hoạt thành công! Mã PIN của bạn là: ${r.data.pin}`,
-        pin: r.data.pin,
-        dns: r.data.dns,
-        order: r.data.order
+        order_code: data.order_code,
+        username: data.username,
+        pin: data.pin,
+        dns: data.dns
       });
-      toast(`Kích hoạt xong! Mã PIN của bạn: ${r.data.pin}`);
+    }
+
+    async function confirmPaid() {
+      if (!currentSessionId) return toast('Vui lòng tạo mã QR trước');
+      const r = await callApi('/api/checkout/paid', {
+        method: 'POST',
+        body: JSON.stringify({ session_id: currentSessionId })
+      });
+
+      if (r.status === 202 || r.data?.paid === false) {
+        const box = document.getElementById('paidWaitMsg');
+        box.textContent = r.data?.message || 'Hệ thống đang kiểm tra đơn hàng, vui lòng liên hệ Admin để nhận hỗ trợ.';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      if (!r.ok) {
+        return toast(r.data?.error || 'Hệ thống đang kiểm tra đơn hàng, vui lòng liên hệ Admin để nhận hỗ trợ.');
+      }
+
+      toast('Đã xác nhận thanh toán & cấp mã đơn!');
+      renderCompletedCard(r.data);
+    }
+
+    function installDnsProfile() {
+      if (currentDnsUrl) {
+        window.open(currentDnsUrl, '_blank', 'noopener');
+      } else {
+        doGetDns();
+        toast('Đang tải link DNS Profile...');
+      }
+    }
+
+    function openGuideDrive() {
+      if (currentGuideUrl) {
+        window.open(currentGuideUrl, '_blank', 'noopener');
+      } else {
+        toast('Chưa cấu hình GUIDE_VIDEO_URL trên server');
+      }
     }
 
     // ===== KHÁCH HÀNG =====
@@ -616,6 +757,7 @@
       document.getElementById('targetUser').value = '';
       document.getElementById('userPin').value = '';
       document.getElementById('customFeaturesArea').classList.add('hidden');
+      document.getElementById('goldConfirmedCard').classList.add('hidden');
     }
 
     async function doLookup() {
@@ -624,7 +766,7 @@
       const r = await callApi(`/api/lookup?input=${encodeURIComponent(c.u)}`);
       showOut(r.data);
       if (r.ok) {
-        toast('Xác thực thành công — đã mở tùy chỉnh!');
+        toast('Đã mở khóa công cụ tùy chỉnh!');
         unlockCustomArea(c.u, c.p);
       } else {
         toast(r.data?.error || `Lỗi (${r.status})`);
@@ -635,6 +777,9 @@
       const c = getCredsOrWarn();
       if (!c) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(c.u)}/dns`);
+      if (r.ok) {
+        currentDnsUrl = r.data?.dns_url || r.data?.url || r.data?.profile_url || currentDnsUrl;
+      }
       toast(r.ok ? 'Đã tải hồ sơ DNS' : (r.data?.error || `Lỗi (${r.status})`));
       showOut(r.data);
     }
@@ -714,7 +859,10 @@
     function showAdminArea(logged) {
       document.getElementById('adminLoginCard').classList.toggle('hidden', logged);
       document.getElementById('adminArea').classList.toggle('hidden', !logged);
-      if (logged) adminLoadPins();
+      if (logged) {
+        adminLoadPins();
+        adminLoadPending();
+      }
     }
 
     async function adminLogin() {
@@ -744,6 +892,42 @@
       box.classList.remove('hidden');
       box.textContent = JSON.stringify(r.data, null, 2);
       toast(r.ok ? 'Đã tải thông tin ví API' : (r.data?.error || `Lỗi (${r.status})`));
+    }
+
+    async function adminLoadPending() {
+      const r = await callApi('/api/admin/pending');
+      const wrap = document.getElementById('pendingList');
+      wrap.innerHTML = '';
+      if (!r.ok) return;
+      const list = Object.values(r.data || {}).reverse();
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="panel-sub">Không có yêu cầu nào đang chờ.</div>`;
+        return;
+      }
+      list.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.innerHTML = `
+          <div>
+            <div class="app-title" style="text-transform:none;">@${item.username} • ${Number(item.amount).toLocaleString('vi-VN')}đ</div>
+            <div class="app-status">${item.plan_name} • ND: <b>${item.memo}</b></div>
+          </div>
+          <button class="mini-toggle on" onclick="adminApprovePending('${item.session_id}')">Xác nhận nhận tiền</button>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    async function adminApprovePending(sessionId) {
+      const r = await callApi(`/api/admin/pending/${encodeURIComponent(sessionId)}/approve`, { method: 'POST' });
+      showAdminOut(r.data);
+      if (r.ok) {
+        toast(`Đã cấp mã đơn ${r.data.order_code} & PIN ${r.data.pin}`);
+        adminLoadPending();
+        adminLoadPins();
+      } else {
+        toast(r.data?.error || `Lỗi (${r.status})`);
+      }
     }
 
     async function adminCreateOrder(type) {
