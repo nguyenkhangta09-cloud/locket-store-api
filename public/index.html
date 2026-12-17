@@ -2,123 +2,801 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Locket Store API</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Locket Gold Store – Kích Hoạt & Tùy Chỉnh Tự Động</title>
   <style>
-    body { font-family: -apple-system, sans-serif; margin: 16px; background: #f5f7fb; color: #111; }
-    .box { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    h2 { margin: 0 0 10px; font-size: 17px; }
-    input, select, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #d0d7de; font-size: 15px; box-sizing: border-box; }
-    button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    button.sec { background: #475569; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
-    .app-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
-    .app-row button { width: auto; padding: 6px 12px; margin: 0; font-size: 13px; }
+    :root {
+      --bg-1: #0b1120;
+      --bg-2: #111c36;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --gold: #fbbf24;
+      --gold-2: #f97316;
+      --pink: #f472b6;
+      --green: #34d399;
+      --red: #fb7185;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(251, 191, 36, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(129, 140, 248, 0.16), transparent 50%),
+        linear-gradient(165deg, var(--bg-1), var(--bg-2));
+      padding: 18px 14px 96px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Top Brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pill-live {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Segmented Tabs */
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      margin-bottom: 16px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 10px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #081120;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
+    }
+
+    /* Glass Card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+    }
+
+    /* Trial Box */
+    .trial-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .trial-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .trial-h {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .trial-p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .btn-trial {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Plans */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .plan-card {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 18px 14px 15px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .plan-card.pro {
+      border-color: rgba(244, 114, 182, 0.45);
+      box-shadow: 0 12px 28px rgba(244, 114, 182, 0.12);
+    }
+
+    .plan-card.lifetime {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.11), rgba(255, 255, 255, 0.03));
+      box-shadow: 0 14px 32px rgba(251, 191, 36, 0.15);
+    }
+
+    .badge-top {
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pro .badge-top {
+      background: rgba(244, 114, 182, 0.16);
+      color: #fbcfe8;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+    }
+
+    .lifetime .badge-top {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .plan-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .plan-price {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 4px 0 12px;
+      letter-spacing: -0.4px;
+    }
+
+    .pro .plan-price { color: var(--pink); }
+    .lifetime .plan-price {
+      background: linear-gradient(135deg, #fde047, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .perk-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .perk-list li {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .perk-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .lifetime .perk-list li::before { color: var(--gold); }
+
+    .btn-buy {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-buy:active { transform: scale(0.98); }
+
+    .pro .btn-buy {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.32);
+    }
+
+    .lifetime .btn-buy {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #111827;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Free Caption Customizer */
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .free-badge {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #081120;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      width: 100%;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 13px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .app-row:last-child { border-bottom: none; }
+
+    .app-title { font-size: 13.5px; font-weight: 700; text-transform: capitalize; }
+    .app-status { font-size: 11.5px; margin-top: 2px; }
+    .st-on { color: var(--green); }
+    .st-off { color: var(--red); }
+
+    .mini-toggle {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-toggle.off { background: rgba(251, 113, 133, 0.18); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); }
+    .mini-toggle.on { background: rgba(52, 211, 153, 0.18); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.4); }
+
+    .output-box {
+      background: #060b16;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    /* Floating Support */
+    .support-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 16px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+      z-index: 60;
+    }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+      backdrop-filter: blur(5px);
+    }
+    .backdrop.show { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
+    .modal-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>1. Tra cứu & Mua gói / Dùng thử</h2>
-    <input id="username" placeholder="Nhập @username hoặc link locket.cam" />
-    <button onclick="lookupUser()">Tra cứu tài khoản</button>
-    <button class="sec" onclick="startTrial()">Dùng thử 24h</button>
-    <input id="planId" placeholder="Mã gói plan_id (vd: vv hoặc 1y)" />
-    <button onclick="buyPlan()">Mua gói ngay</button>
+  <div class="container">
+    <!-- Header -->
+    <div class="brand">
+      <div class="brand-left">
+        <div class="brand-icon">✦</div>
+        <div>
+          <div class="brand-title">Locket Gold Studio</div>
+          <div class="brand-sub">Kích hoạt gói • Quản lý DNS • Tùy chỉnh trực tiếp</div>
+        </div>
+      </div>
+      <div class="pill-live">● API Ready</div>
+    </div>
+
+    <!-- Switch Tab -->
+    <div class="nav">
+      <button class="nav-btn active" id="btnTabBuy" onclick="setTab('buy')">💎 Mua Gói & Dùng Thử</button>
+      <button class="nav-btn" id="btnTabCustom" onclick="setTab('custom')">🎛️ Tùy Chỉnh & DNS</button>
+    </div>
+
+    <!-- TAB BUY -->
+    <div id="viewBuy">
+      <!-- Trial -->
+      <div class="panel trial-box">
+        <div>
+          <span class="trial-tag">Dùng thử miễn phí</span>
+          <div class="trial-h">Trải nghiệm 24 giờ – 0đ</div>
+          <div class="trial-p">Kiểm tra hoạt động trên tài khoản trước khi nâng cấp gói dài hạn.</div>
+        </div>
+        <button class="btn-trial" onclick="openAction('trial', 'Dùng thử 24h (0đ)', 'Nhập @username hoặc link Locket để kích hoạt dùng thử.')">Dùng thử</button>
+      </div>
+
+      <!-- 2 Plans -->
+      <div class="plans-grid">
+        <div class="plan-card pro">
+          <span class="badge-top">GÓI 1 NĂM</span>
+          <div class="plan-name">Locket Gold 12 Tháng</div>
+          <div class="plan-price">39.000đ</div>
+          <ul class="perk-list">
+            <li>Kích hoạt nhanh qua API</li>
+            <li>Hồ sơ DNS riêng cho nick</li>
+            <li>Tặng kèm 5 app hỗ trợ</li>
+            <li>Tùy chỉnh ghi chú miễn phí</li>
+          </ul>
+          <button class="btn-buy" onclick="openAction('1y', 'Gói 1 Năm – 39.000đ', 'Nhập @username hoặc link Locket để mua gói 1 năm.')">Chọn gói 39.000đ</button>
+        </div>
+
+        <div class="plan-card lifetime">
+          <span class="badge-top">KHUYÊN DÙNG</span>
+          <div class="plan-name">Locket Gold Vĩnh Viễn</div>
+          <div class="plan-price">79.000đ</div>
+          <ul class="perk-list">
+            <li>Dùng lâu dài một lần mua</li>
+            <li>Đổi / xoay link DNS chủ động</li>
+            <li>Tặng kèm 5 app hỗ trợ</li>
+            <li>Tùy chỉnh ghi chú & hiệu ứng</li>
+          </ul>
+          <button class="btn-buy" onclick="openAction('vv', 'Gói Vĩnh Viễn – 79.000đ', 'Nhập @username hoặc link Locket để mua gói vĩnh viễn.')">Chọn gói 79.000đ</button>
+        </div>
+      </div>
+
+      <!-- Free Caption Quick Add -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">✍️ Thêm Ghi Chú / Caption</div>
+          <span class="free-badge">MIỄN PHÍ CHO KHÁCH</span>
+        </div>
+        <div class="panel-sub">
+          Phần ghi chú được tặng kèm miễn phí—khách có thể tự thêm ghi chú ghim ngay dưới đây hoặc sang tab <b>Tùy chỉnh & DNS</b> để quản lý sâu hơn.
+        </div>
+        <input type="text" id="quickUsername" placeholder="Username Locket (vd: ten_cua_ban)" />
+        <input type="text" id="quickNote" placeholder="Nội dung ghi chú (vd: ☕ Hôm nay chill nhé)" />
+        <button class="btn-primary" onclick="sendQuickPinnedNote()">Cập nhật ghi chú ngay</button>
+      </div>
+    </div>
+
+    <!-- TAB CUSTOMIZE & DNS -->
+    <div id="viewCustom" class="hidden">
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:10px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
+        <input type="text" id="targetUser" placeholder="Nhập @username hoặc link https://locket.cam/..." />
+        <button class="btn-primary" onclick="doLookup()">Tra cứu tài khoản</button>
+        <div class="grid-2" style="margin-top:8px;">
+          <button class="btn-ghost" onclick="doGetDns()">Lấy hồ sơ DNS</button>
+          <button class="btn-ghost" onclick="doRotateDns()">Xoay mới DNS</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:10px;">❄️ Ghi Chú Ghim (Pinned Note)</div>
+        <input type="text" id="customNoteText" placeholder="Nhập nội dung ghi chú ghim..." />
+        <div class="grid-2">
+          <input type="text" id="customNoteTheme" value="random" placeholder="Theme (vd: random)" />
+          <select id="customNoteSnow">
+            <option value="true">Tuyết rơi: Bật</option>
+            <option value="false">Tuyết rơi: Tắt</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="doSavePinnedNote()">Lưu ghi chú ghim</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">📦 Bộ 5 App Tặng Kèm</div>
+          <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="doLoadApps()">Làm mới</button>
+        </div>
+        <div class="panel-sub" style="margin-bottom:6px;">
+          YouTube • Spotify • SoundCloud • Wink • Duolingo
+        </div>
+        <div id="appsList"></div>
+      </div>
+
+      <div class="panel hidden" id="outputPanel">
+        <div class="panel-title">📡 Phản hồi từ hệ thống</div>
+        <div class="output-box" id="outputBox"></div>
+      </div>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>2. Hồ sơ DNS</h2>
-    <button onclick="getDns()">Lấy link / thông tin DNS</button>
-    <button class="sec" onclick="rotateDns()">Đổi mới link DNS</button>
+  <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
+
+  <!-- Modal -->
+  <div class="backdrop" id="actionModal">
+    <div class="modal-card">
+      <h3 class="modal-title" id="mTitle">Xác nhận</h3>
+      <p class="modal-desc" id="mDesc"></p>
+      <input type="text" id="mInput" placeholder="Nhập @username hoặc link locket.cam" />
+      <button class="btn-primary" id="mSubmit" onclick="confirmAction()">Xác nhận ngay</button>
+      <button class="btn-ghost" style="margin-top:8px;" onclick="closeAction()">Đóng</button>
+    </div>
   </div>
 
-  <div class="box">
-    <h2>3. Ghi chú ghim (Pinned Note)</h2>
-    <input id="noteText" placeholder="Nội dung note ghim (vd: ☕ Cà phê)" />
-    <input id="noteTheme" placeholder="Theme (vd: random)" value="random" />
-    <label><input type="checkbox" id="noteSnow" checked /> Bật tuyết rơi</label>
-    <button onclick="setPinnedNote()">Cập nhật Ghi chú ghim</button>
-  </div>
-
-  <div class="box">
-    <h2>4. 5 App tặng kèm</h2>
-    <button class="sec" onclick="loadBonusApps()">Tải trạng thái 5 app</button>
-    <div id="appsList"></div>
-  </div>
-
-  <div class="box">
-    <h2>Kết quả phản hồi</h2>
-    <pre id="out">Sẵn sàng...</pre>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const out = document.getElementById('out');
-    const uVal = () => document.getElementById('username').value.trim();
-    const show = (data) => out.textContent = JSON.stringify(data, null, 2);
+    let pendingPlan = null;
 
-    async function api(url, opts = {}) {
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2700);
+    }
+
+    function setTab(tab) {
+      const isBuy = tab === 'buy';
+      document.getElementById('viewBuy').classList.toggle('hidden', !isBuy);
+      document.getElementById('viewCustom').classList.toggle('hidden', isBuy);
+      document.getElementById('btnTabBuy').classList.toggle('active', isBuy);
+      document.getElementById('btnTabCustom').classList.toggle('active', !isBuy);
+    }
+
+    function showOut(data) {
+      document.getElementById('outputPanel').classList.remove('hidden');
+      document.getElementById('outputBox').textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function callApi(url, options = {}) {
       const res = await fetch(url, {
-        ...opts,
-        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }
+        ...options,
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
       });
-      return res.json();
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
     }
 
-    async function lookupUser() {
-      show(await api(`/api/lookup?input=${encodeURIComponent(uVal())}`));
+    function openAction(type, title, desc) {
+      pendingPlan = type;
+      document.getElementById('mTitle').textContent = title;
+      document.getElementById('mDesc').textContent = desc;
+      document.getElementById('mInput').value = document.getElementById('targetUser').value.trim();
+      document.getElementById('actionModal').classList.add('show');
     }
 
-    async function startTrial() {
-      show(await api('/api/trials', { method: 'POST', body: JSON.stringify({ username: uVal() }) }));
+    function closeAction() {
+      pendingPlan = null;
+      document.getElementById('actionModal').classList.remove('show');
     }
 
-    async function buyPlan() {
-      const plan_id = document.getElementById('planId').value.trim();
-      show(await api('/api/orders', { method: 'POST', body: JSON.stringify({ username: uVal(), plan_id }) }));
+    async function confirmAction() {
+      const username = document.getElementById('mInput').value.trim();
+      if (!username) return toast('Bạn chưa nhập username Locket!');
+      document.getElementById('targetUser').value = username;
+      const btn = document.getElementById('mSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Đang xử lý...';
+
+      try {
+        if (pendingPlan === 'trial') {
+          const r = await callApi('/api/trials', { method: 'POST', body: JSON.stringify({ username }) });
+          toast(r.ok ? 'Đã kích hoạt dùng thử 24h!' : `Lỗi (${r.status})`);
+          setTab('custom');
+          showOut(r.data);
+        } else {
+          const r = await callApi('/api/orders', { method: 'POST', body: JSON.stringify({ username, plan_id: pendingPlan }) });
+          toast(r.ok ? 'Tạo đơn thành công!' : `Lỗi (${r.status})`);
+          setTab('custom');
+          showOut(r.data);
+        }
+        closeAction();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Xác nhận ngay';
+      }
     }
 
-    async function getDns() {
-      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/dns`));
+    async function sendQuickPinnedNote() {
+      const u = document.getElementById('quickUsername').value.trim();
+      const text = document.getElementById('quickNote').value.trim();
+      if (!u || !text) return toast('Nhập đủ username và nội dung ghi chú nhé!');
+      document.getElementById('targetUser').value = u;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/pinned-note`, {
+        method: 'POST',
+        body: JSON.stringify({ text, theme: 'random', snow: true })
+      });
+      toast(r.ok ? 'Đã cập nhật ghi chú miễn phí!' : `Lỗi (${r.status})`);
+      setTab('custom');
+      showOut(r.data);
     }
 
-    async function rotateDns() {
-      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/dns/rotate`, { method: 'POST' }));
+    function getUserOrWarn() {
+      const u = document.getElementById('targetUser').value.trim();
+      if (!u) {
+        toast('Nhập @username hoặc link Locket trước nhé!');
+        return null;
+      }
+      return u;
     }
 
-    async function setPinnedNote() {
-      const text = document.getElementById('noteText').value;
-      const theme = document.getElementById('noteTheme').value || 'random';
-      const snow = document.getElementById('noteSnow').checked;
-      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/pinned-note`, {
+    async function doLookup() {
+      const u = getUserOrWarn();
+      if (!u) return;
+      const r = await callApi(`/api/lookup?input=${encodeURIComponent(u)}`);
+      toast(r.ok ? 'Tra cứu hoàn tất' : `Lỗi (${r.status})`);
+      showOut(r.data);
+    }
+
+    async function doGetDns() {
+      const u = getUserOrWarn();
+      if (!u) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/dns`);
+      toast(r.ok ? 'Đã tải hồ sơ DNS' : `Lỗi (${r.status})`);
+      showOut(r.data);
+    }
+
+    async function doRotateDns() {
+      const u = getUserOrWarn();
+      if (!u) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/dns/rotate`, { method: 'POST' });
+      toast(r.ok ? 'Đã xoay mới link DNS' : `Lỗi (${r.status})`);
+      showOut(r.data);
+    }
+
+    async function doSavePinnedNote() {
+      const u = getUserOrWarn();
+      if (!u) return;
+      const text = document.getElementById('customNoteText').value.trim();
+      const theme = document.getElementById('customNoteTheme').value.trim() || 'random';
+      const snow = document.getElementById('customNoteSnow').value === 'true';
+      if (!text) return toast('Nhập nội dung ghi chú trước đã!');
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/pinned-note`, {
         method: 'POST',
         body: JSON.stringify({ text, theme, snow })
-      }));
+      });
+      toast(r.ok ? 'Đã lưu ghi chú ghim!' : `Lỗi (${r.status})`);
+      showOut(r.data);
     }
 
-    async function loadBonusApps() {
-      const data = await api(`/api/accounts/${encodeURIComponent(uVal())}/bonus-apps`);
-      show(data);
-      const list = document.getElementById('appsList');
-      list.innerHTML = '';
-      const apps = ['youtube', 'spotify', 'soundcloud', 'wink', 'duolingo'];
-      apps.forEach(name => {
-        const current = data?.apps?.[name]?.enabled ?? data?.[name] ?? true;
+    async function doLoadApps() {
+      const u = getUserOrWarn();
+      if (!u) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps`);
+      showOut(r.data);
+      const wrap = document.getElementById('appsList');
+      wrap.innerHTML = '';
+      const list = ['youtube', 'spotify', 'soundcloud', 'wink', 'duolingo'];
+      list.forEach(app => {
+        const enabled = r.data?.apps?.[app]?.enabled ?? r.data?.[app] ?? true;
         const row = document.createElement('div');
         row.className = 'app-row';
         row.innerHTML = `
-          <span><b>${name}</b> (${current ? 'Đang bật' : 'Đang tắt'})</span>
-          <button onclick="toggleApp('${name}', ${!current})">${current ? 'Tắt' : 'Bật'}</button>
+          <div>
+            <div class="app-title">${app}</div>
+            <div class="app-status ${enabled ? 'st-on' : 'st-off'}">${enabled ? 'Đang bật' : 'Đang tắt'}</div>
+          </div>
+          <button class="mini-toggle ${enabled ? 'off' : 'on'}" onclick="doToggleApp('${app}', ${!enabled})">
+            ${enabled ? 'Tắt' : 'Bật'}
+          </button>
         `;
-        list.appendChild(row);
+        wrap.appendChild(row);
       });
     }
 
-    async function toggleApp(appName, enabled) {
-      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/bonus-apps/${appName}`, {
+    async function doToggleApp(app, enabled) {
+      const u = getUserOrWarn();
+      if (!u) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps/${app}`, {
         method: 'PUT',
         body: JSON.stringify({ enabled })
-      }));
-      loadBonusApps();
+      });
+      toast(r.ok ? `Đã ${enabled ? 'bật' : 'tắt'} ${app}` : `Lỗi (${r.status})`);
+      doLoadApps();
     }
   </script>
 </body>
