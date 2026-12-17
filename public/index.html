@@ -152,6 +152,11 @@
       font-size: 14px; font-weight: 800; color: #081120;
       background: linear-gradient(135deg, var(--accent), var(--accent-2)); cursor: pointer;
     }
+    .btn-success {
+      width: 100%; border: none; border-radius: 14px; padding: 12px;
+      font-size: 14px; font-weight: 800; color: #052e16;
+      background: linear-gradient(135deg, #34d399, #10b981); cursor: pointer;
+    }
     .btn-ghost {
       width: 100%; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 13px;
       padding: 10px; font-size: 13px; font-weight: 700; color: #e2e8f0;
@@ -163,6 +168,28 @@
       background: rgba(251, 113, 133, 0.16); cursor: pointer;
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .qr-box {
+      text-align: center;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .qr-box img {
+      max-width: 240px;
+      width: 100%;
+      border-radius: 14px;
+      background: #fff;
+      padding: 8px;
+    }
+    .qr-meta {
+      font-size: 12.5px;
+      color: #e2e8f0;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
 
     .acc-banner {
       background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3);
@@ -200,17 +227,19 @@
     }
 
     .backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
       display: none; align-items: center; justify-content: center;
       padding: 16px; z-index: 120; backdrop-filter: blur(5px);
+      overflow-y: auto;
     }
     .backdrop.show { display: flex; }
     .modal-card {
-      width: 100%; max-width: 400px; background: #0f172a;
+      width: 100%; max-width: 420px; background: #0f172a;
       border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 20px;
+      max-height: 92vh; overflow-y: auto;
     }
     .modal-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
-    .modal-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+    .modal-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
 
     .toast {
       position: fixed; top: 16px; left: 50%;
@@ -232,7 +261,7 @@
         <div class="brand-icon">✦</div>
         <div>
           <div class="brand-title">Locket Gold Studio</div>
-          <div class="brand-sub">Kích hoạt gói • Quản lý DNS • Bảo vệ bằng PIN</div>
+          <div class="brand-sub">Tạo mã QR tự động • Nhận DNS & PIN ngay</div>
         </div>
       </div>
       <div class="pill-live">● API Ready</div>
@@ -250,9 +279,9 @@
         <div>
           <span class="trial-tag">Dùng thử miễn phí</span>
           <div class="trial-h">Trải nghiệm 24 giờ – 0đ</div>
-          <div class="trial-p">Nhắn Zalo cho shop để được kích hoạt dùng thử và nhận mã PIN tự chỉnh.</div>
+          <div class="trial-p">Liên hệ hỗ trợ để kích hoạt dùng thử và nhận mã PIN tự chỉnh.</div>
         </div>
-        <button class="btn-trial" onclick="openBuyGuide('Dùng thử 24 giờ (0đ)', 'Để tránh bị lạm dụng, shop kích hoạt dùng thử qua Zalo và cấp kèm mã PIN để bạn tự tùy chỉnh trên web.')">Dùng thử</button>
+        <button class="btn-trial" onclick="openTrialInfo()">Dùng thử</button>
       </div>
 
       <div class="plans-grid">
@@ -268,7 +297,7 @@
             <li>Photobook</li>
             <li>Tặng kèm bộ 5 app VIP</li>
           </ul>
-          <button class="btn-buy" onclick="openBuyGuide('Gói 1 Năm – 39.000đ', 'Gửi @username hoặc link Locket qua Zalo để thanh toán 39.000đ. Sau khi kích hoạt xong, shop sẽ cấp mã PIN để bạn tự vào tab Tùy Chỉnh chỉnh thoải mái.')">Chọn gói 39.000đ</button>
+          <button class="btn-buy" onclick="openQrModal('1y', 'Locket Gold 1 Năm', '39.000đ')">Chọn gói 39.000đ</button>
         </div>
 
         <div class="plan-card lifetime">
@@ -283,18 +312,18 @@
             <li>Photobook</li>
             <li>Tặng kèm bộ 5 app VIP</li>
           </ul>
-          <button class="btn-buy" onclick="openBuyGuide('Gói Vĩnh Viễn – 79.000đ', 'Gửi @username hoặc link Locket qua Zalo để thanh toán 79.000đ. Sau khi kích hoạt xong, shop sẽ cấp mã PIN để bạn tự vào tab Tùy Chỉnh chỉnh thoải mái.')">Chọn gói 79.000đ</button>
+          <button class="btn-buy" onclick="openQrModal('vv', 'Locket Gold Vĩnh Viễn', '79.000đ')">Chọn gói 79.000đ</button>
         </div>
       </div>
     </div>
 
-    <!-- TAB 2: TÙY CHỈNH & DNS (YÊU CẦU USERNAME + PIN) -->
+    <!-- TAB 2: TÙY CHỈNH & DNS -->
     <div id="viewCustom" class="hidden">
       <div class="panel">
         <div class="panel-title" style="margin-bottom:6px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
-        <div class="panel-sub">Nhập username/link Locket và mã PIN shop đã cấp. Khách cũ chưa có PIN vui lòng nhắn Zalo để nhận mã.</div>
+        <div class="panel-sub">Nhập username/link Locket và mã PIN đã nhận sau khi kích hoạt.</div>
         <input type="text" id="targetUser" placeholder="Nhập @username hoặc link https://locket.cam/..." />
-        <input type="password" id="userPin" placeholder="Nhập mã PIN (4–6 số)" />
+        <input type="password" id="userPin" placeholder="Nhập mã PIN (4 số)" />
         <button class="btn-primary" onclick="doLookup()">Xác thực & Tra cứu tài khoản</button>
         <div class="grid-2" style="margin-top:8px;">
           <button class="btn-ghost" onclick="doGetDns()">Lấy hồ sơ DNS</button>
@@ -302,7 +331,6 @@
         </div>
       </div>
 
-      <!-- Chỉ hiện sau khi xác thực PIN thành công -->
       <div id="customFeaturesArea" class="hidden">
         <div class="acc-banner">
           <span>Đang tùy chỉnh cho: <b id="activeUserLabel">-</b></span>
@@ -344,7 +372,7 @@
       </div>
 
       <div class="panel hidden" id="outputPanel">
-        <div class="panel-title">📡 Phản hồi từ hệ thống</div>
+        <div class="panel-title">📡 Phản hồi & Hồ sơ DNS</div>
         <div class="output-box" id="outputBox"></div>
       </div>
     </div>
@@ -373,7 +401,7 @@
         </div>
 
         <div class="panel">
-          <div class="panel-title" style="margin-bottom:10px;">⚡ Kích Hoạt Gói / Dùng Thử (Trừ Ví API)</div>
+          <div class="panel-title" style="margin-bottom:10px;">⚡ Kích Hoạt Gói / Dùng Thử</div>
           <input type="text" id="adminOrderUser" placeholder="Nhập @username hoặc link locket.cam" />
           <div class="grid-2">
             <button class="btn-ghost" onclick="adminCreateOrder('trial')">Dùng thử 24h</button>
@@ -411,21 +439,46 @@
 
   <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
 
-  <!-- Modal hướng dẫn mua -->
-  <div class="backdrop" id="buyModal">
+  <!-- Modal QR thanh toán & kích hoạt -->
+  <div class="backdrop" id="qrModal">
     <div class="modal-card">
-      <h3 class="modal-title" id="bmTitle">Hướng dẫn đăng ký</h3>
-      <p class="modal-desc" id="bmDesc"></p>
+      <h3 class="modal-title" id="qmTitle">Thanh toán QR</h3>
+      <p class="modal-desc" id="qmDesc">Nhập @username hoặc link Locket để web tạo mã QR thanh toán tự động.</p>
+
+      <input type="text" id="qmUsername" placeholder="Nhập @username hoặc link https://locket.cam/..." />
+      <button class="btn-primary" onclick="generateQr()">Tạo mã QR thanh toán</button>
+
+      <div class="qr-box hidden" id="qrResultBox">
+        <img id="qrImg" alt="Mã QR thanh toán" />
+        <div class="qr-meta" id="qrMeta"></div>
+      </div>
+
+      <div id="activateStep" class="hidden" style="margin-top:10px;">
+        <input type="password" id="approveCodeInput" placeholder="Nhập mã duyệt kích hoạt sau khi ck" />
+        <button class="btn-success" onclick="activateAfterPay()">Đã thanh toán — Kích hoạt & Lấy DNS</button>
+      </div>
+
+      <button class="btn-ghost" style="margin-top:8px;" onclick="closeQrModal()">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Modal dùng thử -->
+  <div class="backdrop" id="trialModal">
+    <div class="modal-card">
+      <h3 class="modal-title">Dùng thử 24 giờ (0đ)</h3>
+      <p class="modal-desc">Nhắn Zalo cho shop để được bật dùng thử và cấp mã PIN riêng cho tài khoản của bạn.</p>
       <a href="https://zalo.me" target="_blank" rel="noopener" style="text-decoration:none;">
-        <button class="btn-primary" type="button">Nhắn Zalo cho shop ngay</button>
+        <button class="btn-primary" type="button">Nhắn Zalo nhận dùng thử</button>
       </a>
-      <button class="btn-ghost" style="margin-top:8px;" onclick="closeBuyGuide()">Đóng</button>
+      <button class="btn-ghost" style="margin-top:8px;" onclick="closeTrialModal()">Đóng</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
+    let selectedPlanId = '';
+    let selectedPlanLabel = '';
     let verifiedUser = '';
     let verifiedPin = '';
     let adminPass = sessionStorage.getItem('admin_pass') || '';
@@ -444,18 +497,30 @@
       document.getElementById('btnTabBuy').classList.toggle('active', tab === 'buy');
       document.getElementById('btnTabCustom').classList.toggle('active', tab === 'custom');
       document.getElementById('btnTabAdmin').classList.toggle('active', tab === 'admin');
-      if (tab === 'admin' && adminPass) {
-        showAdminArea(true);
-      }
+      if (tab === 'admin' && adminPass) showAdminArea(true);
     }
 
-    function openBuyGuide(title, desc) {
-      document.getElementById('bmTitle').textContent = title;
-      document.getElementById('bmDesc').textContent = desc;
-      document.getElementById('buyModal').classList.add('show');
+    function openTrialInfo() {
+      document.getElementById('trialModal').classList.add('show');
     }
-    function closeBuyGuide() {
-      document.getElementById('buyModal').classList.remove('show');
+    function closeTrialModal() {
+      document.getElementById('trialModal').classList.remove('show');
+    }
+
+    function openQrModal(planId, planName, priceText) {
+      selectedPlanId = planId;
+      selectedPlanLabel = `${planName} – ${priceText}`;
+      document.getElementById('qmTitle').textContent = selectedPlanLabel;
+      document.getElementById('qmDesc').textContent = 'Nhập @username hoặc link Locket để hệ thống tạo mã QR chuyển khoản đúng số tiền.';
+      document.getElementById('qmUsername').value = verifiedUser || '';
+      document.getElementById('qrResultBox').classList.add('hidden');
+      document.getElementById('activateStep').classList.add('hidden');
+      document.getElementById('approveCodeInput').value = '';
+      document.getElementById('qrModal').classList.add('show');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.remove('show');
     }
 
     function showOut(data) {
@@ -481,12 +546,59 @@
       return { ok: res.ok, status: res.status, data };
     }
 
+    async function generateQr() {
+      const username = document.getElementById('qmUsername').value.trim();
+      if (!username) return toast('Nhập @username hoặc link Locket trước nhé!');
+      const r = await callApi('/api/checkout/qr', {
+        method: 'POST',
+        body: JSON.stringify({ username, plan_id: selectedPlanId })
+      });
+      if (!r.ok) return toast(r.data?.error || 'Không tạo được mã QR');
+
+      document.getElementById('qrImg').src = r.data.qr_url;
+      document.getElementById('qrMeta').innerHTML = `
+        Ngân hàng: <b>${r.data.bank_id}</b> • STK: <b>${r.data.bank_account}</b><br/>
+        Chủ TK: <b>${r.data.bank_owner}</b><br/>
+        Số tiền: <b>${Number(r.data.amount).toLocaleString('vi-VN')}đ</b><br/>
+        Nội dung CK: <b>${r.data.memo}</b>
+      `;
+      document.getElementById('qrResultBox').classList.remove('hidden');
+      document.getElementById('activateStep').classList.remove('hidden');
+      toast('Đã tạo mã QR thanh toán!');
+    }
+
+    async function activateAfterPay() {
+      const username = document.getElementById('qmUsername').value.trim();
+      const approve_code = document.getElementById('approveCodeInput').value.trim();
+      if (!username) return toast('Thiếu username Locket!');
+
+      const r = await callApi('/api/checkout/activate', {
+        method: 'POST',
+        body: JSON.stringify({ username, plan_id: selectedPlanId, approve_code })
+      });
+
+      if (!r.ok) return toast(r.data?.error || `Lỗi kích hoạt (${r.status})`);
+
+      closeQrModal();
+      setTab('custom');
+      document.getElementById('targetUser').value = r.data.username;
+      document.getElementById('userPin').value = r.data.pin;
+      unlockCustomArea(r.data.username, r.data.pin);
+      showOut({
+        message: `Kích hoạt thành công! Mã PIN của bạn là: ${r.data.pin}`,
+        pin: r.data.pin,
+        dns: r.data.dns,
+        order: r.data.order
+      });
+      toast(`Kích hoạt xong! Mã PIN của bạn: ${r.data.pin}`);
+    }
+
     // ===== KHÁCH HÀNG =====
     function getCredsOrWarn() {
       const u = document.getElementById('targetUser').value.trim();
       const p = document.getElementById('userPin').value.trim();
       if (!u) { toast('Nhập @username hoặc link Locket!'); return null; }
-      if (!p && !adminPass) { toast('Nhập mã PIN do shop cấp!'); return null; }
+      if (!p && !adminPass) { toast('Nhập mã PIN để mở khóa!'); return null; }
       return { u, p };
     }
 
@@ -602,9 +714,7 @@
     function showAdminArea(logged) {
       document.getElementById('adminLoginCard').classList.toggle('hidden', logged);
       document.getElementById('adminArea').classList.toggle('hidden', !logged);
-      if (logged) {
-        adminLoadPins();
-      }
+      if (logged) adminLoadPins();
     }
 
     async function adminLogin() {
@@ -643,7 +753,8 @@
       const body = type === 'trial' ? { username } : { username, plan_id: type };
       const r = await callApi(endpoint, { method: 'POST', body: JSON.stringify(body) });
       showAdminOut(r.data);
-      toast(r.ok ? 'Đã gửi yêu cầu thành công!' : (r.data?.error || `Lỗi (${r.status})`));
+      toast(r.ok ? 'Đã kích hoạt thành công!' : (r.data?.error || `Lỗi (${r.status})`));
+      if (r.ok) adminLoadPins();
     }
 
     function randomPin() {
