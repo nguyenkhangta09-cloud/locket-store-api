@@ -213,7 +213,7 @@
     }
 
     .gold-confirm-card {
-      background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.92));
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(251, 191, 36, 0.45);
       border-radius: 24px;
       padding: 18px;
@@ -250,6 +250,7 @@
       font-size: 12.5px; color: #d1fae5;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
+    .acc-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .list-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -287,7 +288,7 @@
     }
     .backdrop.show { display: flex; }
     .modal-card {
-      width: 100%; max-width: 420px; background: #0f172a;
+      width: 100%; max-width: 440px; background: #0f172a;
       border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 22px; padding: 20px;
       max-height: 92vh; overflow-y: auto;
     }
@@ -372,26 +373,6 @@
 
     <!-- TAB 2: TÙY CHỈNH & DNS -->
     <div id="viewCustom" class="hidden">
-      <div id="goldConfirmedCard" class="gold-confirm-card hidden">
-        <div class="gold-top-row">
-          <span class="gold-badge">👑 GOLD ACTIVE</span>
-          <span class="bonus-pill">● 5 App Tặng Kèm</span>
-        </div>
-
-        <div class="order-inner-box">
-          <div class="order-code-h" id="confirmedOrderCode">Mã đơn: -</div>
-          <p class="order-desc-p">
-            Đã cấp link DNS + Video Drive hướng dẫn & mở khóa 7 công cụ tuỳ chỉnh.
-          </p>
-          <span class="pin-highlight" id="confirmedPinBadge">Mã PIN: -</span>
-        </div>
-
-        <div class="grid-2">
-          <button class="btn-gold" onclick="installDnsProfile()">Cài DNS Profile</button>
-          <button class="btn-ghost" style="padding:12px 10px;" onclick="openGuideDrive()">Video Drive</button>
-        </div>
-      </div>
-
       <div class="panel">
         <div class="panel-title" style="margin-bottom:6px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
         <div class="panel-sub">Nhập username/link Locket và mã PIN để kiểm tra và tùy chỉnh.</div>
@@ -407,7 +388,10 @@
       <div id="customFeaturesArea" class="hidden">
         <div class="acc-banner">
           <span>Đang tùy chỉnh cho: <b id="activeUserLabel">-</b></span>
-          <button class="btn-ghost" style="width:auto;padding:5px 10px;margin:0;font-size:11.5px;" onclick="resetLookup()">Đổi nick</button>
+          <div class="acc-actions">
+            <button class="btn-ghost" style="width:auto;padding:5px 10px;margin:0;font-size:11.5px;" onclick="openGuideDrive()">🎬 Video Drive</button>
+            <button class="btn-ghost" style="width:auto;padding:5px 10px;margin:0;font-size:11.5px;" onclick="resetLookup()">Đổi nick</button>
+          </div>
         </div>
 
         <div class="panel">
@@ -540,7 +524,7 @@
     </div>
   </div>
 
-  <!-- Modal dùng thử (chỉ nhập username, không mã QR) -->
+  <!-- Modal dùng thử -->
   <div class="backdrop" id="trialModal">
     <div class="modal-card">
       <h3 class="modal-title">Dùng thử 24 giờ (0đ)</h3>
@@ -548,6 +532,32 @@
       <input type="text" id="trialUsername" placeholder="Nhập @username hoặc link https://locket.cam/..." />
       <button class="btn-success" onclick="activateTrial()">Kích hoạt dùng thử</button>
       <button class="btn-ghost" style="margin-top:8px;" onclick="closeTrialModal()">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận kích hoạt (xuất hiện ngay sau khi mua gói hoặc dùng thử) -->
+  <div class="backdrop" id="activatedModal">
+    <div class="modal-card" style="padding:12px;">
+      <div class="gold-confirm-card" style="margin-bottom:8px;">
+        <div class="gold-top-row">
+          <span class="gold-badge">👑 GOLD ACTIVE</span>
+          <span class="bonus-pill">● 5 App Tặng Kèm</span>
+        </div>
+
+        <div class="order-inner-box">
+          <div class="order-code-h" id="modalOrderCode">Mã đơn: -</div>
+          <p class="order-desc-p">
+            Đã cấp link DNS + Video Drive hướng dẫn & mở khóa 7 công cụ tuỳ chỉnh.
+          </p>
+          <span class="pin-highlight" id="modalPinBadge">Mã PIN: -</span>
+        </div>
+
+        <div class="grid-2">
+          <button class="btn-gold" onclick="installDnsProfile()">Cài DNS Profile</button>
+          <button class="btn-ghost" style="padding:12px 10px;" onclick="openGuideDrive()">Video Drive</button>
+        </div>
+      </div>
+      <button class="btn-ghost" onclick="goToCustomFromModal()">Chuyển sang Tùy Chỉnh</button>
     </div>
   </div>
 
@@ -561,6 +571,14 @@
     let verifiedUser = '';
     let verifiedPin = '';
     let adminPass = sessionStorage.getItem('admin_pass') || '';
+
+    (async function initConfig() {
+      try {
+        const res = await fetch('/api/config');
+        const cfg = await res.json();
+        if (cfg?.guide_video_url) currentGuideUrl = cfg.guide_video_url;
+      } catch {}
+    })();
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -598,6 +616,15 @@
     }
 
     function closeQrModal() { document.getElementById('qrModal').classList.remove('show'); }
+
+    function closeActivatedModal() {
+      document.getElementById('activatedModal').classList.remove('show');
+    }
+
+    function goToCustomFromModal() {
+      closeActivatedModal();
+      setTab('custom');
+    }
 
     function showOut(data) {
       document.getElementById('outputPanel').classList.remove('hidden');
@@ -649,19 +676,18 @@
     function renderCompletedCard(data) {
       const dnsObj = data.dns || {};
       currentDnsUrl = dnsObj.dns_url || dnsObj.url || dnsObj.profile_url || dnsObj.mobileconfig_url || '';
-      currentGuideUrl = data.guide_video_url || '';
+      if (data.guide_video_url) currentGuideUrl = data.guide_video_url;
 
       closeQrModal();
       closeTrialModal();
-      setTab('custom');
 
       document.getElementById('targetUser').value = data.username;
       document.getElementById('userPin').value = data.pin || '';
       unlockCustomArea(data.username, data.pin || '');
 
-      document.getElementById('confirmedOrderCode').textContent = `Mã đơn: ${data.order_code}`;
-      document.getElementById('confirmedPinBadge').textContent = `Mã PIN: ${data.pin || '-'}`;
-      document.getElementById('goldConfirmedCard').classList.remove('hidden');
+      document.getElementById('modalOrderCode').textContent = `Mã đơn: ${data.order_code}`;
+      document.getElementById('modalPinBadge').textContent = `Mã PIN: ${data.pin || '-'}`;
+      document.getElementById('activatedModal').classList.add('show');
 
       showOut({
         order_code: data.order_code,
@@ -745,7 +771,6 @@
       document.getElementById('targetUser').value = '';
       document.getElementById('userPin').value = '';
       document.getElementById('customFeaturesArea').classList.add('hidden');
-      document.getElementById('goldConfirmedCard').classList.add('hidden');
     }
 
     async function doLookup() {
