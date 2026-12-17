@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locket Store API</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; margin: 16px; background: #f5f7fb; color: #111; }
+    .box { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    h2 { margin: 0 0 10px; font-size: 17px; }
+    input, select, button { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #d0d7de; font-size: 15px; box-sizing: border-box; }
+    button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.sec { background: #475569; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+    .app-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+    .app-row button { width: auto; padding: 6px 12px; margin: 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>1. Tra cứu & Mua gói / Dùng thử</h2>
+    <input id="username" placeholder="Nhập @username hoặc link locket.cam" />
+    <button onclick="lookupUser()">Tra cứu tài khoản</button>
+    <button class="sec" onclick="startTrial()">Dùng thử 24h</button>
+    <input id="planId" placeholder="Mã gói plan_id (vd: vv hoặc 1y)" />
+    <button onclick="buyPlan()">Mua gói ngay</button>
+  </div>
+
+  <div class="box">
+    <h2>2. Hồ sơ DNS</h2>
+    <button onclick="getDns()">Lấy link / thông tin DNS</button>
+    <button class="sec" onclick="rotateDns()">Đổi mới link DNS</button>
+  </div>
+
+  <div class="box">
+    <h2>3. Ghi chú ghim (Pinned Note)</h2>
+    <input id="noteText" placeholder="Nội dung note ghim (vd: ☕ Cà phê)" />
+    <input id="noteTheme" placeholder="Theme (vd: random)" value="random" />
+    <label><input type="checkbox" id="noteSnow" checked /> Bật tuyết rơi</label>
+    <button onclick="setPinnedNote()">Cập nhật Ghi chú ghim</button>
+  </div>
+
+  <div class="box">
+    <h2>4. 5 App tặng kèm</h2>
+    <button class="sec" onclick="loadBonusApps()">Tải trạng thái 5 app</button>
+    <div id="appsList"></div>
+  </div>
+
+  <div class="box">
+    <h2>Kết quả phản hồi</h2>
+    <pre id="out">Sẵn sàng...</pre>
+  </div>
+
+  <script>
+    const out = document.getElementById('out');
+    const uVal = () => document.getElementById('username').value.trim();
+    const show = (data) => out.textContent = JSON.stringify(data, null, 2);
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }
+      });
+      return res.json();
+    }
+
+    async function lookupUser() {
+      show(await api(`/api/lookup?input=${encodeURIComponent(uVal())}`));
+    }
+
+    async function startTrial() {
+      show(await api('/api/trials', { method: 'POST', body: JSON.stringify({ username: uVal() }) }));
+    }
+
+    async function buyPlan() {
+      const plan_id = document.getElementById('planId').value.trim();
+      show(await api('/api/orders', { method: 'POST', body: JSON.stringify({ username: uVal(), plan_id }) }));
+    }
+
+    async function getDns() {
+      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/dns`));
+    }
+
+    async function rotateDns() {
+      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/dns/rotate`, { method: 'POST' }));
+    }
+
+    async function setPinnedNote() {
+      const text = document.getElementById('noteText').value;
+      const theme = document.getElementById('noteTheme').value || 'random';
+      const snow = document.getElementById('noteSnow').checked;
+      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/pinned-note`, {
+        method: 'POST',
+        body: JSON.stringify({ text, theme, snow })
+      }));
+    }
+
+    async function loadBonusApps() {
+      const data = await api(`/api/accounts/${encodeURIComponent(uVal())}/bonus-apps`);
+      show(data);
+      const list = document.getElementById('appsList');
+      list.innerHTML = '';
+      const apps = ['youtube', 'spotify', 'soundcloud', 'wink', 'duolingo'];
+      apps.forEach(name => {
+        const current = data?.apps?.[name]?.enabled ?? data?.[name] ?? true;
+        const row = document.createElement('div');
+        row.className = 'app-row';
+        row.innerHTML = `
+          <span><b>${name}</b> (${current ? 'Đang bật' : 'Đang tắt'})</span>
+          <button onclick="toggleApp('${name}', ${!current})">${current ? 'Tắt' : 'Bật'}</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    async function toggleApp(appName, enabled) {
+      show(await api(`/api/accounts/${encodeURIComponent(uVal())}/bonus-apps/${appName}`, {
+        method: 'PUT',
+        body: JSON.stringify({ enabled })
+      }));
+      loadBonusApps();
+    }
+  </script>
+</body>
+</html>
