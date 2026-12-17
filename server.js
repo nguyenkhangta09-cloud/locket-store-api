@@ -272,6 +272,53 @@ app.post('/api/checkout/paid', async (req, res) => {
   res.json({ paid: true, ...done.record });
 });
 
+// 4. Kích hoạt dùng thử trực tiếp theo username (không qua QR thanh toán)
+app.post('/api/trial/activate', async (req, res) => {
+  const rawUsername = String(req.body.username || '').trim();
+  const u = normalizeUser(rawUsername);
+
+  if (!u) {
+    return res.status(400).json({ error: 'Vui lòng nhập @username hoặc link Locket hợp lệ' });
+  }
+
+  const trialRes = await callShopApi('/trials', {
+    method: 'POST',
+    body: { username: rawUsername }
+  });
+
+  if (trialRes.status < 200 || trialRes.status >= 300) {
+    return res.status(trialRes.status).json({
+      error: trialRes.data?.error || trialRes.data?.message || 'Không thể kích hoạt dùng thử cho tài khoản này'
+    });
+  }
+
+  const pins = loadJson(PINS_FILE, {});
+  const pin = pins[u] || genPin();
+  pins[u] = pin;
+  saveJson(PINS_FILE, pins);
+
+  const dnsRes = await callShopApi(`/accounts/${encodeURIComponent(u)}/dns?include_mobileconfig=1`);
+  const orderCode = trialRes.data?.code || trialRes.data?.id || ('TRL' + Math.floor(100000 + Math.random() * 900000));
+
+  const record = {
+    order_code: orderCode,
+    username: u,
+    plan_id: 'trial',
+    plan_name: 'Dùng thử 24 giờ',
+    amount: 0,
+    pin,
+    dns: dnsRes.data,
+    guide_video_url: GUIDE_VIDEO_URL,
+    completed_at: new Date().toISOString()
+  };
+
+  const completed = loadJson(COMPLETED_FILE, {});
+  completed[orderCode] = record;
+  saveJson(COMPLETED_FILE, completed);
+
+  res.json({ ok: true, ...record });
+});
+
 // ===== ADMIN API =====
 app.get('/api/admin/me', requireAdmin, async (req, res) => {
   const r = await callShopApi('/me');
