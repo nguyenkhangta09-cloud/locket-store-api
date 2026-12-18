@@ -168,17 +168,29 @@ async function callUpstreamNotes(method, username, body = null, noteId = '') {
   return { ok: res.ok, status: res.status, data };
 }
 
-function normalizeUpstreamNotes(raw) {
-  const arr = Array.isArray(raw)
-    ? raw
-    : raw?.notes || raw?.items || raw?.data || raw?.vault || [];
-  if (!Array.isArray(arr)) return [];
+function extractUpstreamList(raw) {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  const out = [];
+  if (raw.pinned_note && typeof raw.pinned_note === 'object') {
+    out.push({ ...raw.pinned_note, kind: 'pinned' });
+  }
+  for (const k of ['notes', 'items', 'vault', 'custom_notes']) {
+    if (Array.isArray(raw[k])) out.push(...raw[k]);
+  }
+  if (out.length > 0) return out;
+  if (raw.data && typeof raw.data === 'object') return extractUpstreamList(raw.data);
+  return [];
+}
+
+function normalizeUpstreamNotes(raw, username = '') {
+  const arr = extractUpstreamList(raw);
   return arr
     .slice(0, 20)
     .map((item, i) => {
       if (typeof item === 'string') {
         return {
-          id: `bot_${i}_${item.slice(0, 12)}`,
+          id: `bot_${i}_${Buffer.from(item).toString('base64').slice(0, 10)}`,
           text: item,
           theme: 'random',
           theme_name: 'Random',
@@ -190,7 +202,7 @@ function normalizeUpstreamNotes(raw) {
       }
       const isPinned = Boolean(item.pinned || item.is_pinned || item.kind === 'pinned' || item.type === 'pinned');
       return {
-        id: String(item.id ?? item._id ?? item.uuid ?? `bot_${i}`),
+        id: String(item.id ?? item._id ?? item.uuid ?? (isPinned ? `pin_${username}` : `bot_${i}`)),
         text: String(item.text ?? item.content ?? item.note ?? '').trim(),
         theme: String(item.theme ?? 'random'),
         theme_name: String(item.themeName ?? item.theme_name ?? item.theme ?? 'Random'),
@@ -203,13 +215,51 @@ function normalizeUpstreamNotes(raw) {
     .filter((n) => n.text);
 }
 
-async function replaceDbNotes(username, items) {
-  if (!pool) return;
+async function mergeAndPersistNotes(username, upstreamItems = null) {
+  if (!pool) return upstreamItems || [];
+
+  const acc = await ensureAccount(username);
+  const dbRes = await pool.query(
+    `SELECT * FROM notes WHERE username = $1 ORDER BY (kind = 'pinned') DESC, created_at DESC LIMIT 20`,
+    [username]
+  );
+  const dbNotes = dbRes.rows;
+
+  let merged = dbNotes;
+  if (Array.isArray(upstreamItems)) {
+    const byKey = new Map();
+    for (const n of upstreamItems) {
+      const k = n.kind === 'pinned' ? '__pinned__' : `${n.kind}:${n.text}`;
+      byKey.set(k, n);
+    }
+    for (const n of dbNotes) {
+      const k = n.kind === 'pinned' ? '__pinned__' : `${n.kind}:${n.text}`;
+      if (!byKey.has(k)) byKey.set(k, n);
+    }
+    merged = Array.from(byKey.values())
+      .sort((a, b) => (b.kind === 'pinned') - (a.kind === 'pinned') || Number(b.created_at) - Number(a.created_at))
+      .slice(0, 20);
+  }
+
+  if (acc?.pinned_note?.text && !merged.some((n) => n.kind === 'pinned')) {
+    merged.unshift({
+      id: `pin_${username}`,
+      username,
+      text: acc.pinned_note.text,
+      theme: acc.pinned_note.theme || 'random',
+      theme_name: acc.pinned_note.themeName || acc.pinned_note.theme || 'Random',
+      snow: Boolean(acc.pinned_note.snow),
+      kind: 'pinned',
+      source: 'web',
+      created_at: Number(acc.pinned_note.updated_at || Date.now())
+    });
+  }
+
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
     await client.query('DELETE FROM notes WHERE username = $1', [username]);
-    for (const n of items.slice(0, 20)) {
+    for (const n of merged.slice(0, 20)) {
       await client.query(
         `INSERT INTO notes (id, username, text, theme, theme_name, snow, kind, source, created_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
@@ -217,12 +267,12 @@ async function replaceDbNotes(username, items) {
           n.id,
           username,
           n.text,
-          n.theme,
+          n.theme || 'random',
           n.theme_name || n.themeName || 'Random',
           Boolean(n.snow),
           n.kind === 'pinned' ? 'pinned' : 'vault',
-          n.source || 'bot',
-          n.created_at || Date.now()
+          n.source || 'web',
+          Number(n.created_at || Date.now())
         ]
       );
     }
@@ -233,6 +283,38 @@ async function replaceDbNotes(username, items) {
   } finally {
     client.release();
   }
+
+  return merged.slice(0, 20);
+}
+
+async function postUpstreamPinned(key, body) {
+  const candidates = [
+    UPSTREAM_PIN_PATH,
+    '/accounts/{username}/pin',
+    '/accounts/{username}/notes/pin',
+    '/accounts/{username}/notes'
+  ];
+  let lastStatus = 502;
+  let lastText = '';
+
+  for (const tpl of candidates) {
+    const url = buildUpstreamUrl(tpl, key);
+    const payload = tpl.endsWith('/notes') ? { ...body, pinned: true, kind: 'pinned' } : body;
+    const up = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(UPSTREAM_API_KEY ? { Authorization: `Bearer ${UPSTREAM_API_KEY}` } : {})
+      },
+      body: JSON.stringify(payload)
+    });
+    const text = await up.text();
+    if (up.ok) return { ok: true, url, text };
+    lastStatus = up.status;
+    lastText = text;
+    if (up.status !== 404 && up.status !== 405) break;
+  }
+  return { ok: false, status: lastStatus, text: lastText };
 }
 
 function buildDnsPayload(req, acc) {
@@ -305,9 +387,9 @@ app.post('/api/webhooks/bot-notes', async (req, res) => {
   const key = normalizeUser(req.body?.username);
   if (!key) return res.status(400).json({ error: 'Thiếu username.' });
   await ensureAccount(key);
-  const items = normalizeUpstreamNotes(req.body);
-  await replaceDbNotes(key, items);
-  res.json({ ok: true, count: items.length });
+  const items = normalizeUpstreamNotes(req.body, key);
+  const merged = await mergeAndPersistNotes(key, items);
+  res.json({ ok: true, count: merged.length });
 });
 
 app.get('/api/accounts/:username/notes-debug', async (req, res) => {
@@ -333,25 +415,21 @@ app.get('/api/accounts/:username/notes', async (req, res) => {
   if (UPSTREAM_API_BASE) {
     try {
       const up = await callUpstreamNotes('GET', key);
-      if (!up?.ok) {
-        return res.status(up?.status || 502).json({
-          error: `Upstream GET lỗi HTTP ${up?.status}: ${JSON.stringify(up?.data || {}).slice(0, 120)}`
-        });
+      if (up?.ok) {
+        const upItems = normalizeUpstreamNotes(up.data, key);
+        const merged = await mergeAndPersistNotes(key, upItems);
+        return res.json({ notes: merged, synced_from: 'upstream+db' });
       }
-      const items = normalizeUpstreamNotes(up.data);
-      await replaceDbNotes(key, items);
-      return res.json({ notes: items, synced_from: 'upstream' });
-    } catch (err) {
-      return res.status(502).json({ error: `Không kết nối được upstream: ${err.message}` });
+      const fallback = await mergeAndPersistNotes(key, null);
+      return res.json({ notes: fallback, synced_from: 'db_fallback', upstream_status: up?.status || 502 });
+    } catch {
+      const fallback = await mergeAndPersistNotes(key, null);
+      return res.json({ notes: fallback, synced_from: 'db_fallback' });
     }
   }
 
-  if (!pool) return res.json({ notes: [], synced_from: 'memory' });
-  const r = await pool.query(
-    `SELECT * FROM notes WHERE username = $1 ORDER BY (kind = 'pinned') DESC, created_at DESC LIMIT 20`,
-    [key]
-  );
-  res.json({ notes: r.rows, synced_from: 'postgres' });
+  const merged = await mergeAndPersistNotes(key, null);
+  res.json({ notes: merged, synced_from: pool ? 'postgres' : 'memory' });
 });
 
 app.post('/api/accounts/:username/notes', async (req, res) => {
@@ -361,6 +439,7 @@ app.post('/api/accounts/:username/notes', async (req, res) => {
   if (!text) return res.status(400).json({ error: 'Nội dung note trống.' });
   await ensureAccount(key);
 
+  const now = Date.now();
   const payload = {
     id: String(req.body?.id || crypto.randomBytes(6).toString('hex')),
     text,
@@ -370,38 +449,31 @@ app.post('/api/accounts/:username/notes', async (req, res) => {
     kind: 'vault'
   };
 
+  let upstreamOk = false;
   if (UPSTREAM_API_BASE) {
-    const up = await callUpstreamNotes('POST', key, payload);
-    if (!up?.ok) {
-      return res.status(up?.status || 502).json({
-        error: `Bot từ chối thêm note (HTTP ${up?.status}): ${JSON.stringify(up?.data || {}).slice(0, 120)}`
-      });
-    }
-    const latest = await callUpstreamNotes('GET', key);
-    const items = latest?.ok
-      ? normalizeUpstreamNotes(latest.data)
-      : [{ ...payload, theme_name: payload.themeName, source: 'web', created_at: Date.now() }];
-    await replaceDbNotes(key, items);
-    return res.status(201).json({ ok: true, notes: items });
+    try {
+      const up = await callUpstreamNotes('POST', key, payload);
+      upstreamOk = Boolean(up?.ok);
+    } catch {}
   }
 
-  if (!pool) return res.status(503).json({ error: 'Chưa cấu hình DATABASE_URL.' });
-  const countRes = await pool.query(
-    `SELECT COUNT(*)::int AS cnt FROM notes WHERE username = $1 AND kind = 'vault'`,
-    [key]
-  );
-  if (countRes.rows[0].cnt >= 20) return res.status(400).json({ error: 'Kho Note riêng đã đạt tối đa 20 note.' });
+  if (pool) {
+    const countRes = await pool.query(
+      `SELECT COUNT(*)::int AS cnt FROM notes WHERE username = $1 AND kind = 'vault'`,
+      [key]
+    );
+    if (countRes.rows[0].cnt >= 20) return res.status(400).json({ error: 'Kho Note riêng đã đạt tối đa 20 note.' });
 
-  await pool.query(
-    `INSERT INTO notes (id, username, text, theme, theme_name, snow, kind, source, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6, 'vault', 'web', $7)`,
-    [payload.id, key, payload.text, payload.theme, payload.themeName, payload.snow, Date.now()]
-  );
-  const r = await pool.query(
-    `SELECT * FROM notes WHERE username = $1 ORDER BY (kind = 'pinned') DESC, created_at DESC LIMIT 20`,
-    [key]
-  );
-  res.status(201).json({ ok: true, notes: r.rows });
+    await pool.query(
+      `INSERT INTO notes (id, username, text, theme, theme_name, snow, kind, source, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6, 'vault', 'web', $7)
+       ON CONFLICT (id) DO UPDATE SET text = EXCLUDED.text, theme = EXCLUDED.theme, theme_name = EXCLUDED.theme_name, snow = EXCLUDED.snow`,
+      [payload.id, key, payload.text, payload.theme, payload.themeName, payload.snow, now]
+    );
+  }
+
+  const merged = await mergeAndPersistNotes(key, null);
+  res.status(201).json({ ok: true, upstream_synced: upstreamOk, notes: merged });
 });
 
 app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
@@ -410,25 +482,20 @@ app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
   const noteId = String(req.params.noteId || '');
 
   if (UPSTREAM_API_BASE) {
-    const up = await callUpstreamNotes('DELETE', key, null, noteId);
-    if (!up?.ok) {
-      return res.status(up?.status || 502).json({ error: 'Bot upstream không xóa được note.' });
-    }
-    const latest = await callUpstreamNotes('GET', key);
-    const items = latest?.ok ? normalizeUpstreamNotes(latest.data) : [];
-    await replaceDbNotes(key, items);
-    return res.json({ ok: true, notes: items });
+    try {
+      await callUpstreamNotes('DELETE', key, null, noteId);
+    } catch {}
   }
 
   if (pool) {
     await pool.query('DELETE FROM notes WHERE username = $1 AND id = $2', [key, noteId]);
-    const r = await pool.query(
-      `SELECT * FROM notes WHERE username = $1 ORDER BY (kind = 'pinned') DESC, created_at DESC LIMIT 20`,
-      [key]
-    );
-    return res.json({ ok: true, notes: r.rows });
+    if (noteId === `pin_${key}`) {
+      await pool.query('UPDATE accounts SET pinned_note = NULL WHERE username = $1', [key]);
+    }
   }
-  res.json({ ok: true, notes: [] });
+
+  const merged = await mergeAndPersistNotes(key, null);
+  res.json({ ok: true, notes: merged });
 });
 
 app.post('/api/accounts/:username/pinned-note', async (req, res) => {
@@ -440,29 +507,20 @@ app.post('/api/accounts/:username/pinned-note', async (req, res) => {
   const themeName = String(req.body?.themeName || theme);
   const snow = Boolean(req.body?.snow);
 
+  let upstreamOk = false;
+  let upstreamError = '';
   if (UPSTREAM_API_BASE) {
-    const url = buildUpstreamUrl(UPSTREAM_PIN_PATH, key);
     try {
-      const up = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(UPSTREAM_API_KEY ? { Authorization: `Bearer ${UPSTREAM_API_KEY}` } : {})
-        },
-        body: JSON.stringify({ text, theme, snow })
-      });
-      const rawText = await up.text();
-      if (!up.ok) {
-        return res.status(up.status).json({
-          error: `Bot từ chối ghim đầu (HTTP ${up.status}) tại ${url}: ${rawText.slice(0, 120)}`
-        });
-      }
+      const up = await postUpstreamPinned(key, { text, theme, themeName, snow, pinned: true, kind: 'pinned' });
+      upstreamOk = up.ok;
+      if (!up.ok) upstreamError = `HTTP ${up.status}: ${up.text.slice(0, 100)}`;
     } catch (err) {
-      return res.status(502).json({ error: `Lỗi mạng khi gọi ghim đầu: ${err.message}` });
+      upstreamError = err.message;
     }
   }
 
-  const pinned = { text, theme, themeName, snow, updated_at: Date.now() };
+  const now = Date.now();
+  const pinned = { text, theme, themeName, snow, updated_at: now };
   if (pool) {
     await ensureAccount(key);
     await pool.query('UPDATE accounts SET pinned_note = $1::jsonb WHERE username = $2', [JSON.stringify(pinned), key]);
@@ -470,10 +528,12 @@ app.post('/api/accounts/:username/pinned-note', async (req, res) => {
     await pool.query(
       `INSERT INTO notes (id, username, text, theme, theme_name, snow, kind, source, created_at)
        VALUES ($1, $2, $3, $4, $5, $6, 'pinned', 'web', $7)`,
-      [`pin_${key}`, key, text, theme, themeName, snow, Date.now()]
+      [`pin_${key}`, key, text, theme, themeName, snow, now]
     );
   }
-  res.json({ ok: true, pinned_note: pinned });
+
+  const merged = await mergeAndPersistNotes(key, null);
+  res.json({ ok: true, upstream_synced: upstreamOk, upstream_error: upstreamError || undefined, pinned_note: pinned, notes: merged });
 });
 
 app.get('/api/dns/:username/:token.mobileconfig', async (req, res) => {
