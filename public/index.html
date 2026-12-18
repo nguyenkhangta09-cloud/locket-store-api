@@ -157,149 +157,70 @@
     }
     .acc-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-    /* Thanh tên các tùy chỉnh: bấm dòng nào đổi màu riêng dòng đó */
-    .custom-menu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .custom-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .custom-menu-item {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
-      border-radius: 13px;
-      padding: 9px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1; border-radius: 13px; padding: 9px 13px; font-size: 12.5px;
+      font-weight: 700; cursor: pointer; transition: all 0.18s ease;
     }
     .custom-menu-item.is-selected {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #111827;
-      border-color: #fde68a;
-      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #111827;
+      border-color: #fde68a; box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
     }
 
-    /* Xem trước note trên Locket */
     .note-preview-box {
-      border-radius: 20px;
-      padding: 20px 16px;
-      text-align: center;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      transition: background 0.2s ease;
+      border-radius: 20px; padding: 22px 16px; text-align: center;
+      margin-bottom: 14px; border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); transition: background 0.25s ease;
     }
     .note-preview-caption {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-      margin-bottom: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76); margin-bottom: 8px;
     }
     .note-preview-text {
-      font-size: 22px;
-      font-weight: 900;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 22px; font-weight: 900; color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .field-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin: 10px 0 6px;
-    }
+    .field-label { font-size: 13px; font-weight: 700; color: #e2e8f0; margin: 10px 0 6px; }
 
-    /* 18 ô màu nền */
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    /* 19 ô màu loang/pha */
+    .palette-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .color-chip {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(7, 19, 36, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 8px 9px;
-      color: #e2e8f0;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(7, 19, 36, 0.72); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px; padding: 8px 9px; color: #e2e8f0;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: left;
     }
     .color-chip.active {
-      border-color: #fde68a;
-      background: rgba(251, 191, 36, 0.16);
-      color: #fef3c7;
+      border-color: #fde68a; background: rgba(251, 191, 36, 0.18); color: #fef3c7;
     }
     .color-dot {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
     }
 
-    /* Hàng tick & toggle tuyết rơi */
     .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(7, 19, 36, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(7, 19, 36, 0.65); border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+      cursor: pointer; font-size: 13.5px; font-weight: 700;
     }
     .tick-box {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: #071324;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 900;
-      flex-shrink: 0;
+      width: 22px; height: 22px; border-radius: 6px; border: 2px solid #cbd5e1;
+      background: #ffffff; color: #071324; display: flex; align-items: center;
+      justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0;
     }
-    .tick-box.checked {
-      background: #34d399;
-      border-color: #34d399;
-      color: #052e16;
-    }
+    .tick-box.checked { background: #34d399; border-color: #34d399; color: #052e16; }
     .snow-state-badge {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
-      color: #cbd5e1;
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22); color: #cbd5e1;
     }
     .snow-state-badge.on {
-      background: rgba(56, 189, 248, 0.22);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
-    /* Nút gạt kéo dài có chữ Đang bật / Đang tắt bên trong */
     .list-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -307,51 +228,22 @@
     .list-row:last-child { border-bottom: none; }
     .app-title { font-size: 14px; font-weight: 700; }
 
-    .wide-switch {
-      position: relative;
-      display: inline-block;
-      width: 96px;
-      height: 32px;
-      flex-shrink: 0;
-    }
+    .wide-switch { position: relative; display: inline-block; width: 96px; height: 32px; flex-shrink: 0; }
     .wide-switch input { opacity: 0; width: 0; height: 0; }
     .wide-track {
-      position: absolute;
-      inset: 0;
-      cursor: pointer;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: 0.24s ease;
-      display: flex;
-      align-items: center;
-      padding: 0 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #e2e8f0;
-      justify-content: flex-end;
+      position: absolute; inset: 0; cursor: pointer; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.32); border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: 0.24s ease; display: flex; align-items: center; padding: 0 10px;
+      font-size: 11.5px; font-weight: 800; color: #e2e8f0; justify-content: flex-end;
     }
     .wide-track::before {
-      position: absolute;
-      content: "";
-      width: 24px;
-      height: 24px;
-      left: 3px;
-      top: 3px;
-      border-radius: 50%;
-      background: #fff;
-      transition: 0.24s ease;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      position: absolute; content: ""; width: 24px; height: 24px; left: 3px; top: 3px;
+      border-radius: 50%; background: #fff; transition: 0.24s ease; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
     .wide-switch input:checked + .wide-track {
-      background: #34d399;
-      border-color: rgba(52, 211, 153, 0.7);
-      color: #052e16;
-      justify-content: flex-start;
+      background: #34d399; border-color: rgba(52, 211, 153, 0.7); color: #052e16; justify-content: flex-start;
     }
-    .wide-switch input:checked + .wide-track::before {
-      transform: translateX(64px);
-    }
+    .wide-switch input:checked + .wide-track::before { transform: translateX(64px); }
 
     .dns-ready-card {
       background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35);
@@ -391,9 +283,7 @@
       padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .saved-note-item:last-child { border-bottom: none; }
-    .btn-remove-txt {
-      background: none; border: none; color: #fb7185; font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 4px 8px;
-    }
+    .btn-remove-txt { background: none; border: none; color: #fb7185; font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 4px 8px; }
 
     .mini-toggle { border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .mini-toggle.on { background: rgba(52, 211, 153, 0.18); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.4); }
@@ -514,14 +404,12 @@
           </div>
         </div>
 
-        <!-- Danh sách tên các tùy chỉnh (chỉ đổi màu dòng đang chọn) -->
         <div class="custom-menu" id="customMenu">
           <button type="button" class="custom-menu-item is-selected" data-section="notes" onclick="selectCustomSection('notes')">Ghi chú & Tuyết rơi ❄️</button>
           <button type="button" class="custom-menu-item" data-section="apps" onclick="selectCustomSection('apps')">Bộ 5 App VIP</button>
           <button type="button" class="custom-menu-item" data-section="dns" onclick="selectCustomSection('dns')">Hồ sơ DNS</button>
         </div>
 
-        <!-- MỤC 1: GHI CHÚ & TUYẾT RƠI -->
         <div class="panel" id="sectionNotes">
           <div class="panel-title">Ghi chú & Tuyết rơi ❄️</div>
           <div class="panel-sub">Tạo note ghim đầu trang, 20 note độc quyền của bạn, màu nền và hiệu ứng tuyết rơi</div>
@@ -534,7 +422,7 @@
           <div class="field-label">Nội dung hiển thị trên note (tối đa 46 ký tự, 1 dòng)</div>
           <input type="text" id="noteInput" maxlength="46" value="❄️ Mùa Đông" placeholder="Nhập nội dung note..." oninput="syncNotePreview()" />
 
-          <div class="field-label">Chọn màu nền</div>
+          <div class="field-label">Chọn màu nền (18 màu loang + Random)</div>
           <div class="palette-grid" id="paletteGrid"></div>
 
           <div class="toggle-row" onclick="toggleNoteSnow()">
@@ -555,7 +443,6 @@
           </div>
         </div>
 
-        <!-- MỤC 2: BỘ 5 APP VIP -->
         <div class="panel hidden" id="sectionApps">
           <div class="panel-head">
             <div class="panel-title">📦 Bộ 5 App VIP</div>
@@ -564,7 +451,6 @@
           <div id="appsList"></div>
         </div>
 
-        <!-- MỤC 3: HỒ SƠ DNS -->
         <div class="panel hidden" id="sectionDns">
           <div class="panel-title" style="margin-bottom:6px;">📲 Hồ sơ DNS</div>
           <div class="panel-sub">Lấy hoặc xoay mới cấu hình DNS để cài trực tiếp trên iPhone.</div>
@@ -699,7 +585,7 @@
   <div class="backdrop" id="savedNotesModal">
     <div class="modal-card">
       <h3 class="modal-title">Note đã tạo</h3>
-      <p class="modal-desc">Danh sách note riêng đã lưu cho tài khoản hiện tại (tối đa 20 note).</p>
+      <p class="modal-desc">Danh sách note riêng của tài khoản hiện tại (tối đa 20 note).</p>
       <div id="savedNotesList"></div>
       <button class="btn-ghost" style="margin-top:12px;" onclick="closeSavedNotesModal()">Đóng</button>
     </div>
@@ -720,25 +606,27 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const PALETTE_18 = [
-      { id: 'sunset', name: 'Hoàng hôn', color: '#f97316', bg: 'linear-gradient(135deg, #f97316, #ec4899)' },
-      { id: 'starry', name: 'Đêm sao', color: '#1e3a8a', bg: 'linear-gradient(135deg, #0f172a, #1e3a8a)' },
-      { id: 'neon', name: 'Neon Cyber', color: '#06b6d4', bg: 'linear-gradient(135deg, #06b6d4, #8b5cf6)' },
-      { id: 'candy', name: 'Kẹo ngọt', color: '#f472b6', bg: 'linear-gradient(135deg, #f472b6, #c084fc)' },
-      { id: 'rose', name: 'Hồng dâu', color: '#fb7185', bg: 'linear-gradient(135deg, #fb7185, #fda4af)' },
-      { id: 'ocean', name: 'Xanh biển', color: '#0284c7', bg: 'linear-gradient(135deg, #0284c7, #38bdf8)' },
-      { id: 'dream', name: 'Tím mộng mơ', color: '#7c3aed', bg: 'linear-gradient(135deg, #7c3aed, #a855f7)' },
-      { id: 'mint', name: 'Bạc hà', color: '#10b981', bg: 'linear-gradient(135deg, #10b981, #34d399)' },
-      { id: 'ember', name: 'Cam cháy', color: '#ea580c', bg: 'linear-gradient(135deg, #ea580c, #fbbf24)' },
-      { id: 'lavender', name: 'Lavender', color: '#a78bfa', bg: 'linear-gradient(135deg, #818cf8, #e879f9)' },
-      { id: 'aqua', name: 'Xanh ngọc', color: '#14b8a6', bg: 'linear-gradient(135deg, #0d9488, #2dd4bf)' },
-      { id: 'gold', name: 'Vàng nắng', color: '#eab308', bg: 'linear-gradient(135deg, #eab308, #fde047)' },
-      { id: 'pine', name: 'Thông Noel', color: '#15803d', bg: 'linear-gradient(135deg, #14532d, #16a34a)' },
-      { id: 'holly', name: 'Đỏ tầm xuân', color: '#dc2626', bg: 'linear-gradient(135deg, #991b1b, #ef4444)' },
-      { id: 'frost', name: 'Băng giá', color: '#60a5fa', bg: 'linear-gradient(135deg, #3b82f6, #93c5fd)' },
-      { id: 'cinnamon', name: 'Quế ấm', color: '#92400e', bg: 'linear-gradient(135deg, #78350f, #d97706)' },
-      { id: 'moon', name: 'Ánh trăng', color: '#475569', bg: 'linear-gradient(135deg, #334155, #94a3b8)' },
-      { id: 'random', name: 'Ngẫu nhiên', color: '#fbbf24', bg: 'linear-gradient(135deg, #ef4444, #fbbf24, #38bdf8)' }
+    // 18 màu loang / pha nhiều lớp + 1 màu Random = 19 màu
+    const PALETTE_19 = [
+      { id: 'aurora_veil', name: 'Cực quang loang', dot: 'radial-gradient(circle at 30% 30%, #34d399, #3b82f6 60%, #a855f7)', bg: 'radial-gradient(circle at 18% 20%, rgba(52,211,153,0.85), transparent 52%), radial-gradient(circle at 82% 75%, rgba(168,85,247,0.85), transparent 55%), linear-gradient(135deg, #0f172a, #0284c7)' },
+      { id: 'velvet_rose_wash', name: 'Hồng nhung pha', dot: 'radial-gradient(circle at 30% 30%, #fda4af, #f43f5e 65%, #881337)', bg: 'radial-gradient(circle at 20% 25%, rgba(253,164,175,0.85), transparent 50%), radial-gradient(circle at 85% 80%, rgba(136,19,55,0.9), transparent 58%), linear-gradient(135deg, #e11d48, #9d174d)' },
+      { id: 'amber_dusk_melt', name: 'Chạng vạng tan', dot: 'radial-gradient(circle at 30% 30%, #fde047, #f97316 60%, #9333ea)', bg: 'radial-gradient(circle at 15% 18%, rgba(253,224,71,0.85), transparent 48%), radial-gradient(circle at 88% 82%, rgba(147,51,234,0.82), transparent 58%), linear-gradient(135deg, #ea580c, #be185d)' },
+      { id: 'glacial_mist', name: 'Sương băng loang', dot: 'radial-gradient(circle at 30% 30%, #e0f2fe, #38bdf8 60%, #1d4ed8)', bg: 'radial-gradient(circle at 25% 15%, rgba(224,242,254,0.8), transparent 50%), radial-gradient(circle at 80% 85%, rgba(29,78,216,0.85), transparent 55%), linear-gradient(135deg, #0284c7, #0f172a)' },
+      { id: 'matcha_cream', name: 'Matcha kem loang', dot: 'radial-gradient(circle at 30% 30%, #dcfce7, #22c55e 60%, #065f46)', bg: 'radial-gradient(circle at 18% 22%, rgba(220,252,231,0.75), transparent 48%), radial-gradient(circle at 85% 78%, rgba(6,95,70,0.9), transparent 58%), linear-gradient(135deg, #16a34a, #0f766e)' },
+      { id: 'cyber_plasma', name: 'Plasma pha tím', dot: 'radial-gradient(circle at 30% 30%, #22d3ee, #818cf8 60%, #ec4899)', bg: 'radial-gradient(circle at 15% 80%, rgba(34,211,238,0.85), transparent 52%), radial-gradient(circle at 82% 20%, rgba(236,72,153,0.82), transparent 55%), linear-gradient(135deg, #312e81, #6d28d9)' },
+      { id: 'peach_sorbet', name: 'Đào sữa loang', dot: 'radial-gradient(circle at 30% 30%, #ffedd5, #fb923c 60%, #f472b6)', bg: 'radial-gradient(circle at 22% 20%, rgba(255,237,213,0.85), transparent 50%), radial-gradient(circle at 85% 82%, rgba(244,114,182,0.85), transparent 55%), linear-gradient(135deg, #fb923c, #db2777)' },
+      { id: 'nocturne_indigo', name: 'Chàm đêm pha', dot: 'radial-gradient(circle at 30% 30%, #6366f1, #1e1b4b 68%, #020617)', bg: 'radial-gradient(circle at 20% 20%, rgba(99,102,241,0.75), transparent 52%), radial-gradient(circle at 85% 80%, rgba(14,165,233,0.45), transparent 55%), linear-gradient(135deg, #090d16, #1e1b4b)' },
+      { id: 'berry_swirl', name: 'Dâu rừng xoáy', dot: 'radial-gradient(circle at 30% 30%, #f0abfc, #c026d3 60%, #4c0519)', bg: 'radial-gradient(circle at 80% 20%, rgba(240,171,252,0.82), transparent 50%), radial-gradient(circle at 20% 85%, rgba(136,19,55,0.88), transparent 58%), linear-gradient(135deg, #a21caf, #4c1d95)' },
+      { id: 'solar_flare', name: 'Nhật thực pha', dot: 'radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 58%, #7c2d12)', bg: 'radial-gradient(circle at 50% 15%, rgba(254,240,138,0.85), transparent 50%), radial-gradient(circle at 15% 85%, rgba(220,38,38,0.8), transparent 55%), linear-gradient(135deg, #d97706, #451a03)' },
+      { id: 'lagoon_jade', name: 'Ngọc bích loang', dot: 'radial-gradient(circle at 30% 30%, #99f6e4, #0d9488 60%, #134e4a)', bg: 'radial-gradient(circle at 22% 25%, rgba(153,246,228,0.75), transparent 50%), radial-gradient(circle at 82% 78%, rgba(30,64,175,0.75), transparent 58%), linear-gradient(135deg, #0f766e, #115e59)' },
+      { id: 'cotton_haze', name: 'Mây kẹo pha', dot: 'radial-gradient(circle at 30% 30%, #fbcfe8, #a78bfa 60%, #38bdf8)', bg: 'radial-gradient(circle at 15% 20%, rgba(251,207,232,0.85), transparent 52%), radial-gradient(circle at 88% 80%, rgba(56,189,248,0.8), transparent 55%), linear-gradient(135deg, #c084fc, #6366f1)' },
+      { id: 'xmas_mulled', name: 'Rượu quế Noel', dot: 'radial-gradient(circle at 30% 30%, #fca5a5, #b91c1c 62%, #450a0a)', bg: 'radial-gradient(circle at 82% 22%, rgba(251,191,36,0.55), transparent 48%), radial-gradient(circle at 18% 82%, rgba(153,27,27,0.9), transparent 58%), linear-gradient(135deg, #991b1b, #3b0764)' },
+      { id: 'pine_frost', name: 'Thông tuyết loang', dot: 'radial-gradient(circle at 30% 30%, #bbf7d0, #15803d 62%, #0f172a)', bg: 'radial-gradient(circle at 20% 18%, rgba(187,247,208,0.7), transparent 48%), radial-gradient(circle at 85% 85%, rgba(14,116,144,0.8), transparent 58%), linear-gradient(135deg, #166534, #0f172a)' },
+      { id: 'prism_dew', name: 'Giọt sương pha', dot: 'radial-gradient(circle at 30% 30%, #fef9c3, #2dd4bf 55%, #6366f1)', bg: 'radial-gradient(circle at 18% 20%, rgba(254,249,195,0.75), transparent 48%), radial-gradient(circle at 85% 80%, rgba(99,102,241,0.82), transparent 55%), linear-gradient(135deg, #14b8a6, #4338ca)' },
+      { id: 'copper_ember', name: 'Than hồng pha', dot: 'radial-gradient(circle at 30% 30%, #fdba74, #c2410c 62%, #27272a)', bg: 'radial-gradient(circle at 25% 20%, rgba(253,186,116,0.75), transparent 50%), radial-gradient(circle at 80% 85%, rgba(127,29,29,0.85), transparent 58%), linear-gradient(135deg, #9a3412, #18181b)' },
+      { id: 'moonlit_pearl', name: 'Ngọc trai trăng', dot: 'radial-gradient(circle at 30% 30%, #f1f5f9, #64748b 62%, #1e293b)', bg: 'radial-gradient(circle at 20% 20%, rgba(226,232,240,0.65), transparent 50%), radial-gradient(circle at 85% 80%, rgba(56,189,248,0.45), transparent 55%), linear-gradient(135deg, #475569, #0f172a)' },
+      { id: 'electric_lime', name: 'Chanh điện loang', dot: 'radial-gradient(circle at 30% 30%, #ecfccb, #84cc16 60%, #0284c7)', bg: 'radial-gradient(circle at 16% 24%, rgba(236,252,203,0.82), transparent 50%), radial-gradient(circle at 86% 78%, rgba(2,132,199,0.82), transparent 56%), linear-gradient(135deg, #65a30d, #0369a1)' },
+      { id: 'random', name: 'Random', dot: 'conic-gradient(from 0deg, #ef4444, #f59e0b, #10b981, #38bdf8, #a855f7, #ef4444)', bg: 'radial-gradient(circle at 20% 20%, rgba(244,114,182,0.8), transparent 52%), radial-gradient(circle at 82% 78%, rgba(56,189,248,0.82), transparent 55%), linear-gradient(135deg, #7c3aed, #ea580c)' }
     ];
 
     const BONUS_APPS = [
@@ -759,7 +647,8 @@
     let verifiedPin = '';
     let adminPass = sessionStorage.getItem('admin_pass') || '';
 
-    let selectedPalette = PALETTE_18[0];
+    let selectedPalette = PALETTE_19[0];
+    let activeRandomBg = PALETTE_19[0].bg;
     let noteSnowEnabled = true;
     let globalSnowEnabled = true;
     let pendingRemoveIndex = -1;
@@ -771,8 +660,7 @@
         const f = document.createElement('span');
         f.className = 'flake';
         const size = (Math.random() * 4 + 2.5).toFixed(1);
-        f.style.width = `${size}px`;
-        f.style.height = `${size}px`;
+        f.style.width = `${size}px`; f.style.height = `${size}px`;
         f.style.left = `${(Math.random() * 100).toFixed(1)}%`;
         f.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
         const fallDur = (Math.random() * 7 + 7).toFixed(1);
@@ -787,13 +675,18 @@
     (function initPalette() {
       const grid = document.getElementById('paletteGrid');
       grid.innerHTML = '';
-      PALETTE_18.forEach((p, idx) => {
+      PALETTE_19.forEach((p, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `color-chip ${idx === 0 ? 'active' : ''}`;
-        btn.innerHTML = `<span class="color-dot" style="background:${p.color}"></span><span>${p.name}</span>`;
+        btn.innerHTML = `<span class="color-dot" style="background:${p.dot}"></span><span>${p.name}</span>`;
         btn.addEventListener('click', () => {
           selectedPalette = p;
+          if (p.id === 'random') {
+            const pool = PALETTE_19.filter(item => item.id !== 'random');
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            activeRandomBg = pick.bg;
+          }
           grid.querySelectorAll('.color-chip').forEach(el => el.classList.remove('active'));
           btn.classList.add('active');
           syncNotePreview();
@@ -841,7 +734,7 @@
       const box = document.getElementById('notePreviewBox');
       const txtEl = document.getElementById('notePreviewText');
       const val = document.getElementById('noteInput').value;
-      box.style.background = selectedPalette.bg;
+      box.style.background = selectedPalette.id === 'random' ? activeRandomBg : selectedPalette.bg;
       txtEl.textContent = val || ' ';
     }
 
@@ -861,8 +754,17 @@
       toast(globalSnowEnabled ? 'Đã bật tuyết rơi toàn bộ ghi chú' : 'Đã tắt tuyết rơi toàn bộ ghi chú');
     }
 
+    function normalizeUserKey(raw) {
+      return String(raw || '')
+        .trim()
+        .replace(/^https?:\/\/(www\.)?locket\.cam\//i, '')
+        .replace(/^@+/, '')
+        .split(/[/?#]/)[0]
+        .toLowerCase();
+    }
+
     function getVaultKey() {
-      return `locket_notes_vault_${verifiedUser || 'guest'}`;
+      return `locket_notes_vault_${normalizeUserKey(verifiedUser) || 'guest'}`;
     }
 
     function loadVaultNotes() {
@@ -880,28 +782,59 @@
       document.getElementById('savedCountLabel').textContent = String(arr.length);
     }
 
-    function addNoteToVault() {
+    async function syncNotesFromServer() {
+      if (!verifiedUser) return;
+      const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`);
+      if (!r.ok) return;
+      const rawList = Array.isArray(r.data) ? r.data : (r.data?.notes || r.data?.items || r.data?.data || []);
+      if (Array.isArray(rawList)) {
+        const normalized = rawList.slice(0, 20).map(item =>
+          typeof item === 'string'
+            ? { text: item, theme: 'random', themeName: 'Random', snow: false }
+            : {
+                text: item.text || item.content || '',
+                theme: item.theme || 'random',
+                themeName: item.themeName || item.theme || 'Random',
+                snow: Boolean(item.snow)
+              }
+        );
+        saveVaultNotes(normalized);
+      }
+    }
+
+    async function addNoteToVault() {
       const text = document.getElementById('noteInput').value.trim();
       if (!text) return toast('Nhập nội dung note trước nhé!');
       const notes = loadVaultNotes();
       if (notes.length >= 20) return toast('Kho Note riêng đã đạt tối đa 20 note!');
-      notes.push({
+      const payload = {
         text,
         theme: selectedPalette.id,
         themeName: selectedPalette.name,
         snow: noteSnowEnabled
-      });
+      };
+      if (verifiedUser) {
+        const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        if (r.ok) {
+          await syncNotesFromServer();
+          toast('Đã thêm vào kho Note riêng');
+          return;
+        }
+      }
+      notes.push(payload);
       saveVaultNotes(notes);
       toast(`Đã thêm vào kho Note riêng (${notes.length}/20)`);
     }
 
-    function openSavedNotesModal() {
+    async function openSavedNotesModal() {
+      await syncNotesFromServer();
       renderSavedNotesList();
       document.getElementById('savedNotesModal').classList.add('show');
     }
-    function closeSavedNotesModal() {
-      document.getElementById('savedNotesModal').classList.remove('show');
-    }
+    function closeSavedNotesModal() { document.getElementById('savedNotesModal').classList.remove('show'); }
 
     function renderSavedNotesList() {
       const list = loadVaultNotes();
@@ -933,10 +866,7 @@
       document.getElementById('confirmRemoveText').textContent = `Gỡ note "${item.text}" khỏi danh sách đã tạo?`;
       document.getElementById('confirmRemoveModal').classList.add('show');
     }
-    function closeConfirmRemoveModal() {
-      pendingRemoveIndex = -1;
-      document.getElementById('confirmRemoveModal').classList.remove('show');
-    }
+    function closeConfirmRemoveModal() { pendingRemoveIndex = -1; document.getElementById('confirmRemoveModal').classList.remove('show'); }
     function confirmRemoveNote() {
       if (pendingRemoveIndex < 0) return;
       const list = loadVaultNotes();
@@ -954,11 +884,7 @@
       if (!text) return toast('Nhập nội dung note trước nhé!');
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/pinned-note`, {
         method: 'POST',
-        body: JSON.stringify({
-          text,
-          theme: selectedPalette.id,
-          snow: noteSnowEnabled && globalSnowEnabled
-        })
+        body: JSON.stringify({ text, theme: selectedPalette.id, snow: noteSnowEnabled && globalSnowEnabled })
       });
       toast(r.ok ? 'Đã ghim đầu general 📌!' : (r.data?.error || `Lỗi (${r.status})`));
     }
@@ -970,8 +896,7 @@
     function closeTrialModal() { document.getElementById('trialModal').classList.remove('show'); }
 
     function openQrModal(planId, planName, priceText) {
-      selectedPlanId = planId;
-      currentSessionId = '';
+      selectedPlanId = planId; currentSessionId = '';
       document.getElementById('qmTitle').textContent = `${planName} – ${priceText}`;
       document.getElementById('qmDesc').textContent = 'Nhập @username hoặc link Locket để hệ thống tạo mã QR chuyển khoản.';
       document.getElementById('qmUsername').value = verifiedUser || '';
@@ -998,9 +923,8 @@
     function extractDnsTarget(dnsObj, username) {
       if (currentDnsBlobUrl) { URL.revokeObjectURL(currentDnsBlobUrl); currentDnsBlobUrl = ''; }
       currentDnsUrl = '';
-      currentDnsFilename = `${username || 'locket'}-dns.mobileconfig`;
+      currentDnsFilename = `${normalizeUserKey(username) || 'locket'}-dns.mobileconfig`;
       if (!dnsObj || typeof dnsObj !== 'object') return false;
-
       const candidateUrl = dnsObj.mobileconfig_url || dnsObj.dns_url || dnsObj.profile_url || dnsObj.download_url || dnsObj.url || dnsObj.link || '';
       if (typeof candidateUrl === 'string' && /^https?:\/\//i.test(candidateUrl.trim())) {
         currentDnsUrl = candidateUrl.trim();
@@ -1009,11 +933,10 @@
         document.getElementById('dnsDownloadBox').classList.remove('hidden');
         return true;
       }
-
       const rawConfig = dnsObj.mobileconfig || dnsObj.profile || dnsObj.content || dnsObj.xml || '';
       if (typeof rawConfig === 'string' && rawConfig.trim().length > 10) {
         const isXml = rawConfig.includes('<?xml') || rawConfig.includes('<plist');
-        currentDnsFilename = `${username || 'locket'}-dns.${isXml ? 'mobileconfig' : 'txt'}`;
+        currentDnsFilename = `${normalizeUserKey(username) || 'locket'}-dns.${isXml ? 'mobileconfig' : 'txt'}`;
         const blob = new Blob([rawConfig], { type: isXml ? 'application/x-apple-aspen-config' : 'text/plain;charset=utf-8' });
         currentDnsBlobUrl = URL.createObjectURL(blob);
         document.getElementById('dnsReadyTitle').textContent = 'File cấu hình DNS đã sẵn sàng';
@@ -1027,19 +950,14 @@
     function triggerDnsDownload() {
       const u = (document.getElementById('targetUser')?.value || verifiedUser || 'locket').trim();
       if (currentDnsUrl) {
-        const a = document.createElement('a');
-        a.href = currentDnsUrl; a.target = '_blank'; a.rel = 'noopener'; a.download = currentDnsFilename;
-        document.body.appendChild(a); a.click(); a.remove();
-        return;
+        const a = document.createElement('a'); a.href = currentDnsUrl; a.target = '_blank'; a.rel = 'noopener'; a.download = currentDnsFilename;
+        document.body.appendChild(a); a.click(); a.remove(); return;
       }
       if (currentDnsBlobUrl) {
-        const a = document.createElement('a');
-        a.href = currentDnsBlobUrl; a.download = currentDnsFilename;
-        document.body.appendChild(a); a.click(); a.remove();
-        return;
+        const a = document.createElement('a'); a.href = currentDnsBlobUrl; a.download = currentDnsFilename;
+        document.body.appendChild(a); a.click(); a.remove(); return;
       }
-      if (u) doGetDns(true);
-      else toast('Chưa có hồ sơ DNS để tải');
+      if (u) doGetDns(true); else toast('Chưa có hồ sơ DNS để tải');
     }
 
     async function generateQr() {
@@ -1079,8 +997,7 @@
       if (!username) return toast('Nhập @username hoặc link Locket trước nhé!');
       const r = await callApi('/api/trial/activate', { method: 'POST', body: JSON.stringify({ username }) });
       if (!r.ok) return toast(r.data?.error || `Lỗi kích hoạt dùng thử (${r.status})`);
-      toast('Đã kích hoạt dùng thử & cấp mã PIN!');
-      renderCompletedCard(r.data);
+      toast('Đã kích hoạt dùng thử & cấp mã PIN!'); renderCompletedCard(r.data);
     }
 
     async function confirmPaid() {
@@ -1089,12 +1006,10 @@
       if (r.status === 202 || r.data?.paid === false) {
         const box = document.getElementById('paidWaitMsg');
         box.textContent = r.data?.message || 'Hệ thống đang kiểm tra đơn hàng, vui lòng liên hệ Admin để nhận hỗ trợ.';
-        box.classList.remove('hidden');
-        return;
+        box.classList.remove('hidden'); return;
       }
       if (!r.ok) return toast(r.data?.error || 'Hệ thống đang kiểm tra đơn hàng, vui lòng liên hệ Admin để nhận hỗ trợ.');
-      toast('Đã xác nhận thanh toán & cấp mã đơn!');
-      renderCompletedCard(r.data);
+      toast('Đã xác nhận thanh toán & cấp mã đơn!'); renderCompletedCard(r.data);
     }
 
     function openGuideDrive() {
@@ -1111,12 +1026,12 @@
     }
 
     function unlockCustomArea(u, p) {
-      verifiedUser = u;
-      verifiedPin = p;
+      verifiedUser = u; verifiedPin = p;
       document.getElementById('activeUserLabel').textContent = u;
       document.getElementById('customFeaturesArea').classList.remove('hidden');
       document.getElementById('savedCountLabel').textContent = String(loadVaultNotes().length);
       selectCustomSection('notes');
+      syncNotesFromServer();
       doLoadApps();
     }
 
@@ -1130,16 +1045,14 @@
     }
 
     async function doLookup() {
-      const c = getCredsOrWarn();
-      if (!c) return;
+      const c = getCredsOrWarn(); if (!c) return;
       const r = await callApi(`/api/lookup?input=${encodeURIComponent(c.u)}`);
       if (r.ok) { toast('Đã mở khóa công cụ tùy chỉnh!'); unlockCustomArea(c.u, c.p); }
       else toast(r.data?.error || `Lỗi (${r.status})`);
     }
 
     async function doGetDns(autoDownload = false) {
-      const c = getCredsOrWarn();
-      if (!c) return;
+      const c = getCredsOrWarn(); if (!c) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(c.u)}/dns`);
       if (!r.ok) return toast(r.data?.error || `Lỗi (${r.status})`);
       const found = extractDnsTarget(r.data, c.u);
@@ -1148,8 +1061,7 @@
     }
 
     async function doRotateDns() {
-      const c = getCredsOrWarn();
-      if (!c) return;
+      const c = getCredsOrWarn(); if (!c) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(c.u)}/dns/rotate`, { method: 'POST' });
       if (!r.ok) return toast(r.data?.error || `Lỗi (${r.status})`);
       const found = extractDnsTarget(r.data, c.u);
@@ -1168,55 +1080,31 @@
     }
 
     function renderAppRow(appObj, enabled) {
-      const row = document.createElement('div');
-      row.className = 'list-row';
-
-      const titleEl = document.createElement('div');
-      titleEl.className = 'app-title';
-      titleEl.textContent = appObj.label;
-
-      const label = document.createElement('label');
-      label.className = 'wide-switch';
-
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.checked = Boolean(enabled);
-
-      const track = document.createElement('span');
-      track.className = 'wide-track';
-      track.textContent = enabled ? 'Đang bật' : 'Đang tắt';
-
+      const row = document.createElement('div'); row.className = 'list-row';
+      const titleEl = document.createElement('div'); titleEl.className = 'app-title'; titleEl.textContent = appObj.label;
+      const label = document.createElement('label'); label.className = 'wide-switch';
+      const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = Boolean(enabled);
+      const track = document.createElement('span'); track.className = 'wide-track'; track.textContent = enabled ? 'Đang bật' : 'Đang tắt';
       checkbox.addEventListener('change', () => {
         const nextState = checkbox.checked;
         track.textContent = nextState ? 'Đang bật' : 'Đang tắt';
         doToggleApp(appObj, nextState, checkbox, track);
       });
-
-      label.appendChild(checkbox);
-      label.appendChild(track);
-      row.appendChild(titleEl);
-      row.appendChild(label);
+      label.appendChild(checkbox); label.appendChild(track);
+      row.appendChild(titleEl); row.appendChild(label);
       return row;
     }
 
     async function doLoadApps() {
-      const u = verifiedUser;
-      if (!u) return;
+      const u = verifiedUser; if (!u) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps`);
-      const wrap = document.getElementById('appsList');
-      wrap.innerHTML = '';
-      if (!r.ok) {
-        wrap.innerHTML = `<div class="panel-sub">${r.data?.error || 'Không tải được trạng thái app.'}</div>`;
-        return;
-      }
-      BONUS_APPS.forEach(appObj => {
-        wrap.appendChild(renderAppRow(appObj, parseAppEnabled(r.data, appObj.key)));
-      });
+      const wrap = document.getElementById('appsList'); wrap.innerHTML = '';
+      if (!r.ok) { wrap.innerHTML = `<div class="panel-sub">${r.data?.error || 'Không tải được trạng thái app.'}</div>`; return; }
+      BONUS_APPS.forEach(appObj => wrap.appendChild(renderAppRow(appObj, parseAppEnabled(r.data, appObj.key))));
     }
 
     async function doToggleApp(appObj, enabled, checkboxEl, trackEl) {
-      const u = verifiedUser;
-      if (!u) return;
+      const u = verifiedUser; if (!u) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps/${appObj.key}`, {
         method: 'PUT', body: JSON.stringify({ enabled })
       });
@@ -1224,8 +1112,7 @@
         const revert = !enabled;
         if (checkboxEl) checkboxEl.checked = revert;
         if (trackEl) trackEl.textContent = revert ? 'Đang bật' : 'Đang tắt';
-        toast(r.data?.error || `Lỗi (${r.status})`);
-        return;
+        toast(r.data?.error || `Lỗi (${r.status})`); return;
       }
       toast(`${enabled ? 'Đã bật' : 'Đã tắt'} ${appObj.label}`);
     }
@@ -1243,41 +1130,31 @@
       adminPass = pass;
       const r = await callApi('/api/admin/pins');
       if (!r.ok) { adminPass = ''; return toast('Sai mật khẩu Admin!'); }
-      sessionStorage.setItem('admin_pass', pass);
-      toast('Đăng nhập Admin thành công!');
-      showAdminArea(true);
+      sessionStorage.setItem('admin_pass', pass); toast('Đăng nhập Admin thành công!'); showAdminArea(true);
     }
 
     function adminLogout() {
       adminPass = ''; sessionStorage.removeItem('admin_pass');
-      document.getElementById('adminPassInput').value = '';
-      showAdminArea(false);
+      document.getElementById('adminPassInput').value = ''; showAdminArea(false);
     }
 
     async function adminLoadMe() {
       const r = await callApi('/api/admin/me');
-      const el = document.getElementById('adminMeText');
-      el.classList.remove('hidden');
+      const el = document.getElementById('adminMeText'); el.classList.remove('hidden');
       if (r.ok) {
         const bal = r.data?.balance ?? r.data?.credits ?? r.data?.wallet ?? JSON.stringify(r.data);
-        el.textContent = `Số dư / Thông tin ví: ${bal}`;
-        toast('Đã cập nhật thông tin ví API');
-      } else {
-        el.textContent = r.data?.error || `Lỗi (${r.status})`;
-        toast(el.textContent);
-      }
+        el.textContent = `Số dư / Thông tin ví: ${bal}`; toast('Đã cập nhật thông tin ví API');
+      } else { el.textContent = r.data?.error || `Lỗi (${r.status})`; toast(el.textContent); }
     }
 
     async function adminLoadPending() {
       const r = await callApi('/api/admin/pending');
-      const wrap = document.getElementById('pendingList');
-      wrap.innerHTML = '';
+      const wrap = document.getElementById('pendingList'); wrap.innerHTML = '';
       if (!r.ok) return;
       const list = Object.values(r.data || {}).reverse();
       if (list.length === 0) { wrap.innerHTML = `<div class="panel-sub">Không có yêu cầu nào đang chờ.</div>`; return; }
       list.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
+        const row = document.createElement('div'); row.className = 'list-row';
         row.innerHTML = `
           <div>
             <div class="app-title">@${item.username} • ${Number(item.amount).toLocaleString('vi-VN')}đ</div>
@@ -1314,22 +1191,19 @@
       const r = await callApi('/api/admin/pins', { method: 'POST', body: JSON.stringify({ username, pin }) });
       if (r.ok) {
         toast(`Đã cấp PIN ${pin} cho ${username}`);
-        document.getElementById('pinUsername').value = '';
-        document.getElementById('pinValue').value = '';
+        document.getElementById('pinUsername').value = ''; document.getElementById('pinValue').value = '';
         adminLoadPins();
       } else toast(r.data?.error || `Lỗi (${r.status})`);
     }
 
     async function adminLoadPins() {
       const r = await callApi('/api/admin/pins');
-      const wrap = document.getElementById('pinsList');
-      wrap.innerHTML = '';
+      const wrap = document.getElementById('pinsList'); wrap.innerHTML = '';
       if (!r.ok) { wrap.innerHTML = `<div class="panel-sub">Không tải được danh sách PIN.</div>`; return; }
       const entries = Object.entries(r.data || {});
       if (entries.length === 0) { wrap.innerHTML = `<div class="panel-sub">Chưa cấp mã PIN nào.</div>`; return; }
       entries.forEach(([u, pin]) => {
-        const row = document.createElement('div');
-        row.className = 'list-row';
+        const row = document.createElement('div'); row.className = 'list-row';
         row.innerHTML = `
           <div>
             <div class="app-title">@${u}</div>
