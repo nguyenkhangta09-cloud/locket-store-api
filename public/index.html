@@ -275,6 +275,16 @@
       padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .saved-note-item:last-child { border-bottom: none; }
+    .note-kind-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; margin-right: 6px;
+    }
+    .note-kind-badge.pin {
+      background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .note-kind-badge.vault {
+      background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35);
+    }
     .btn-remove-txt { background: none; border: none; color: #fb7185; font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 4px 8px; }
 
     .mini-toggle { border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -570,7 +580,7 @@
   <div class="backdrop" id="savedNotesModal">
     <div class="modal-card">
       <h3 class="modal-title">Note đã tạo</h3>
-      <p class="modal-desc">Danh sách note riêng của tài khoản hiện tại (tối đa 20 note).</p>
+      <p class="modal-desc">Danh sách note của tài khoản hiện tại (📌 Ghim đầu • 📦 Kho riêng, tối đa 20 note).</p>
       <div id="savedNotesList"></div>
       <button class="btn-ghost" style="margin-top:12px;" onclick="closeSavedNotesModal()">Đóng</button>
     </div>
@@ -690,7 +700,7 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3200);
+      setTimeout(() => el.classList.remove('show'), 3400);
     }
 
     function setTab(tab) {
@@ -753,15 +763,16 @@
       try {
         const raw = localStorage.getItem(getVaultKey());
         const arr = JSON.parse(raw || '[]');
-        return Array.isArray(arr) ? arr : [];
+        return Array.isArray(arr) ? arr.map(normalizeNoteItem) : [];
       } catch {
         return [];
       }
     }
 
     function saveVaultNotes(arr) {
-      localStorage.setItem(getVaultKey(), JSON.stringify(arr.slice(0, 20)));
-      document.getElementById('savedCountLabel').textContent = String(Math.min(arr.length, 20));
+      const normalized = arr.slice(0, 20).map(normalizeNoteItem);
+      localStorage.setItem(getVaultKey(), JSON.stringify(normalized));
+      document.getElementById('savedCountLabel').textContent = String(normalized.length);
     }
 
     function parseNotesArray(data) {
@@ -775,61 +786,61 @@
 
     function normalizeNoteItem(item) {
       if (typeof item === 'string') {
-        return { id: '', text: item, theme: 'random', themeName: 'Random', snow: false };
+        return { id: '', text: item, theme: 'random', themeName: 'Random', snow: false, kind: 'vault' };
       }
+      const kind = (item.kind === 'pinned' || item.pinned || item.is_pinned) ? 'pinned' : 'vault';
       return {
         id: item.id || item._id || '',
         text: String(item.text ?? item.content ?? '').trim(),
         theme: item.theme || 'random',
-        themeName: item.themeName || item.theme || 'Random',
-        snow: Boolean(item.snow)
+        themeName: item.themeName || item.theme_name || item.theme || 'Random',
+        snow: Boolean(item.snow),
+        kind
       };
     }
 
     async function syncNotesFromServer() {
       if (!verifiedUser) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`);
-      if (!r.ok) return;
+      if (!r.ok) {
+        toast(r.data?.error || `Lỗi tải note (HTTP ${r.status})`);
+        return;
+      }
       const rawList = parseNotesArray(r.data);
       if (!rawList) return;
       const serverNotes = rawList.map(normalizeNoteItem).filter(n => n.text).slice(0, 20);
-      const localNotes = loadVaultNotes();
-      if (serverNotes.length === 0 && localNotes.length > 0) {
-        document.getElementById('savedCountLabel').textContent = String(localNotes.length);
-        return;
-      }
-      const merged = [...serverNotes];
-      for (const loc of localNotes) {
-        const exists = merged.some(s => (s.id && loc.id && s.id === loc.id) || (s.text === loc.text && s.theme === loc.theme));
-        if (!exists && merged.length < 20) merged.push(loc);
-      }
-      saveVaultNotes(merged);
+      saveVaultNotes(serverNotes);
     }
 
     async function addNoteToVault() {
       const text = document.getElementById('noteInput').value.trim();
       if (!text) return toast('Nhập nội dung note trước nhé!');
       const notes = loadVaultNotes();
-      if (notes.length >= 20) return toast('Kho Note riêng đã đạt tối đa 20 note!');
+      if (notes.filter(n => n.kind === 'vault').length >= 20) return toast('Kho Note riêng đã đạt tối đa 20 note!');
       const payload = {
         id: `loc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         text,
         theme: selectedPalette.id,
         themeName: selectedPalette.name,
-        snow: noteSnowEnabled
+        snow: noteSnowEnabled,
+        kind: 'vault'
       };
       notes.unshift(payload);
       saveVaultNotes(notes);
       renderSavedNotesList();
-      toast(`Đã thêm vào kho Note riêng (${notes.length}/20)`);
+      toast(`Đã thêm 📦 vào kho Note riêng`);
 
       if (verifiedUser) {
         const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`, {
           method: 'POST',
           body: JSON.stringify(payload)
         });
-        if (r.ok && Array.isArray(r.data?.notes)) {
-          saveVaultNotes(r.data.notes.map(normalizeNoteItem));
+        if (!r.ok) {
+          toast(r.data?.error || `Lỗi đồng bộ bot (HTTP ${r.status})`);
+          return;
+        }
+        if (Array.isArray(r.data?.notes)) {
+          saveVaultNotes(r.data.notes);
           renderSavedNotesList();
         }
       }
@@ -852,11 +863,15 @@
         return;
       }
       list.forEach((item, idx) => {
+        const isPinned = item.kind === 'pinned';
+        const badgeHtml = isPinned
+          ? `<span class="note-kind-badge pin">📌 Ghim đầu</span>`
+          : `<span class="note-kind-badge vault">📦 Kho riêng</span>`;
         const row = document.createElement('div');
         row.className = 'saved-note-item';
         row.innerHTML = `
           <div>
-            <div style="font-size:13.5px;font-weight:700;">${item.text}</div>
+            <div style="font-size:13.5px;font-weight:700;margin-bottom:3px;">${badgeHtml}${item.text}</div>
             <div style="font-size:11.5px;color:#9fb3c8;">Màu: ${item.themeName || item.theme} • Tuyết: ${item.snow ? 'Bật' : 'Tắt'}</div>
           </div>
           <button type="button" class="btn-remove-txt" onclick="askRemoveNote(${idx})">Gỡ</button>
@@ -870,7 +885,8 @@
       const item = list[idx];
       if (!item) return;
       pendingRemoveIndex = idx;
-      document.getElementById('confirmRemoveText').textContent = `Gỡ note "${item.text}" khỏi danh sách đã tạo?`;
+      const prefix = item.kind === 'pinned' ? '📌' : '📦';
+      document.getElementById('confirmRemoveText').textContent = `Gỡ note ${prefix} "${item.text}"?`;
       document.getElementById('confirmRemoveModal').classList.add('show');
     }
     function closeConfirmRemoveModal() { pendingRemoveIndex = -1; document.getElementById('confirmRemoveModal').classList.remove('show'); }
@@ -883,9 +899,13 @@
       closeConfirmRemoveModal();
       renderSavedNotesList();
       if (verifiedUser && target?.id) {
-        await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes/${encodeURIComponent(target.id)}`, {
+        const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes/${encodeURIComponent(target.id)}`, {
           method: 'DELETE'
         });
+        if (r.ok && Array.isArray(r.data?.notes)) {
+          saveVaultNotes(r.data.notes);
+          renderSavedNotesList();
+        }
       }
       toast('Đã gỡ note');
     }
@@ -897,9 +917,27 @@
       if (!text) return toast('Nhập nội dung note trước nhé!');
       const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/pinned-note`, {
         method: 'POST',
-        body: JSON.stringify({ text, theme: selectedPalette.id, snow: noteSnowEnabled && globalSnowEnabled })
+        body: JSON.stringify({
+          text,
+          theme: selectedPalette.id,
+          themeName: selectedPalette.name,
+          snow: noteSnowEnabled && globalSnowEnabled
+        })
       });
-      toast(r.ok ? 'Đã ghim đầu general 📌!' : (r.data?.error || `Lỗi (${r.status})`));
+      if (!r.ok) return toast(r.data?.error || `Lỗi ghim đầu (HTTP ${r.status})`);
+
+      const list = loadVaultNotes().filter(n => n.kind !== 'pinned');
+      list.unshift({
+        id: `pin_${normalizeUserKey(u)}`,
+        text,
+        theme: selectedPalette.id,
+        themeName: selectedPalette.name,
+        snow: noteSnowEnabled && globalSnowEnabled,
+        kind: 'pinned'
+      });
+      saveVaultNotes(list);
+      renderSavedNotesList();
+      toast('Đã ghim đầu general 📌!');
     }
 
     function openTrialModal() {
@@ -946,17 +984,6 @@
         document.getElementById('dnsDownloadBox').classList.remove('hidden');
         return true;
       }
-      const rawConfig = dnsObj.mobileconfig || dnsObj.profile || dnsObj.content || dnsObj.xml || '';
-      if (typeof rawConfig === 'string' && rawConfig.trim().length > 10) {
-        const isXml = rawConfig.includes('<?xml') || rawConfig.includes('<plist');
-        currentDnsFilename = `${normalizeUserKey(username) || 'locket'}-dns.${isXml ? 'mobileconfig' : 'txt'}`;
-        const blob = new Blob([rawConfig], { type: isXml ? 'application/x-apple-aspen-config' : 'text/plain;charset=utf-8' });
-        currentDnsBlobUrl = URL.createObjectURL(blob);
-        document.getElementById('dnsReadyTitle').textContent = 'File cấu hình DNS đã sẵn sàng';
-        document.getElementById('dnsReadySub').textContent = currentDnsFilename;
-        document.getElementById('dnsDownloadBox').classList.remove('hidden');
-        return true;
-      }
       return false;
     }
 
@@ -964,10 +991,6 @@
       const u = (document.getElementById('targetUser')?.value || verifiedUser || 'locket').trim();
       if (currentDnsUrl) {
         const a = document.createElement('a'); a.href = currentDnsUrl; a.target = '_blank'; a.rel = 'noopener'; a.download = currentDnsFilename;
-        document.body.appendChild(a); a.click(); a.remove(); return;
-      }
-      if (currentDnsBlobUrl) {
-        const a = document.createElement('a'); a.href = currentDnsBlobUrl; a.download = currentDnsFilename;
         document.body.appendChild(a); a.click(); a.remove(); return;
       }
       if (u) doGetDns(true); else toast('Chưa có hồ sơ DNS để tải');
@@ -1050,7 +1073,6 @@
 
     function resetLookup() {
       verifiedUser = ''; verifiedPin = ''; currentDnsUrl = '';
-      if (currentDnsBlobUrl) { URL.revokeObjectURL(currentDnsBlobUrl); currentDnsBlobUrl = ''; }
       document.getElementById('targetUser').value = '';
       document.getElementById('userPin').value = '';
       document.getElementById('dnsDownloadBox').classList.add('hidden');
@@ -1154,8 +1176,7 @@
       const r = await callApi('/api/admin/me');
       const el = document.getElementById('adminMeText'); el.classList.remove('hidden');
       if (r.ok) {
-        const bal = r.data?.balance ?? r.data?.credits ?? r.data?.wallet ?? JSON.stringify(r.data);
-        el.textContent = `Số dư / Thông tin ví: ${bal}`; toast('Đã cập nhật thông tin ví API');
+        el.textContent = JSON.stringify(r.data); toast('Đã cập nhật thông tin hệ thống');
       } else { el.textContent = r.data?.error || `Lỗi (${r.status})`; toast(el.textContent); }
     }
 
