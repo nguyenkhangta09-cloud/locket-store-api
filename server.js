@@ -218,7 +218,7 @@ function normalizeUpstreamNotes(raw, username = '') {
 async function mergeAndPersistNotes(username, upstreamItems = null) {
   if (!pool) return upstreamItems || [];
 
-  const acc = await ensureAccount(username);
+  await ensureAccount(username);
   const dbRes = await pool.query(
     `SELECT * FROM notes WHERE username = $1 ORDER BY (kind = 'pinned') DESC, created_at DESC LIMIT 20`,
     [username]
@@ -239,20 +239,6 @@ async function mergeAndPersistNotes(username, upstreamItems = null) {
     merged = Array.from(byKey.values())
       .sort((a, b) => (b.kind === 'pinned') - (a.kind === 'pinned') || Number(b.created_at) - Number(a.created_at))
       .slice(0, 20);
-  }
-
-  if (acc?.pinned_note?.text && !merged.some((n) => n.kind === 'pinned')) {
-    merged.unshift({
-      id: `pin_${username}`,
-      username,
-      text: acc.pinned_note.text,
-      theme: acc.pinned_note.theme || 'random',
-      theme_name: acc.pinned_note.themeName || acc.pinned_note.theme || 'Random',
-      snow: Boolean(acc.pinned_note.snow),
-      kind: 'pinned',
-      source: 'web',
-      created_at: Number(acc.pinned_note.updated_at || Date.now())
-    });
   }
 
   const client = await pool.connect();
@@ -480,6 +466,7 @@ app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
   const key = normalizeUser(req.params.username);
   if (!(await authorizeAccount(req, res, key))) return;
   const noteId = String(req.params.noteId || '');
+  const isPinTarget = noteId === `pin_${key}` || noteId.startsWith('pin_');
 
   if (UPSTREAM_API_BASE) {
     try {
@@ -488,14 +475,21 @@ app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
   }
 
   if (pool) {
-    await pool.query('DELETE FROM notes WHERE username = $1 AND id = $2', [key, noteId]);
-    if (noteId === `pin_${key}`) {
+    if (isPinTarget) {
+      await pool.query(`DELETE FROM notes WHERE username = $1 AND (id = $2 OR kind = 'pinned')`, [key, noteId]);
       await pool.query('UPDATE accounts SET pinned_note = NULL WHERE username = $1', [key]);
+    } else {
+      await pool.query('DELETE FROM notes WHERE username = $1 AND id = $2', [key, noteId]);
     }
   }
 
-  const merged = await mergeAndPersistNotes(key, null);
-  res.json({ ok: true, notes: merged });
+  const r = pool
+    ? await pool.query(
+        `SELECT * FROM notes WHERE username = $1 ORDER BY (kind = 'pinned') DESC, created_at DESC LIMIT 20`,
+        [key]
+      )
+    : { rows: [] };
+  res.json({ ok: true, notes: r.rows });
 });
 
 app.post('/api/accounts/:username/pinned-note', async (req, res) => {
@@ -570,6 +564,7 @@ app.get('/api/accounts/:username/bonus-apps', async (req, res) => {
   const key = normalizeUser(req.params.username);
   if (!(await authorizeAccount(req, res, key))) return;
   const acc = await ensureAccount(key);
+  res.setHeader('Cache-Control', 'no-store');
   res.json({ apps: acc.bonus_apps });
 });
 
