@@ -185,7 +185,6 @@
 
     .field-label { font-size: 13px; font-weight: 700; color: #e2e8f0; margin: 10px 0 6px; }
 
-    /* 19 ô màu loang/pha */
     .palette-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .color-chip {
       display: flex; align-items: center; gap: 7px;
@@ -193,13 +192,8 @@
       border-radius: 12px; padding: 8px 9px; color: #e2e8f0;
       font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: left;
     }
-    .color-chip.active {
-      border-color: #fde68a; background: rgba(251, 191, 36, 0.18); color: #fef3c7;
-    }
-    .color-dot {
-      width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-    }
+    .color-chip.active { border-color: #fde68a; background: rgba(251, 191, 36, 0.18); color: #fef3c7; }
+    .color-dot { width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(255, 255, 255, 0.65); }
 
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -217,9 +211,7 @@
       font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
       background: rgba(148, 163, 184, 0.22); color: #cbd5e1;
     }
-    .snow-state-badge.on {
-      background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.45);
-    }
+    .snow-state-badge.on { background: rgba(56, 189, 248, 0.22); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.45); }
 
     .list-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -341,7 +333,6 @@
       <button class="nav-btn" id="btnTabAdmin" onclick="setTab('admin')">🔐 Admin</button>
     </div>
 
-    <!-- TAB 1: MUA GÓI & DÙNG THỬ -->
     <div id="viewBuy">
       <div class="panel trial-box">
         <div>
@@ -385,7 +376,6 @@
       </div>
     </div>
 
-    <!-- TAB 2: TÙY CHỈNH -->
     <div id="viewCustom" class="hidden">
       <div class="panel">
         <div class="panel-title" style="margin-bottom:6px;">🔍 Tài Khoản & Hồ Sơ DNS</div>
@@ -467,7 +457,6 @@
       </div>
     </div>
 
-    <!-- TAB 3: ADMIN -->
     <div id="viewAdmin" class="hidden">
       <div class="panel" id="adminLoginCard">
         <div class="panel-title" style="margin-bottom:6px;">🔐 Đăng Nhập Admin</div>
@@ -529,7 +518,6 @@
 
   <a class="support-fab" href="https://zalo.me" target="_blank" rel="noopener">🎅 Hỗ trợ Zalo</a>
 
-  <!-- Modal QR thanh toán -->
   <div class="backdrop" id="qrModal">
     <div class="modal-card">
       <h3 class="modal-title" id="qmTitle">Thanh toán QR</h3>
@@ -548,7 +536,6 @@
     </div>
   </div>
 
-  <!-- Modal dùng thử -->
   <div class="backdrop" id="trialModal">
     <div class="modal-card">
       <h3 class="modal-title">Dùng thử 24 giờ (0đ)</h3>
@@ -559,7 +546,6 @@
     </div>
   </div>
 
-  <!-- Modal xác nhận kích hoạt -->
   <div class="backdrop" id="activatedModal">
     <div class="modal-card" style="padding:12px;">
       <div class="gold-confirm-card" style="margin-bottom:8px;">
@@ -581,7 +567,6 @@
     </div>
   </div>
 
-  <!-- Modal xem note đã tạo -->
   <div class="backdrop" id="savedNotesModal">
     <div class="modal-card">
       <h3 class="modal-title">Note đã tạo</h3>
@@ -591,7 +576,6 @@
     </div>
   </div>
 
-  <!-- Modal xác nhận gỡ note -->
   <div class="backdrop" id="confirmRemoveModal">
     <div class="modal-card" style="max-width:340px;">
       <h3 class="modal-title">Xác nhận gỡ note</h3>
@@ -606,7 +590,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // 18 màu loang / pha nhiều lớp + 1 màu Random = 19 màu
     const PALETTE_19 = [
       { id: 'aurora_veil', name: 'Cực quang loang', dot: 'radial-gradient(circle at 30% 30%, #34d399, #3b82f6 60%, #a855f7)', bg: 'radial-gradient(circle at 18% 20%, rgba(52,211,153,0.85), transparent 52%), radial-gradient(circle at 82% 75%, rgba(168,85,247,0.85), transparent 55%), linear-gradient(135deg, #0f172a, #0284c7)' },
       { id: 'velvet_rose_wash', name: 'Hồng nhung pha', dot: 'radial-gradient(circle at 30% 30%, #fda4af, #f43f5e 65%, #881337)', bg: 'radial-gradient(circle at 20% 25%, rgba(253,164,175,0.85), transparent 50%), radial-gradient(circle at 85% 80%, rgba(136,19,55,0.9), transparent 58%), linear-gradient(135deg, #e11d48, #9d174d)' },
@@ -684,8 +667,7 @@
           selectedPalette = p;
           if (p.id === 'random') {
             const pool = PALETTE_19.filter(item => item.id !== 'random');
-            const pick = pool[Math.floor(Math.random() * pool.length)];
-            activeRandomBg = pick.bg;
+            activeRandomBg = pool[Math.floor(Math.random() * pool.length)].bg;
           }
           grid.querySelectorAll('.color-chip').forEach(el => el.classList.remove('active'));
           btn.classList.add('active');
@@ -778,28 +760,50 @@
     }
 
     function saveVaultNotes(arr) {
-      localStorage.setItem(getVaultKey(), JSON.stringify(arr));
-      document.getElementById('savedCountLabel').textContent = String(arr.length);
+      localStorage.setItem(getVaultKey(), JSON.stringify(arr.slice(0, 20)));
+      document.getElementById('savedCountLabel').textContent = String(Math.min(arr.length, 20));
+    }
+
+    function parseNotesArray(data) {
+      if (Array.isArray(data)) return data;
+      if (!data || typeof data !== 'object') return null;
+      for (const k of ['notes', 'items', 'data', 'vault', 'custom_notes']) {
+        if (Array.isArray(data[k])) return data[k];
+      }
+      return null;
+    }
+
+    function normalizeNoteItem(item) {
+      if (typeof item === 'string') {
+        return { id: '', text: item, theme: 'random', themeName: 'Random', snow: false };
+      }
+      return {
+        id: item.id || item._id || '',
+        text: String(item.text ?? item.content ?? '').trim(),
+        theme: item.theme || 'random',
+        themeName: item.themeName || item.theme || 'Random',
+        snow: Boolean(item.snow)
+      };
     }
 
     async function syncNotesFromServer() {
       if (!verifiedUser) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`);
       if (!r.ok) return;
-      const rawList = Array.isArray(r.data) ? r.data : (r.data?.notes || r.data?.items || r.data?.data || []);
-      if (Array.isArray(rawList)) {
-        const normalized = rawList.slice(0, 20).map(item =>
-          typeof item === 'string'
-            ? { text: item, theme: 'random', themeName: 'Random', snow: false }
-            : {
-                text: item.text || item.content || '',
-                theme: item.theme || 'random',
-                themeName: item.themeName || item.theme || 'Random',
-                snow: Boolean(item.snow)
-              }
-        );
-        saveVaultNotes(normalized);
+      const rawList = parseNotesArray(r.data);
+      if (!rawList) return;
+      const serverNotes = rawList.map(normalizeNoteItem).filter(n => n.text).slice(0, 20);
+      const localNotes = loadVaultNotes();
+      if (serverNotes.length === 0 && localNotes.length > 0) {
+        document.getElementById('savedCountLabel').textContent = String(localNotes.length);
+        return;
       }
+      const merged = [...serverNotes];
+      for (const loc of localNotes) {
+        const exists = merged.some(s => (s.id && loc.id && s.id === loc.id) || (s.text === loc.text && s.theme === loc.theme));
+        if (!exists && merged.length < 20) merged.push(loc);
+      }
+      saveVaultNotes(merged);
     }
 
     async function addNoteToVault() {
@@ -808,31 +812,34 @@
       const notes = loadVaultNotes();
       if (notes.length >= 20) return toast('Kho Note riêng đã đạt tối đa 20 note!');
       const payload = {
+        id: `loc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         text,
         theme: selectedPalette.id,
         themeName: selectedPalette.name,
         snow: noteSnowEnabled
       };
+      notes.unshift(payload);
+      saveVaultNotes(notes);
+      renderSavedNotesList();
+      toast(`Đã thêm vào kho Note riêng (${notes.length}/20)`);
+
       if (verifiedUser) {
         const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`, {
           method: 'POST',
           body: JSON.stringify(payload)
         });
-        if (r.ok) {
-          await syncNotesFromServer();
-          toast('Đã thêm vào kho Note riêng');
-          return;
+        if (r.ok && Array.isArray(r.data?.notes)) {
+          saveVaultNotes(r.data.notes.map(normalizeNoteItem));
+          renderSavedNotesList();
         }
       }
-      notes.push(payload);
-      saveVaultNotes(notes);
-      toast(`Đã thêm vào kho Note riêng (${notes.length}/20)`);
     }
 
     async function openSavedNotesModal() {
-      await syncNotesFromServer();
       renderSavedNotesList();
       document.getElementById('savedNotesModal').classList.add('show');
+      await syncNotesFromServer();
+      renderSavedNotesList();
     }
     function closeSavedNotesModal() { document.getElementById('savedNotesModal').classList.remove('show'); }
 
@@ -867,13 +874,19 @@
       document.getElementById('confirmRemoveModal').classList.add('show');
     }
     function closeConfirmRemoveModal() { pendingRemoveIndex = -1; document.getElementById('confirmRemoveModal').classList.remove('show'); }
-    function confirmRemoveNote() {
+    async function confirmRemoveNote() {
       if (pendingRemoveIndex < 0) return;
       const list = loadVaultNotes();
+      const target = list[pendingRemoveIndex];
       list.splice(pendingRemoveIndex, 1);
       saveVaultNotes(list);
       closeConfirmRemoveModal();
       renderSavedNotesList();
+      if (verifiedUser && target?.id) {
+        await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes/${encodeURIComponent(target.id)}`, {
+          method: 'DELETE'
+        });
+      }
       toast('Đã gỡ note');
     }
 
@@ -1117,7 +1130,6 @@
       toast(`${enabled ? 'Đã bật' : 'Đã tắt'} ${appObj.label}`);
     }
 
-    // ===== ADMIN =====
     function showAdminArea(logged) {
       document.getElementById('adminLoginCard').classList.toggle('hidden', logged);
       document.getElementById('adminArea').classList.toggle('hidden', !logged);
