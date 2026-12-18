@@ -465,8 +465,8 @@ app.post('/api/accounts/:username/notes', async (req, res) => {
 app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
   const key = normalizeUser(req.params.username);
   if (!(await authorizeAccount(req, res, key))) return;
-  const noteId = String(req.params.noteId || '');
-  const isPinTarget = noteId === `pin_${key}` || noteId.startsWith('pin_');
+  const noteId = String(req.params.noteId || '').trim();
+  const isPinTarget = noteId === `pin_${key}` || noteId.startsWith('pin_') || noteId === '__pinned__';
 
   if (UPSTREAM_API_BASE) {
     try {
@@ -476,7 +476,10 @@ app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
 
   if (pool) {
     if (isPinTarget) {
-      await pool.query(`DELETE FROM notes WHERE username = $1 AND (id = $2 OR kind = 'pinned')`, [key, noteId]);
+      await pool.query(
+        `DELETE FROM notes WHERE username = $1 AND (id = $2 OR id LIKE 'pin_%' OR kind = 'pinned')`,
+        [key, noteId]
+      );
       await pool.query('UPDATE accounts SET pinned_note = NULL WHERE username = $1', [key]);
     } else {
       await pool.query('DELETE FROM notes WHERE username = $1 AND id = $2', [key, noteId]);
