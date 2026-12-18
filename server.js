@@ -168,6 +168,34 @@ async function callUpstreamNotes(method, username, body = null, noteId = '') {
   return { ok: res.ok, status: res.status, data };
 }
 
+async function deleteUpstreamPinned(key) {
+  if (!UPSTREAM_API_BASE) return { ok: false, status: 0, error: 'Chưa cấu hình UPSTREAM_API_BASE' };
+  const candidates = [
+    UPSTREAM_PIN_PATH,
+    '/accounts/{username}/pin',
+    '/accounts/{username}/notes/pin'
+  ];
+  let lastStatus = 502;
+  let lastText = '';
+
+  for (const tpl of candidates) {
+    const url = buildUpstreamUrl(tpl, key);
+    const up = await fetch(url, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(UPSTREAM_API_KEY ? { Authorization: `Bearer ${UPSTREAM_API_KEY}` } : {})
+      }
+    });
+    const text = await up.text();
+    if (up.ok) return { ok: true, url, status: up.status };
+    lastStatus = up.status;
+    lastText = text;
+    if (up.status !== 404 && up.status !== 405) break;
+  }
+  return { ok: false, status: lastStatus, error: `HTTP ${lastStatus}: ${lastText.slice(0, 100)}` };
+}
+
 function extractUpstreamList(raw) {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw;
@@ -436,11 +464,15 @@ app.post('/api/accounts/:username/notes', async (req, res) => {
   };
 
   let upstreamOk = false;
+  let upstreamError = '';
   if (UPSTREAM_API_BASE) {
     try {
       const up = await callUpstreamNotes('POST', key, payload);
       upstreamOk = Boolean(up?.ok);
-    } catch {}
+      if (!up?.ok) upstreamError = `HTTP ${up?.status || 502}`;
+    } catch (err) {
+      upstreamError = err.message;
+    }
   }
 
   if (pool) {
@@ -459,7 +491,12 @@ app.post('/api/accounts/:username/notes', async (req, res) => {
   }
 
   const merged = await mergeAndPersistNotes(key, null);
-  res.status(201).json({ ok: true, upstream_synced: upstreamOk, notes: merged });
+  res.status(201).json({
+    ok: true,
+    upstream_synced: upstreamOk,
+    upstream_error: upstreamError || undefined,
+    notes: merged
+  });
 });
 
 app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
@@ -468,10 +505,25 @@ app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
   const noteId = String(req.params.noteId || '').trim();
   const isPinTarget = noteId === `pin_${key}` || noteId.startsWith('pin_') || noteId === '__pinned__';
 
+  let upstreamOk = false;
+  let upstreamError = '';
+
   if (UPSTREAM_API_BASE) {
     try {
-      await callUpstreamNotes('DELETE', key, null, noteId);
-    } catch {}
+      if (isPinTarget) {
+        const pinRes = await deleteUpstreamPinned(key);
+        upstreamOk = pinRes.ok;
+        if (!pinRes.ok) upstreamError = pinRes.error || `HTTP ${pinRes.status}`;
+      } else {
+        const up = await callUpstreamNotes('DELETE', key, null, noteId);
+        upstreamOk = Boolean(up?.ok);
+        if (!up?.ok) upstreamError = `HTTP ${up?.status || 502}`;
+      }
+    } catch (err) {
+      upstreamError = err.message;
+    }
+  } else {
+    upstreamError = 'Chưa cấu hình UPSTREAM_API_BASE';
   }
 
   if (pool) {
@@ -492,7 +544,13 @@ app.delete('/api/accounts/:username/notes/:noteId', async (req, res) => {
         [key]
       )
     : { rows: [] };
-  res.json({ ok: true, notes: r.rows });
+
+  res.json({
+    ok: true,
+    upstream_synced: upstreamOk,
+    upstream_error: upstreamError || undefined,
+    notes: r.rows
+  });
 });
 
 app.post('/api/accounts/:username/pinned-note', async (req, res) => {
