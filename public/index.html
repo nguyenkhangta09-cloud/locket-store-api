@@ -446,7 +446,7 @@
         <div class="panel hidden" id="sectionApps">
           <div class="panel-head">
             <div class="panel-title">📦 Bộ 5 App VIP</div>
-            <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="doLoadApps()">Làm mới</button>
+            <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="doLoadApps(true)">Đồng bộ lại</button>
           </div>
           <div id="appsList"></div>
         </div>
@@ -518,7 +518,7 @@
         <div class="panel">
           <div class="panel-head">
             <div class="panel-title">📋 Danh Sách PIN Đã Cấp</div>
-            <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="adminLoadPins()">Làm mới</button>
+            <button class="btn-ghost" style="width:auto;padding:6px 12px;" onclick="adminLoadPins()">Đồng bộ lại</button>
           </div>
           <div id="pinsList"></div>
         </div>
@@ -909,24 +909,34 @@
       document.getElementById('confirmRemoveModal').classList.add('show');
     }
     function closeConfirmRemoveModal() { pendingRemoveIndex = -1; document.getElementById('confirmRemoveModal').classList.remove('show'); }
+
     async function confirmRemoveNote() {
       if (pendingRemoveIndex < 0) return;
       const list = loadVaultNotes();
       const target = list[pendingRemoveIndex];
-      list.splice(pendingRemoveIndex, 1);
-      saveVaultNotes(list);
+      if (!target) return;
+
+      const nextLocal = list.filter((_, i) => i !== pendingRemoveIndex);
       closeConfirmRemoveModal();
-      renderSavedNotesList();
-      if (verifiedUser && target?.id) {
-        const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes/${encodeURIComponent(target.id)}`, {
-          method: 'DELETE'
-        });
-        if (r.ok && Array.isArray(r.data?.notes) && r.data.notes.length > 0) {
+
+      if (verifiedUser && target.id) {
+        const r = await callApi(
+          `/api/accounts/${encodeURIComponent(verifiedUser)}/notes/${encodeURIComponent(target.id)}`,
+          { method: 'DELETE' }
+        );
+        if (!r.ok) {
+          return toast(r.data?.error || `Không gỡ được note (HTTP ${r.status})`);
+        }
+        if (Array.isArray(r.data?.notes)) {
           saveVaultNotes(r.data.notes);
           renderSavedNotesList();
+          return toast(target.kind === 'pinned' ? 'Đã gỡ note ghim 📌' : 'Đã gỡ note kho 📦');
         }
       }
-      toast('Đã gỡ note');
+
+      saveVaultNotes(nextLocal);
+      renderSavedNotesList();
+      toast(target.kind === 'pinned' ? 'Đã gỡ note ghim 📌' : 'Đã gỡ note kho 📦');
     }
 
     async function pinNoteToGeneral() {
@@ -1091,7 +1101,7 @@
       document.getElementById('savedCountLabel').textContent = String(loadVaultNotes().length);
       selectCustomSection('notes');
       syncNotesFromServer();
-      doLoadApps();
+      doLoadApps(false);
     }
 
     function resetLookup() {
@@ -1153,12 +1163,23 @@
       return row;
     }
 
-    async function doLoadApps() {
-      const u = verifiedUser; if (!u) return;
-      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps`);
-      const wrap = document.getElementById('appsList'); wrap.innerHTML = '';
-      if (!r.ok) { wrap.innerHTML = `<div class="panel-sub">${r.data?.error || 'Không tải được trạng thái app.'}</div>`; return; }
+    async function doLoadApps(showToast = false) {
+      const u = verifiedUser;
+      if (!u) return showToast && toast('Chưa xác thực tài khoản');
+      const wrap = document.getElementById('appsList');
+      wrap.innerHTML = `<div class="panel-sub">Đang đồng bộ trạng thái 5 app...</div>`;
+
+      const r = await callApi(`/api/accounts/${encodeURIComponent(u)}/bonus-apps?_t=${Date.now()}`, {
+        cache: 'no-store'
+      });
+      wrap.innerHTML = '';
+      if (!r.ok) {
+        wrap.innerHTML = `<div class="panel-sub">${r.data?.error || 'Không tải được trạng thái app.'}</div>`;
+        if (showToast) toast(r.data?.error || `Lỗi đồng bộ app (HTTP ${r.status})`);
+        return;
+      }
       BONUS_APPS.forEach(appObj => wrap.appendChild(renderAppRow(appObj, parseAppEnabled(r.data, appObj.key))));
+      if (showToast) toast('Đã đồng bộ lại Bộ 5 App VIP');
     }
 
     async function doToggleApp(appObj, enabled, checkboxEl, trackEl) {
