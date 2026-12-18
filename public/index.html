@@ -778,8 +778,18 @@
     function parseNotesArray(data) {
       if (Array.isArray(data)) return data;
       if (!data || typeof data !== 'object') return null;
-      for (const k of ['notes', 'items', 'data', 'vault', 'custom_notes']) {
-        if (Array.isArray(data[k])) return data[k];
+
+      const out = [];
+      if (data.pinned_note && typeof data.pinned_note === 'object') {
+        out.push({ ...data.pinned_note, kind: 'pinned' });
+      }
+      for (const k of ['notes', 'items', 'vault', 'custom_notes']) {
+        if (Array.isArray(data[k])) out.push(...data[k]);
+      }
+      if (out.length > 0) return out;
+
+      if (data.data && typeof data.data === 'object') {
+        return parseNotesArray(data.data);
       }
       return null;
     }
@@ -802,13 +812,21 @@
     async function syncNotesFromServer() {
       if (!verifiedUser) return;
       const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`);
+      const localNotes = loadVaultNotes();
       if (!r.ok) {
-        toast(r.data?.error || `Lỗi tải note (HTTP ${r.status})`);
+        document.getElementById('savedCountLabel').textContent = String(localNotes.length);
         return;
       }
       const rawList = parseNotesArray(r.data);
-      if (!rawList) return;
+      if (!rawList) {
+        document.getElementById('savedCountLabel').textContent = String(localNotes.length);
+        return;
+      }
       const serverNotes = rawList.map(normalizeNoteItem).filter(n => n.text).slice(0, 20);
+      if (serverNotes.length === 0 && localNotes.length > 0) {
+        document.getElementById('savedCountLabel').textContent = String(localNotes.length);
+        return;
+      }
       saveVaultNotes(serverNotes);
     }
 
@@ -828,7 +846,7 @@
       notes.unshift(payload);
       saveVaultNotes(notes);
       renderSavedNotesList();
-      toast(`Đã thêm 📦 vào kho Note riêng`);
+      toast('Đã thêm 📦 vào kho Note riêng');
 
       if (verifiedUser) {
         const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes`, {
@@ -839,7 +857,7 @@
           toast(r.data?.error || `Lỗi đồng bộ bot (HTTP ${r.status})`);
           return;
         }
-        if (Array.isArray(r.data?.notes)) {
+        if (Array.isArray(r.data?.notes) && r.data.notes.length > 0) {
           saveVaultNotes(r.data.notes);
           renderSavedNotesList();
         }
@@ -856,6 +874,7 @@
 
     function renderSavedNotesList() {
       const list = loadVaultNotes();
+      document.getElementById('savedCountLabel').textContent = String(list.length);
       const wrap = document.getElementById('savedNotesList');
       wrap.innerHTML = '';
       if (list.length === 0) {
@@ -902,7 +921,7 @@
         const r = await callApi(`/api/accounts/${encodeURIComponent(verifiedUser)}/notes/${encodeURIComponent(target.id)}`, {
           method: 'DELETE'
         });
-        if (r.ok && Array.isArray(r.data?.notes)) {
+        if (r.ok && Array.isArray(r.data?.notes) && r.data.notes.length > 0) {
           saveVaultNotes(r.data.notes);
           renderSavedNotesList();
         }
@@ -926,18 +945,22 @@
       });
       if (!r.ok) return toast(r.data?.error || `Lỗi ghim đầu (HTTP ${r.status})`);
 
-      const list = loadVaultNotes().filter(n => n.kind !== 'pinned');
-      list.unshift({
-        id: `pin_${normalizeUserKey(u)}`,
-        text,
-        theme: selectedPalette.id,
-        themeName: selectedPalette.name,
-        snow: noteSnowEnabled && globalSnowEnabled,
-        kind: 'pinned'
-      });
-      saveVaultNotes(list);
+      if (Array.isArray(r.data?.notes) && r.data.notes.length > 0) {
+        saveVaultNotes(r.data.notes);
+      } else {
+        const list = loadVaultNotes().filter(n => n.kind !== 'pinned');
+        list.unshift({
+          id: `pin_${normalizeUserKey(u)}`,
+          text,
+          theme: selectedPalette.id,
+          themeName: selectedPalette.name,
+          snow: noteSnowEnabled && globalSnowEnabled,
+          kind: 'pinned'
+        });
+        saveVaultNotes(list);
+      }
       renderSavedNotesList();
-      toast('Đã ghim đầu general 📌!');
+      toast(r.data?.upstream_synced ? 'Đã ghim đầu & đồng bộ bot 📌!' : 'Đã ghim đầu general 📌!');
     }
 
     function openTrialModal() {
