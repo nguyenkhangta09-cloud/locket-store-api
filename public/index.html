@@ -717,7 +717,7 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3400);
+      setTimeout(() => el.classList.remove('show'), 3800);
     }
 
     function setTab(tab) {
@@ -860,7 +860,6 @@
       notes.unshift(payload);
       saveVaultNotes(notes);
       renderSavedNotesList();
-      toast('Đã thêm 📦 vào kho Note riêng');
 
       if (verifiedUser) {
         const r = await callApi(`/api/accounts/${encodeURIComponent(normalizeUserKey(verifiedUser))}/notes`, {
@@ -868,14 +867,19 @@
           body: JSON.stringify(payload)
         });
         if (!r.ok) {
-          toast(r.data?.error || `Lỗi đồng bộ bot (HTTP ${r.status})`);
+          toast(r.data?.error || `Lỗi lưu kho (HTTP ${r.status})`);
           return;
         }
         if (Array.isArray(r.data?.notes) && r.data.notes.length > 0) {
           saveVaultNotes(r.data.notes);
           renderSavedNotesList();
         }
+        toast(r.data?.upstream_synced
+          ? 'Đã thêm 📦 vào kho & đồng bộ bot'
+          : 'Đã lưu 📦 vào web/DB (bot chưa hỗ trợ API kho riêng)');
+        return;
       }
+      toast('Đã thêm 📦 vào kho Note riêng');
     }
 
     async function openSavedNotesModal() {
@@ -953,7 +957,16 @@
             : nextLocal;
           saveVaultNotes(serverNotes);
           renderSavedNotesList();
-          return toast(isPinTarget ? 'Đã gỡ note ghim 📌' : 'Đã gỡ note kho 📦');
+
+          if (r.data?.upstream_synced) {
+            return toast(isPinTarget ? 'Đã gỡ note ghim & xóa trên bot 📌' : 'Đã gỡ note kho & xóa trên bot 📦');
+          }
+          const reason = r.data?.upstream_error ? ` (${r.data.upstream_error})` : '';
+          return toast(
+            isPinTarget
+              ? `Đã gỡ note ghim trên web, chưa xác nhận xóa bot${reason}`
+              : `Đã gỡ note kho trên web; bot chưa hỗ trợ API xóa kho${reason}`
+          );
         }
       }
 
@@ -993,7 +1006,7 @@
         saveVaultNotes(list);
       }
       renderSavedNotesList();
-      toast(r.data?.upstream_synced ? 'Đã ghim đầu & đồng bộ bot 📌!' : 'Đã ghim đầu general 📌!');
+      toast(r.data?.upstream_synced ? 'Đã ghim đầu & đồng bộ bot 📌!' : 'Đã ghim đầu trên web (chưa xác nhận bot) 📌');
     }
 
     function openTrialModal() {
